@@ -4,6 +4,7 @@ import { message } from "antd"
 import { checkUserInfo } from "../utils/regs"
 import React, { useEffect } from "react"
 import { useRouter } from "next/navigation"
+import { getCookie } from "../services/cookie"
 
 type UserAuthProviderProps = {
     children: React.ReactNode
@@ -29,6 +30,10 @@ export const UserAuthProvider = ({
     const router = useRouter()
 
     const handleGetUser = async () => {
+        // Avoid an unauthenticated profile request on every public page.
+        // The existing auth flow still runs whenever the client token exists.
+        if (!getCookie("acsess_token")) return
+
         try {
             const user = await checkUserInfo()
 
@@ -75,7 +80,7 @@ export const UserAuthProvider = ({
     }
 
     useEffect(() => {
-        handleGetUser()
+        void handleGetUser()
     }, [])
 
     return (

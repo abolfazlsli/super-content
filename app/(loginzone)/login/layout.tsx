@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { webName } from "../../data/webname";
 
 export const metadata: Metadata = {
-  title: `ورود | ${webName}`,
+  title: "ورود",
   robots: { index: false, follow: false },
+  alternates: { canonical: "/login" },
 };
 
 export default function LoginLayout({

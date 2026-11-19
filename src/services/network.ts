@@ -1,17 +1,18 @@
+
 import { message } from "antd";
 import axios, {
   AxiosError,
   AxiosRequestConfig,
   AxiosResponse,
 } from "axios";
-import { getCookie } from "./cookie";
 
-export const API_URL = process.env.NEXT_PUBLIC_API
-  // process.env.NEXT_PUBLIC_IS_DEV == "0" ? 
-  // process.env.NEXT_PUBLIC_API_URL_DEVELOP : 
-  // process.env.NEXT_PUBLIC_API_URL_PRODACTION
-  // process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000";
-  // // "http://192.168.10.21:8000",
+import { getCookie } from "./cookie";
+import { normalizeBaseUrl } from "../utils/url";
+
+export const API_URL = normalizeBaseUrl(
+  process.env.NEXT_PUBLIC_API_URL?.trim() ||
+    "http://127.0.0.1:8000",
+);
 
 const client = axios.create({
   baseURL: API_URL,
@@ -21,9 +22,11 @@ const client = axios.create({
 
 /* آدرس مستقیم فایل آپلود شده */
 export const fileUrl = (id?: string | null) =>
-  id ? `${API_URL}/files/get-file/${id}` : "";
+  id ? `${API_URL}/files/get-file/${encodeURIComponent(id)}` : "";
 
-export const buildFormData = (data: Record<string, unknown>): FormData => {
+export const buildFormData = (
+  data: Record<string, unknown>,
+): FormData => {
   const formData = new FormData();
 
   Object.entries(data).forEach(([key, value]) => {
@@ -40,6 +43,7 @@ export const buildFormData = (data: Record<string, unknown>): FormData => {
           );
         }
       });
+
       return;
     }
 
@@ -57,18 +61,23 @@ export const buildFormData = (data: Record<string, unknown>): FormData => {
 export const network = async <T = any>(
   path: string,
   method: AxiosRequestConfig["method"] = "GET",
-  body?: unknown
-): Promise<{data : AxiosResponse<T> , sucsess: boolean }> => {
+  body?: unknown,
+): Promise<{
+  data: AxiosResponse<T>;
+  sucsess: boolean;
+}> => {
   try {
     const isFormData = body instanceof FormData;
     const token = getCookie("acsess_token");
 
-    // برای FormData هدر Content-Type رو خود مرورگر با boundary ست میکنه
+    // مرورگر Content-Type مربوط به FormData را همراه boundary تنظیم می‌کند.
     const headers: Record<string, string> = isFormData
       ? {}
       : { "Content-Type": "application/json" };
 
-    if (token) headers["Authorization"] = `Bearer ${token}`;
+    if (token) {
+      headers["Authorization"] = `Bearer ${token}`;
+    }
 
     const response = await client.request<T>({
       url: path,
@@ -77,7 +86,10 @@ export const network = async <T = any>(
       headers,
     });
 
-    return {data : response , sucsess : true};
+    return {
+      data: response,
+      sucsess: true,
+    };
   } catch (err) {
     const error = err as AxiosError;
 
@@ -89,10 +101,13 @@ export const network = async <T = any>(
       });
     }
 
-    if (!error.response) message.warning("اتصال شما به اینترنت برقرار نیست");
-    return {
-      data : error as any ,
-      sucsess : false
+    if (!error.response) {
+      message.warning("اتصال شما به اینترنت برقرار نیست");
     }
+
+    return {
+      data: error as any,
+      sucsess: false,
+    };
   }
 };

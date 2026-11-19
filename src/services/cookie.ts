@@ -20,7 +20,12 @@ export const setCookie = (
   value: string,
   ctx: CookieContext = null,
 ) => {
-  nookieSetCookie(ctx, name, value);
+  nookieSetCookie(ctx, name, value, {
+    path: "/",
+    sameSite: "lax",
+    secure:
+      typeof window !== "undefined" && window.location.protocol === "https:",
+  });
 };
 
 /**
@@ -30,5 +35,5 @@ export const removeCookie = (
   name: string, 
   ctx: CookieContext = null, 
 ) => {
-  destroyCookie(ctx, name);
+  destroyCookie(ctx, name, { path: "/" });
 };

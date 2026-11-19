@@ -3,6 +3,7 @@
 import { BookOutlined, FileTextOutlined } from "@ant-design/icons";
 
 import { getContentVisual } from "./ContentCardCover";
+import { safeHttpUrl } from "../../utils/url";
 
 interface ContentDetail {
   id: string;
@@ -39,6 +40,7 @@ export default function ContentDetailPreview({
   content,
 }: ContentDetailPreviewProps) {
   const visual = getContentVisual(content.type);
+  const bannerUrl = safeHttpUrl(content.bannerUrl);
 
   return (
     <div
@@ -98,10 +100,10 @@ export default function ContentDetailPreview({
               <FileTextOutlined className="text-lg text-slate-300" />
             </div>
             <div className="flex flex-col items-center px-2 py-7 text-center sm:py-10 lg:py-6">
-              {content.bannerUrl ? (
+              {bannerUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src={content.bannerUrl}
+                  src={bannerUrl}
                   alt={content.title}
                   loading="lazy"
                   decoding="async"

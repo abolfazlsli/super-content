@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { webName } from "../../data/webname";
 
 export const metadata: Metadata = {
-  title: `ثبت‌نام | ${webName}`,
+  title: "ثبت‌نام",
   robots: { index: false, follow: false },
+  alternates: { canonical: "/register" },
 };
 
 export default function RegisterLayout({

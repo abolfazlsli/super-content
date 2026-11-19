@@ -33,12 +33,17 @@ FROM node:22-alpine AS runner
 
 WORKDIR /app
 
+RUN addgroup -S -g 1001 nodejs \
+  && adduser -S -u 1001 -G nodejs nextjs
+
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV HOSTNAME=0.0.0.0
 ENV PORT=3000
 
-COPY --from=builder /app/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+
+USER nextjs
 
 EXPOSE 3000
 

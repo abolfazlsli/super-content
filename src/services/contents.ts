@@ -202,8 +202,11 @@ export async function getContents(
 ): Promise<ContentsResponse> {
   const searchParams = new URLSearchParams();
 
-  searchParams.set("offset", String(params.offset ?? 0));
-  searchParams.set("size", String(Math.min(params.size ?? 30, 30)));
+  const offset = Math.max(0, Math.floor(params.offset ?? 0));
+  const size = Math.min(Math.max(Math.floor(params.size ?? 30), 1), 30);
+
+  searchParams.set("offset", String(offset));
+  searchParams.set("size", String(size));
 
   // هر شناسه یک شرط AND در بکند (دسته‌بندی یا گروه)
   params.categories
@@ -231,7 +234,7 @@ export async function getContents(
 
 export async function getContentById(id: string): Promise<ContentEntry | null> {
   const response = await network<{ result: ContentEntry }>(
-    `/categorys/categorys/entries/${id}`,
+    `/categorys/categorys/entries/${encodeURIComponent(id)}`,
     "GET",
   );
 

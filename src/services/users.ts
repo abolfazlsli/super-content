@@ -4,6 +4,7 @@ import { network } from "./network";
 
 const qs = (querySize?: QuerySize | null) =>
   `offset=${querySize?.offset ?? 0}&size=${querySize?.size ?? 30}`;
+const pathSegment = (value: string) => encodeURIComponent(value);
 
 export type ListResponse<T> = { result: T[]; total: number };
 
@@ -34,7 +35,10 @@ export const getSavedEntriesIds = () =>
   network<{ result: string[] }>(`/users/saves/ids`);
 
 export const toggleSaveEntry = (entryId: string) =>
-  network<{ result: { saved: boolean } }>(`/users/saves/${entryId}`, "POST");
+  network<{ result: { saved: boolean } }>(
+    `/users/saves/${pathSegment(entryId)}`,
+    "POST",
+  );
 
 /* محتواهای خریداری شده */
 export const getPurchasedEntries = (querySize?: QuerySize | null) =>
@@ -42,7 +46,9 @@ export const getPurchasedEntries = (querySize?: QuerySize | null) =>
 
 /* محتوا به همراه فایل‌ها (بر اساس سطح دسترسی کاربر) */
 export const getEntryWithFiles = (entryId: string) =>
-  network<{ result: ContentEntry }>(`/users/entries/${entryId}/files`);
+  network<{ result: ContentEntry }>(
+    `/users/entries/${pathSegment(entryId)}/files`,
+  );
 
 /* ---------------- role requests ---------------- */
 
@@ -61,7 +67,7 @@ export const getRoleRequests = (
   );
 
 export const reviewRoleRequest = (id: string, accept: boolean) =>
-  network(`/users/role-requests/${id}`, "PUT", { accept });
+  network(`/users/role-requests/${pathSegment(id)}`, "PUT", { accept });
 
 export const getZoneUsers = (
   querySize?: QuerySize | null,
@@ -85,4 +91,4 @@ export const getEntriesByStatus = (
   );
 
 export const setEntryStatus = (id: string, status: "active" | "disactive") =>
-  network(`/users/entries/${id}/status`, "PUT", { status });
+  network(`/users/entries/${pathSegment(id)}/status`, "PUT", { status });

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Title } from "../../../../../src/components/widgets/title";
 import { ContentItem, mapEntry } from "../../../../../src/services/contents";
 import { getEntriesByStatus, setEntryStatus } from "../../../../../src/services/users";
+import { safeHttpUrl } from "../../../../../src/utils/url";
 import { EntriesList } from "../../../components/layouts/entries-list/EntriesList";
 
 const PAGE_SIZE = 10;
@@ -116,9 +117,9 @@ export default function Page() {
             >
                 {preview && (
                     <div className="flex flex-col gap-3 text-sm">
-                        {preview.bannerUrl && (
+                        {safeHttpUrl(preview.bannerUrl) && (
                             // eslint-disable-next-line @next/next/no-img-element
-                            <img src={preview.bannerUrl} alt={preview.title} loading="lazy" decoding="async" className="max-h-60 w-full rounded-2xl object-cover" />
+                            <img src={safeHttpUrl(preview.bannerUrl)} alt={preview.title} loading="lazy" decoding="async" className="max-h-60 w-full rounded-2xl object-cover" />
                         )}
                         {preview.description && <p className="text-slate-600">{preview.description}</p>}
                         <div className="flex flex-col gap-1.5">
@@ -129,11 +130,16 @@ export default function Page() {
                                 </div>
                             ))}
                         </div>
-                        {preview.files.map((file) => (
-                            <a key={file.id} href={file.url} target="_blank" rel="noreferrer" className="text-(--primary) font-bold">
-                                {file.fieldName}: {file.name}
-                            </a>
-                        ))}
+                        {preview.files.map((file) => {
+                            const url = safeHttpUrl(file.url);
+                            if (!url) return null;
+
+                            return (
+                                <a key={file.id} href={url} target="_blank" rel="noopener noreferrer" className="text-(--primary) font-bold">
+                                    {file.fieldName}: {file.name}
+                                </a>
+                            );
+                        })}
                     </div>
                 )}
             </Modal>

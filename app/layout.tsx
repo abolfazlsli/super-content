@@ -7,9 +7,10 @@ import { UserAuthProvider } from "../src/providers/userAuth";
 import { webName } from "./data/webname";
 import { LoadProvider } from "../src/providers/loaderProv";
 import NextTopLoader from "nextjs-toploader";
+import { getConfiguredSiteUrl } from "../src/utils/url";
 
 const siteDescription = `${webName} بهترین منبع برای دروس`;
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+const siteUrl = getConfiguredSiteUrl();
 
 // const vazirmatn = Vazirmatn({
 //   subsets: ["arabic"],
@@ -20,7 +21,10 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
 
 export const metadata: Metadata = {
   ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
-  title: webName,
+  title: {
+    default: webName,
+    template: `%s | ${webName}`,
+  },
   description: siteDescription,
   applicationName: webName,
   robots: {
@@ -33,6 +37,7 @@ export const metadata: Metadata = {
     siteName: webName,
     title: webName,
     description: siteDescription,
+    ...(siteUrl ? { url: siteUrl } : {}),
   },
   twitter: {
     card: "summary",
@@ -42,6 +47,7 @@ export const metadata: Metadata = {
   icons: {
     icon: "/icon.png",
   },
+  ...(siteUrl ? { alternates: { canonical: "/" } } : {}),
 };
 
 export default function RootLayout({
@@ -50,7 +56,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fa" dir="rtl" >
+    <html lang="fa" dir="rtl" suppressHydrationWarning>
       <body>
         <NextTopLoader />
         <LoadProvider>

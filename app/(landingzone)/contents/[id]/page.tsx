@@ -33,6 +33,7 @@ import {
   toggleSaveEntry,
 } from "../../../../src/services/users";
 import { getCookie } from "../../../../src/services/cookie";
+import { safeHttpUrl } from "../../../../src/utils/url";
 
 interface ContentDetail {
   id: string;
@@ -562,21 +563,26 @@ export default function ContentDetailPage() {
       >
         {files && files.length ? (
           <div className="flex flex-col gap-2">
-            {files.map((file) => (
-              <a
-                key={file.id}
-                href={file.url}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center justify-between gap-3 rounded-xl border border-slate-100 px-4 py-3 text-xs font-bold text-slate-700 transition-colors hover:border-(--primary) hover:text-(--primary)"
-              >
-                <span className="truncate">{file.fieldName}</span>
-                <span className="flex shrink-0 items-center gap-1.5 text-(--primary)">
-                  <DownloadOutlined />
-                  {file.name}
-                </span>
-              </a>
-            ))}
+            {files.map((file) => {
+              const url = safeHttpUrl(file.url);
+              if (!url) return null;
+
+              return (
+                <a
+                  key={file.id}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-100 px-4 py-3 text-xs font-bold text-slate-700 transition-colors hover:border-(--primary) hover:text-(--primary)"
+                >
+                  <span className="truncate">{file.fieldName}</span>
+                  <span className="flex shrink-0 items-center gap-1.5 text-(--primary)">
+                    <DownloadOutlined />
+                    {file.name}
+                  </span>
+                </a>
+              );
+            })}
           </div>
         ) : (
           <p className="text-sm text-slate-500">فایلی برای این محتوا ثبت نشده است.</p>
