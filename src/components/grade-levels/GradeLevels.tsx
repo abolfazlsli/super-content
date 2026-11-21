@@ -177,7 +177,7 @@ export default function GradeLevels() {
   return (
     <section
       dir="rtl"
-      className="mx-auto w-full max-w-[90rem] px-[clamp(0.75rem,2vw,1.5rem)] py-[clamp(1.5rem,3vw,2rem)]"
+      className="belowFoldSection mx-auto w-full max-w-[90rem] px-[clamp(0.75rem,2vw,1.5rem)] py-[clamp(1.5rem,3vw,2rem)]"
     >
       <div className="mb-[clamp(1.25rem,2.5vw,1.75rem)] flex items-center justify-between gap-4">
         <div className="flex min-w-0 items-center gap-[clamp(0.625rem,1.25vw,0.75rem)]">

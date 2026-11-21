@@ -6,15 +6,6 @@ import type { CarouselRef } from "antd/es/carousel";
 import { useRef } from "react";
 import Image from "next/image";
 
-interface HeroProps {
-  query: string;
-  setQuery: (value: string) => void;
-  category: string;
-  setCategory: (value: string) => void;
-  categories: string[];
-  setPage: (page: number) => void;
-}
-
 const slides = [
   {
     id: 1,
@@ -54,7 +45,7 @@ const slides = [
   },
 ];
 
-export default function Hero(_props: HeroProps) {
+export default function Hero() {
   const carouselRef = useRef<CarouselRef>(null);
 
   return (
@@ -84,8 +75,8 @@ export default function Hero(_props: HeroProps) {
                   src={slide.character}
                   alt=""
                   aria-hidden="true"
-                  width={slide.id === 2 ? 1146 : 1024}
-                  height={slide.id === 2 ? 1266 : 1536}
+                  width={768}
+                  height={slide.id === 2 ? 849 : 1152}
                   sizes="(max-width: 767px) 55vw, (max-width: 1199px) 48vw, 48vw"
                   loading={slide.id === 1 ? "eager" : "lazy"}
                   fetchPriority={slide.id === 1 ? "high" : "auto"}

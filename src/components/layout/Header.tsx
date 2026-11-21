@@ -426,6 +426,7 @@ export default function Header() {
               <Button
                 type="text"
                 shape="circle"
+                aria-label="باز کردن منو"
                 icon={<MenuOutlined />}
                 className="flex! h-9! w-9! shrink-0! items-center! justify-center! p-0! min-[1200px]:hidden!"
                 onClick={() => {
@@ -436,6 +437,7 @@ export default function Header() {
 
               <Link
                 href="/"
+                prefetch={false}
                 className="flex! shrink-0! items-center!"
                 aria-label="بعثت محتوا"
               >
@@ -445,6 +447,7 @@ export default function Header() {
               <div className="relative min-w-0 flex-1 max-w-md min-[1200px]:mx-6! min-[1200px]:ml-auto!">
                 <input
                   type="text"
+                  aria-label="جستجو در محتوا"
                   value={searchQuery}
                   onChange={(event) => setSearchQuery(event.target.value)}
                   onKeyDown={(event) => {
@@ -458,6 +461,7 @@ export default function Header() {
               <nav className="flex shrink-0 items-center gap-6 max-[1199px]:hidden!">
                 <Link
                   href="/"
+                  prefetch={false}
                   aria-current={pathname === "/" ? "page" : undefined}
                   className={`relative flex h-full shrink-0 items-center whitespace-nowrap border-b-2 text-[15px] transition-colors ${
                     pathname === "/"
@@ -473,13 +477,15 @@ export default function Header() {
                   onMouseEnter={() => setCategoriesOpen(true)}
                   onMouseLeave={() => setCategoriesOpen(false)}
                 >
-                  <Link
-                    href="#"
-                    onClick={(event) => event.preventDefault()}
-                    className="shrink-0 whitespace-nowrap text-[15px] font-medium text-slate-800"
+                  <button
+                    type="button"
+                    aria-haspopup="menu"
+                    aria-expanded={categoriesOpen}
+                    onClick={() => setCategoriesOpen((open) => !open)}
+                    className="shrink-0 cursor-pointer whitespace-nowrap text-[15px] font-medium text-slate-800"
                   >
                     دسته‌بندی‌ها
-                  </Link>
+                  </button>
 
                   {categoriesOpen && (
                     <div className="absolute right-1/2 top-full z-[100] translate-x-1/2 pt-6">
@@ -490,6 +496,7 @@ export default function Header() {
 
                 <Link
                   href="/about-us"
+                  prefetch={false}
                   className="shrink-0 whitespace-nowrap text-[15px] font-medium text-slate-800"
                 >
                   درباره ما
@@ -497,6 +504,7 @@ export default function Header() {
 
                 <Link
                   href="/under-construction"
+                  prefetch={false}
                   className="shrink-0 whitespace-nowrap text-[15px] font-medium text-slate-800"
                 >
                   پشتیبانی
@@ -507,6 +515,7 @@ export default function Header() {
                 <Button
                   type="text"
                   shape="circle"
+                  aria-label="علاقه‌مندی‌ها"
                   className="cursor-pointer"
                   icon={<HeartOutlined style={{ fontSize: 19 }} />}
                 />
@@ -515,6 +524,7 @@ export default function Header() {
                   <Button
                     type="text"
                     shape="circle"
+                    aria-label="اعلان‌ها"
                     className="cursor-pointer"
                     icon={<BellOutlined style={{ fontSize: 19 }} />}
                   />
@@ -601,6 +611,7 @@ export default function Header() {
                       <Link
                         key={item.label}
                         href={item.href}
+                        prefetch={false}
                         onClick={() => setMobileMenuOpen(false)}
                         style={{
                           transitionDelay: mobileMenuOpen

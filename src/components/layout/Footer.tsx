@@ -106,7 +106,7 @@ export default function Footer() {
                       key={social.title}
                       type="text"
                       aria-label={social.title}
-                      href={social.href}
+                      href={social.href === "#" ? undefined : social.href}
                       icon={<Icon size={17} strokeWidth={1.8} />}
                       className="!flex !h-10 !w-10 !items-center !justify-center !rounded-xl !border !border-white/10 !bg-white/[0.04] !p-0 !text-white/65 transition-all duration-300 hover:-translate-y-1 hover:!border-[#38D9F5]/40 hover:!bg-[#0C89FE]/15 hover:!text-[#38D9F5]"
                     />

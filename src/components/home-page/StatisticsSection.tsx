@@ -167,7 +167,7 @@ export default function StatisticsSection() {
 
   return (
     <section
-      className="mx-auto w-full max-w-[1440px] px-4 py-14 md:px-6 md:py-24"
+      className="belowFoldSection mx-auto w-full max-w-[1440px] px-4 py-14 md:px-6 md:py-24"
       dir="rtl"
     >
       <div className="w-full">

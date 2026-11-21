@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import LogoPic from "../../../public/images/logo/logo.png";
+import LogoPic from "../../../public/images/logo/logo.webp";
 
 interface LogoProps {
   light?: boolean;

@@ -1,16 +1,37 @@
 import type { Metadata } from "next";
 // import { Vazirmatn } from "next/font/google";
 
-import Providers from "./providers";
 import "./globals.css";
 import { UserAuthProvider } from "../src/providers/userAuth";
 import { webName } from "./data/webname";
-import { LoadProvider } from "../src/providers/loaderProv";
 import NextTopLoader from "nextjs-toploader";
 import { getConfiguredSiteUrl } from "../src/utils/url";
 
 const siteDescription = `${webName} بهترین منبع برای دروس`;
 const siteUrl = getConfiguredSiteUrl();
+const structuredData = siteUrl
+  ? {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          name: webName,
+          url: siteUrl,
+        },
+        {
+          "@type": "WebSite",
+          name: webName,
+          url: siteUrl,
+          inLanguage: "fa-IR",
+          potentialAction: {
+            "@type": "SearchAction",
+            target: `${siteUrl}/contents?q={search_term_string}`,
+            "query-input": "required name=search_term_string",
+          },
+        },
+      ],
+    }
+  : null;
 
 // const vazirmatn = Vazirmatn({
 //   subsets: ["arabic"],
@@ -58,12 +79,14 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl" suppressHydrationWarning>
       <body>
+        {structuredData ? (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          />
+        ) : null}
         <NextTopLoader />
-        <LoadProvider>
-          <UserAuthProvider>
-            <Providers>{children}</Providers>
-          </UserAuthProvider>
-        </LoadProvider>
+        <UserAuthProvider>{children}</UserAuthProvider>
       </body>
     </html>
   );

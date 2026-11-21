@@ -47,6 +47,15 @@ const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
   compress: true,
+  // Keep the public UI and APIs unchanged while allowing Next to tree-shake
+  // the large icon/component packages per route.
+  experimental: {
+    optimizePackageImports: ["antd", "@ant-design/icons", "lucide-react"],
+  },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 60 * 60 * 24 * 30,
+  },
   async redirects() {
     return [
       {
@@ -58,6 +67,15 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        source: "/icon.png",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
       {
         source: "/fonts/:path*",
         headers: [

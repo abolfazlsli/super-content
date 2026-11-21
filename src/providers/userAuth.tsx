@@ -1,7 +1,5 @@
 'use client'
 
-import { message } from "antd"
-import { checkUserInfo } from "../utils/regs"
 import React, { useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { getCookie } from "../services/cookie"
@@ -35,27 +33,30 @@ export const UserAuthProvider = ({
         if (!getCookie("acsess_token")) return
 
         try {
+            const { checkUserInfo } = await import("../utils/regs")
             const user = await checkUserInfo()
 
             if (!user) {
                 if (showMessage && messageInfo && !failAction) {
-                    switch (messageInfo.type) {
-                        case "error":
-                            message.error(messageInfo.text)
-                            break
+                    void import("antd").then(({ message }) => {
+                        switch (messageInfo.type) {
+                            case "error":
+                                message.error(messageInfo.text)
+                                break
 
-                        case "success":
-                            message.success(messageInfo.text)
-                            break
+                            case "success":
+                                message.success(messageInfo.text)
+                                break
 
-                        case "info":
-                            message.info(messageInfo.text)
-                            break
+                            case "info":
+                                message.info(messageInfo.text)
+                                break
 
-                        case "warning":
-                            message.warning(messageInfo.text)
-                            break
-                    }
+                            case "warning":
+                                message.warning(messageInfo.text)
+                                break
+                        }
+                    })
                 }
 
                 if (failAction) {

@@ -1,5 +1,3 @@
-
-import { message } from "antd";
 import axios, {
   AxiosError,
   AxiosRequestConfig,
@@ -11,6 +9,7 @@ import { normalizeBaseUrl } from "../utils/url";
 
 export const API_URL = normalizeBaseUrl(
   process.env.NEXT_PUBLIC_API_URL?.trim() ||
+    process.env.NEXT_PUBLIC_API?.trim() ||
     "http://127.0.0.1:8000",
 );
 
@@ -20,7 +19,6 @@ const client = axios.create({
   timeout: 15_000,
 });
 
-/* آدرس مستقیم فایل آپلود شده */
 export const fileUrl = (id?: string | null) =>
   id ? `${API_URL}/files/get-file/${encodeURIComponent(id)}` : "";
 
@@ -70,7 +68,6 @@ export const network = async <T = any>(
     const isFormData = body instanceof FormData;
     const token = getCookie("acsess_token");
 
-    // مرورگر Content-Type مربوط به FormData را همراه boundary تنظیم می‌کند.
     const headers: Record<string, string> = isFormData
       ? {}
       : { "Content-Type": "application/json" };
@@ -102,7 +99,9 @@ export const network = async <T = any>(
     }
 
     if (!error.response) {
-      message.warning("اتصال شما به اینترنت برقرار نیست");
+      void import("antd").then(({ message }) => {
+        message.warning("اتصال شما به اینترنت برقرار نیست");
+      });
     }
 
     return {

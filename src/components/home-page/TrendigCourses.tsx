@@ -9,7 +9,8 @@ import { trendingCourses } from "../course/trendingCourses.data";
 export default function TrendingCourses() {
   return (
     <section
-      className="mx-auto w-full max-w-[1440px] px-4 py-6 md:px-6"
+      data-section="trending-courses"
+      className="belowFoldSection mx-auto w-full max-w-[1440px] px-4 py-6 md:px-6"
       dir="rtl"
     >
       <div className="mb-5 flex items-end justify-between gap-4">
