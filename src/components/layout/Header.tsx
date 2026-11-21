@@ -391,6 +391,7 @@ const CategoriesMegaMenu = memo(function CategoriesMegaMenu() {
 export default function Header() {
   const { userInfo } = userStor();
   const pathname = usePathname();
+  const isContentsPage = pathname === "/contents";
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -416,7 +417,13 @@ export default function Header() {
 
   return (
     <>
-      <div className="fixed inset-x-0 top-0 z-[99] w-full">
+      <div
+        className={
+          isContentsPage
+            ? "relative z-10 w-full min-[1024px]:fixed min-[1024px]:inset-x-0 min-[1024px]:top-0 min-[1024px]:z-[99]"
+            : "fixed inset-x-0 top-0 z-[99] w-full"
+        }
+      >
         <div className="absolute inset-0 rounded-b-[30%] backdrop-blur-2xl" />
         <div className="absolute inset-0 bottom-0 bg-linear-to-b from-white via-white/70 via-60% to-transparent" />
 

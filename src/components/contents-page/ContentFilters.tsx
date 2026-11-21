@@ -1,6 +1,10 @@
 "use client";
 
-import { FilterOutlined, ReloadOutlined } from "@ant-design/icons";
+import {
+  DownOutlined,
+  FilterOutlined,
+  ReloadOutlined,
+} from "@ant-design/icons";
 import { Button, Input, Select } from "antd";
 import { useEffect, useMemo, useState } from "react";
 import { useTaxonomy } from "../../services/taxonomy";
@@ -53,6 +57,7 @@ export default function ContentsFilters({
 }: ContentsFiltersProps) {
   const taxonomy = useTaxonomy();
   const [searchText, setSearchText] = useState(query);
+  const [mobileOpen, setMobileOpen] = useState(true);
 
   useEffect(() => {
     setSearchText(query);
@@ -250,76 +255,102 @@ export default function ContentsFilters({
                   aria-label="پاک کردن فیلترها"
                   className="flex! h-9! w-9! shrink-0! items-center! justify-center! rounded-xl! p-0! text-(--muted)! hover:bg-(--surface)! hover:text-(--primary)!"
                 />
+
+                <Button
+                  type="text"
+                  aria-label={mobileOpen ? "بستن فیلترها" : "باز کردن فیلترها"}
+                  aria-expanded={mobileOpen}
+                  onClick={() => setMobileOpen((open) => !open)}
+                  className="flex! h-9! w-9! shrink-0! items-center! justify-center! rounded-xl! p-0! text-(--muted)! transition-all! duration-300! hover:bg-(--surface)! hover:text-(--primary)!"
+                  icon={
+                    <DownOutlined
+                      className={`transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        mobileOpen ? "rotate-180" : "rotate-0"
+                      }`}
+                    />
+                  }
+                />
               </div>
 
               <div
-                dir="rtl"
-                className="grid grid-cols-2 gap-2.5 px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3"
+                className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  mobileOpen
+                    ? "grid-rows-[1fr] opacity-100"
+                    : "pointer-events-none grid-rows-[0fr] opacity-0"
+                }`}
+                aria-hidden={!mobileOpen}
               >
-                {searchBox && (
-                  <div className="col-span-2 min-w-0">{searchBox}</div>
-                )}
-
-                <div className="col-span-2 min-w-0">
-                  <Select
-                    value={selectedSort}
-                    onChange={setSort}
-                    options={sortOptions}
-                    className={mobileSelectClassName}
-                    size="large"
-                    labelRender={({ label }) => (
-                      <span className="whitespace-nowrap">{label}</span>
+                <div className="min-h-0 overflow-hidden">
+                  <div
+                    dir="rtl"
+                    className="grid grid-cols-2 gap-2.5 px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3"
+                  >
+                    {searchBox && (
+                      <div className="col-span-2 min-w-0">{searchBox}</div>
                     )}
-                  />
-                </div>
 
-                <div className="min-w-0">
-                  <Select
-                    value={selectedBase}
-                    onChange={setBase}
-                    placeholder="مقطع تحصیلی"
-                    options={baseOptions}
-                    allowClear
-                    className={mobileSelectClassName}
-                    size="large"
-                  />
-                </div>
+                    <div className="col-span-2 min-w-0">
+                      <Select
+                        value={selectedSort}
+                        onChange={setSort}
+                        options={sortOptions}
+                        className={mobileSelectClassName}
+                        size="large"
+                        labelRender={({ label }) => (
+                          <span className="whitespace-nowrap">{label}</span>
+                        )}
+                      />
+                    </div>
 
-                <div className="min-w-0">
-                  <Select
-                    value={selectedLevel}
-                    onChange={setLevel}
-                    placeholder="پایه تحصیلی"
-                    options={levelOptions}
-                    allowClear
-                    disabled={!base}
-                    className={mobileSelectClassName}
-                    size="large"
-                  />
-                </div>
+                    <div className="min-w-0">
+                      <Select
+                        value={selectedBase}
+                        onChange={setBase}
+                        placeholder="مقطع تحصیلی"
+                        options={baseOptions}
+                        allowClear
+                        className={mobileSelectClassName}
+                        size="large"
+                      />
+                    </div>
 
-                <div className="min-w-0">
-                  <Select
-                    value={selectedSubject}
-                    onChange={setSubject}
-                    placeholder="درس"
-                    options={subjectOptions}
-                    allowClear
-                    className={mobileSelectClassName}
-                    size="large"
-                  />
-                </div>
+                    <div className="min-w-0">
+                      <Select
+                        value={selectedLevel}
+                        onChange={setLevel}
+                        placeholder="پایه تحصیلی"
+                        options={levelOptions}
+                        allowClear
+                        disabled={!base}
+                        className={mobileSelectClassName}
+                        size="large"
+                      />
+                    </div>
 
-                <div className="min-w-0">
-                  <Select
-                    value={selectedContentType}
-                    onChange={setContentType}
-                    placeholder="نوع محتوا"
-                    options={contentTypeOptions}
-                    allowClear
-                    className={mobileSelectClassName}
-                    size="large"
-                  />
+                    <div className="min-w-0">
+                      <Select
+                        value={selectedSubject}
+                        onChange={setSubject}
+                        placeholder="درس"
+                        options={subjectOptions}
+                        allowClear
+                        className={mobileSelectClassName}
+                        size="large"
+                      />
+                    </div>
+
+                    <div className="min-w-0">
+                      <Select
+                        value={selectedContentType}
+                        onChange={setContentType}
+                        placeholder="نوع محتوا"
+                        options={contentTypeOptions}
+                        allowClear
+                        className={mobileSelectClassName}
+                        size="large"
+                      />
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

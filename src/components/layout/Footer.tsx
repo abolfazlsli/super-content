@@ -206,9 +206,7 @@ export default function Footer() {
                 screens.sm ? "justify-end" : "justify-start"
               }`}
             >
-              <span>ساخته شده با</span>
-              <span className="text-[#38D9F5]">♥</span>
-              <span>برای یادگیری بهتر</span>
+              <span>تمام حقوق برای بعثت محتوا محفوظ است</span>
             </div>
           </Col>
         </Row>

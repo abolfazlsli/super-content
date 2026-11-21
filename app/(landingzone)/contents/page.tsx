@@ -308,7 +308,7 @@ function ContentsPageContent() {
   return (
     <main
       dir="rtl"
-      className="contentsPage relative isolate flex min-h-screen w-full max-w-full flex-col overflow-x-clip bg-[#f7f8f8] [--contents-mobile-bottom-nav-height:4.5rem] [--contents-mobile-header-offset:5.25rem] md:[--contents-mobile-bottom-nav-height:0px] md:[--contents-mobile-header-offset:6.5rem] lg:h-[calc(100dvh-6rem)] lg:min-h-0 lg:overflow-hidden lg:[--contents-side-width:clamp(16rem,18vw,17rem)] lg:[--contents-layout-gap:1.75rem]"
+      className="contentsPage relative isolate flex min-h-screen w-full max-w-full flex-col overflow-x-clip bg-[#f7f8f8] [--contents-mobile-bottom-nav-height:4.5rem] [--contents-mobile-header-offset:0px] md:[--contents-mobile-bottom-nav-height:0px] md:[--contents-mobile-header-offset:0px] lg:h-[calc(100dvh-6rem)] lg:min-h-0 lg:overflow-hidden lg:[--contents-mobile-header-offset:6.5rem] lg:[--contents-side-width:clamp(16rem,18vw,17rem)] lg:[--contents-layout-gap:1.75rem]"
     >
       <ContentsHeader total={total} />
 
@@ -350,13 +350,13 @@ function ContentsPageContent() {
                 "--contents-filter-height": `${filterPanelHeight}px`,
               } as CSSProperties
             }
-            className="relative order-2 flex h-[calc(100dvh-var(--contents-mobile-header-offset)-var(--contents-filter-height)-var(--contents-mobile-bottom-nav-height))] min-h-0 w-full max-w-full min-w-0 flex-col bg-[#f7f8f8] lg:col-start-1 lg:row-start-1 lg:h-full lg:bg-transparent"
+            className="relative order-2 flex h-[calc(100dvh-var(--contents-mobile-header-offset)-var(--contents-filter-height)-var(--contents-mobile-bottom-nav-height))] min-h-0 w-full max-w-full min-w-0 flex-col bg-[#f7f8f8] max-lg:h-auto! max-lg:flex-none! lg:col-start-1 lg:row-start-1 lg:h-full lg:bg-transparent"
           >
             <div
               dir="ltr"
               data-contents-scroll
               style={{ scrollbarGutter: "auto" }}
-              className="cu-content-scroll contents-list-scroll min-h-0 w-full max-w-full flex-1 overflow-y-auto overscroll-contain pb-4 lg:pl-2 lg:pr-1 lg:pt-1"
+              className="cu-content-scroll contents-list-scroll min-h-0 w-full max-w-full flex-1 overflow-y-auto overscroll-contain pb-4 max-lg:flex-none max-lg:overflow-visible max-lg:overscroll-auto lg:pl-2 lg:pr-1 lg:pt-1"
             >
               <div dir="rtl" className="min-h-full w-full">
                 <ContentsList items={filteredContents} />
