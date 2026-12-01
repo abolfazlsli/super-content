@@ -140,7 +140,6 @@ function ContentsPageContent() {
   useEffect(() => {
     let ignore = false;
 
-    // شناسه‌ها مستقیم به بکند میرن ؛ پایه انتخاب شده باشه مقطع لازم نیست
     getContents({
       offset: (currentPage - 1) * pageSize,
       size: pageSize,
@@ -238,7 +237,6 @@ function ContentsPageContent() {
         return;
       }
 
-      // دراپ‌داون‌ها و مودال‌های antd (خارج از صفحه رندر میشن) اسکرول خودشون رو دارن
       if (
         target.closest(
           ".ant-select-dropdown, .ant-dropdown, .ant-modal-wrap, .ant-drawer, .ant-popover",
@@ -247,7 +245,6 @@ function ContentsPageContent() {
         return;
       }
 
-      // هر المانی که خودش در این جهت قابل اسکروله (مثل پنل فیلترها) اسکرول خودش رو انجام بده
       for (
         let element: HTMLElement | null = target;
         element && element !== document.body;

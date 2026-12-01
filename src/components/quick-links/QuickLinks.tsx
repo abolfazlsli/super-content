@@ -20,7 +20,6 @@ import {
 
 import { useTaxonomy } from "../../services/taxonomy";
 
-/* آیکن هر نوع محتوا بر اساس اسمش ؛ نوع جدید آیکن پیش‌فرض می‌گیره */
 const typeIcons: { match: string; icon: LucideIcon }[] = [
   { match: "گنجینه", icon: LibraryBig },
   { match: "سوال", icon: FileQuestion },
@@ -56,7 +55,6 @@ function QuickLinksContent({
 
   const { types } = useTaxonomy();
 
-  // در صفحه محتواها بقیه فیلترها حفظ میشن
   const buildContentsHref = (value: string) => {
     const params = new URLSearchParams(
       pathname === "/contents" ? searchParams.toString() : "",

@@ -189,7 +189,6 @@ export default function ContentDetailPage() {
 
       if (!mapped) return;
 
-      // محتوای مرتبط : هم‌درس (یا هم‌پایه اگه درس نداشت)
       const related =
         mapped.categories.find(
           (category) => !category.group?.kind || category.group.kind === "subject",
@@ -263,7 +262,6 @@ export default function ContentDetailPage() {
   const handleDownload = async () => {
     if (!item) return;
 
-    // محتوای رایگان: فایل‌ها در خروجی عمومی هستن
     if (item.entryType === "free") {
       setFiles(item.files);
       return;

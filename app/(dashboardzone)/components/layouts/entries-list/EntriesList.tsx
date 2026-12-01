@@ -61,7 +61,6 @@ export const EntriesList = ({
                 const body = (
                     <div className="flex min-w-0 flex-1 items-center gap-4">
                         {bannerUrl ? (
-                            // eslint-disable-next-line @next/next/no-img-element
                             <img
                                 src={bannerUrl}
                                 alt={item.title}

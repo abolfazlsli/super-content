@@ -46,7 +46,6 @@ export default function Page() {
         }
     } , [])
 
-    // مدرس‌ها از روی محتواهای ذخیره شده
     const contentProviders = useMemo(() => {
         const names = Array.from(new Set(saved.map((item) => item.author || "بدون نام")))
         return names.map((name , index) => ({ id : index + 1 , name }))

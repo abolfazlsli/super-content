@@ -26,8 +26,6 @@ export type RoleRequest = {
   user: ZoneUser;
 };
 
-/* ---------------- saves (علاقه‌مندی‌ها) ---------------- */
-
 export const getSavedEntries = (querySize?: QuerySize | null) =>
   network<ListResponse<ContentEntry>>(`/users/saves?${qs(querySize)}`);
 
@@ -40,11 +38,9 @@ export const toggleSaveEntry = (entryId: string) =>
     "POST",
   );
 
-/* محتواهای خریداری شده */
 export const getPurchasedEntries = (querySize?: QuerySize | null) =>
   network<ListResponse<ContentEntry>>(`/users/purchased?${qs(querySize)}`);
 
-/* محتوا به همراه فایل‌ها (بر اساس سطح دسترسی کاربر) */
 export const getEntryWithFiles = (entryId: string) =>
   network<{ result: ContentEntry }>(
     `/users/entries/${pathSegment(entryId)}/files`,

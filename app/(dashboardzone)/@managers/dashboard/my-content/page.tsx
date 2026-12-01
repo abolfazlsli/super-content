@@ -64,7 +64,6 @@ export default function page() {
     )
 }
 
-/* فقط محتوای تایید شده صفحه عمومی دارد */
 function toItem(entry: ContentEntry) {
     const item = mapEntry(entry);
     return {

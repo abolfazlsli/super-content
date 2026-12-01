@@ -19,7 +19,6 @@ export default function EducationLevelSelector() {
 
   const taxonomy = useTaxonomy();
 
-  // پایه‌ها گروه‌بندی شده بر اساس مقطع
   const grades = taxonomy.grades.map((group) => ({
     label: group.name,
     title: group.name,

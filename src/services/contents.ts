@@ -156,7 +156,6 @@ export function mapEntry(entry: ContentEntry): ContentItem {
     .map((item) => ({ label: item.fild.name, value: displayValue(item) }))
     .filter((item) => item.value);
 
-  // دسته‌بندی‌ها بر اساس نوع گروهشون (پایه / درس / نوع محتوا)
   const byKind = (kind: string) =>
     entry.categorys.filter((category) =>
       kind === "subject"
@@ -195,7 +194,6 @@ export function mapEntry(entry: ContentEntry): ContentItem {
   };
 }
 
-/* ---------------- api ---------------- */
 
 export async function getContents(
   params: GetContentsParams = {},
@@ -208,7 +206,6 @@ export async function getContents(
   searchParams.set("offset", String(offset));
   searchParams.set("size", String(size));
 
-  // هر شناسه یک شرط AND در بکند (دسته‌بندی یا گروه)
   params.categories
     ?.filter(Boolean)
     .forEach((category) => searchParams.append("category", category));

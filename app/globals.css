@@ -737,7 +737,6 @@ select {
   }
 }
 
-/* اسکرول باریک که فقط موقع هاور دیده میشه */
 .cu-content-scroll {
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;

@@ -55,7 +55,6 @@ export type EntriesSummary = {
     likes : number
 }
 
-/* خلاصه محتواهای معلم برای داشبورد */
 export const getMyEntriesSummary = () =>
     network<{ result : EntriesSummary }>(`/content/entry/summary`)
 

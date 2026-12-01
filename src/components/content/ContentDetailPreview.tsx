@@ -101,7 +101,6 @@ export default function ContentDetailPreview({
             </div>
             <div className="flex flex-col items-center px-2 py-7 text-center sm:py-10 lg:py-6">
               {bannerUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={bannerUrl}
                   alt={content.title}

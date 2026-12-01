@@ -64,13 +64,11 @@ export const FieldsBox = () => {
   const [submitting, setSubmitting] = useState(false);
   const [form] = Form.useForm<ContentFormValues>();
 
-  // کل آبجکت فیلدهای انتخاب‌شده (بین صفحه‌ها حفظ می‌شود)
   const [selectedMap, setSelectedMap] = useState<Record<string, Field>>({});
 
   const handleGetFields = async () => {
     setLoading(true);
     try {
-      // صفحه ۱ => offset 0 | صفحه ۲ => offset 30 | صفحه ۳ => offset 60
       const res = await getFields({
         size: PAGE_SIZE,
         offset: (page - 1) * PAGE_SIZE,
@@ -78,7 +76,7 @@ export const FieldsBox = () => {
 
       if (res.sucsess) {
         setFields(res.data.data.result);
-        setTotal(res.data.data.total); // مطابق پاسخ API خودتان تنظیم کنید
+        setTotal(res.data.data.total);
       } else {
         message.error("دریافت فیلدها با خطا مواجه شد");
       }
@@ -136,7 +134,6 @@ const handleSubmit = async (values: ContentFormValues) => {
 };
   const selectedItems = useMemo(() => Object.values(selectedMap), [selectedMap]);
 
-  // جستجو فقط روی همین صفحه است
   const filteredFields = useMemo(() => {
     const q = search.trim().toLowerCase();
     if (!q) return fields;
@@ -192,7 +189,6 @@ const handleSubmit = async (values: ContentFormValues) => {
                         </Form.Item>
                     </Form>
                     </Modal>
-      {/* نوار انتخاب‌شده‌ها */}
       <div className="sticky top-0 z-10 rounded-xl border border-gray-200 bg-white/90 p-3 shadow-sm backdrop-blur">
         <div className="mb-2 flex items-center justify-between">
           <Space>
@@ -246,7 +242,6 @@ const handleSubmit = async (values: ContentFormValues) => {
         )}
       </div>
 
-      {/* جستجو */}
       <Input
         allowClear
         size="large"
@@ -256,7 +251,6 @@ const handleSubmit = async (values: ContentFormValues) => {
         onChange={(e) => setSearch(e.target.value)}
       />
 
-      {/* لیست فیلدها */}
       <Spin spinning={loading}>
         {filteredFields.length ? (
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -310,7 +304,6 @@ const handleSubmit = async (values: ContentFormValues) => {
         )}
       </Spin>
 
-      {/* صفحه‌بندی */}
       {total > PAGE_SIZE && (
         <div className="flex justify-center p-5" dir="ltr">
           <Pagination

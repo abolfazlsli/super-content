@@ -14,7 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     : undefined;
   const siteUrl = configuredSiteUrl ?? vercelSiteUrl;
 
-  // Never publish localhost or an invented production domain in a sitemap.
   if (!siteUrl) return [];
 
   return publicRoutes.map((route) => ({

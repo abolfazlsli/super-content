@@ -5,7 +5,6 @@ import { CuButton } from "../../../../../src/components/widgets/buttons"
 import { UserInfo } from "../../../../../src/store/user-store/type"
 import Link from "next/link"
 
-/* دکمه اصلی هدر برای هر نقش */
 const headerAction: Record<UserInfo["role"], { href: string, label: string, icon: React.ReactNode }> = {
     managers: { href: "/dashboard/instance-list", label: "افزودن محتوا", icon: <Plus /> },
     admin: { href: "/dashboard/accept-contents", label: "تایید محتوا", icon: <FileCheck /> },

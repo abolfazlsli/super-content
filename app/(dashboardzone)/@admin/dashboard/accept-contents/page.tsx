@@ -118,7 +118,6 @@ export default function Page() {
                 {preview && (
                     <div className="flex flex-col gap-3 text-sm">
                         {safeHttpUrl(preview.bannerUrl) && (
-                            // eslint-disable-next-line @next/next/no-img-element
                             <img src={safeHttpUrl(preview.bannerUrl)} alt={preview.title} loading="lazy" decoding="async" className="max-h-60 w-full rounded-2xl object-cover" />
                         )}
                         {preview.description && <p className="text-slate-600">{preview.description}</p>}

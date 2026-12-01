@@ -8,7 +8,6 @@ import {
   type GetContentsParams,
 } from "../../services/contents";
 
-/* دریافت محتوا برای سکشن‌های صفحه اصلی */
 export function useHomeContents(sort: GetContentsParams["sort"], size = 12) {
   const [items, setItems] = useState<ContentItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -35,7 +34,6 @@ export function useHomeContents(sort: GetContentsParams["sort"], size = 12) {
   return { items, loading };
 }
 
-/* تبدیل به props کارت محتوا */
 export const toCardProps = (item: ContentItem) => ({
   title: item.title,
   description: item.description,

@@ -63,7 +63,6 @@ export default function ContentsFilters({
     setSearchText(query);
   }, [query]);
 
-  // مقطع‌ها (گروه) و پایه‌های هر مقطع (دسته‌بندی)
   const baseOptions = useMemo(
     () => taxonomy.grades.map((group) => ({ value: group.id, label: group.name })),
     [taxonomy.grades],
@@ -77,7 +76,6 @@ export default function ContentsFilters({
     [taxonomy.grades, base],
   );
 
-  // گروه درسی قابل انتخابه (همه درس‌های گروه) یا یک درس خاص
   const subjectOptions = useMemo(
     () =>
       taxonomy.subjects.map((group) => ({

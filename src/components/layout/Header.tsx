@@ -65,7 +65,6 @@ const subjectIcons: { match: string; icon: typeof BookOpen }[] = [
   { match: "شیمی", icon: Microscope },
 ];
 
-/* منوی پایه‌ها : مقطع (گروه) ← پایه (دسته‌بندی) ، درس‌ها از گروه‌های درسی */
 const useGradeMenuItems = (): GradeMenuItem[] => {
   const { grades, subjects } = useTaxonomy();
 
@@ -180,7 +179,6 @@ const mobileNavigation = [
 const formatCount = (value: number) =>
   new Intl.NumberFormat("fa-IR").format(value);
 
-/* مگامنو : مقطع‌ها ← پایه‌ها (راست) ، درس‌ها و نوع محتوای پایه انتخاب شده با تعداد واقعی (چپ) */
 const CategoriesMegaMenu = memo(function CategoriesMegaMenu() {
   const { grades, subjects, types, loading } = useTaxonomy();
   const [activeGrade, setActiveGrade] = useState<string | null>(null);
@@ -210,7 +208,6 @@ const CategoriesMegaMenu = memo(function CategoriesMegaMenu() {
     };
   }, [gradeIds, subjects, types]);
 
-  // پیش‌فرض اولین پایه
   const activeId = activeGrade ?? gradeIds[0] ?? null;
   const activeGroup = grades.find((group) =>
     group.categories.some((category) => category.id === activeId),

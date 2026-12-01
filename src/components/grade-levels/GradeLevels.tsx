@@ -57,7 +57,6 @@ export interface EducationGroup {
   grades: GradeLevel[];
 }
 
-/* استایل‌ها به ترتیب روی مقطع‌ها و لینک‌های نوع محتوا تکرار میشن */
 const groupStyles = [
   {
     icon: School,
@@ -113,7 +112,6 @@ export default function GradeLevels() {
   const taxonomy = useTaxonomy();
   const [counts, setCounts] = useState<CategoryCounts>({});
 
-  // چهار نوع محتوای اول به عنوان لینک سریع هر پایه
   const gradeQuickLinks: GradeQuickLink[] = useMemo(
     () =>
       taxonomy.types.slice(0, 4).map((type, index) => ({
