@@ -12,11 +12,7 @@ export default function ContentsHeader({ total }: ContentsHeaderProps) {
   return (
     <>
       <div dir="rtl" className="relative z-0 w-full lg:hidden">
-        <div className="mx-auto flex w-[calc(100%-2.5rem)] max-w-6xl flex-col gap-2 md:w-[calc(100%-5rem)]">
-          <div className="flex w-full items-center overflow-hidden rounded-2xl bg-white px-3 py-4 shadow-cu">
-            <QuickLinks variant="contents" />
-          </div>
-
+        <div className="mx-auto flex w-[calc(100%-2.5rem)] max-w-6xl md:w-[calc(100%-5rem)]">
           <div className="flex w-full items-center rounded-2xl bg-white px-4 py-3 shadow-cu">
             <div className="flex w-full items-center justify-between gap-3">
               <h1 className="min-w-0 truncate whitespace-nowrap text-base font-black tracking-[-0.02em] text-(--text) md:text-lg">
@@ -31,10 +27,7 @@ export default function ContentsHeader({ total }: ContentsHeaderProps) {
         </div>
       </div>
 
-      <div
-        dir="rtl"
-        className="hidden h-[100px] w-full pt-3 lg:block"
-      >
+      <div dir="rtl" className="hidden h-[100px] w-full pt-3 lg:block">
         <div className="mx-auto h-[88px] w-[calc(100%-5rem)] max-w-[1392px]">
           <div
             dir="ltr"

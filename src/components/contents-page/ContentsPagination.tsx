@@ -1,6 +1,7 @@
+
 "use client";
 
-import { Pagination } from "antd";
+import { useMemo } from "react";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 
 interface ContentsPaginationProps {
@@ -15,50 +16,63 @@ const PAGE_SIZE_OPTIONS = [5, 10, 20, 30] as const;
 const PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
 
 const toPersianDigits = (value: number | string) =>
-  String(value).replace(
-    /\d/g,
-    (digit) => PERSIAN_DIGITS[Number(digit)],
-  );
+  String(value).replace(/\d/g, (digit) => PERSIAN_DIGITS[Number(digit)]);
 
-const renderPaginationItem = (
-  page: number,
-  type: string,
-  originalElement: React.ReactNode,
-) => {
-  if (type === "page") {
-    return (
-      <span
-        dir="rtl"
-        className="flex h-full w-full items-center justify-center"
-      >
-        {toPersianDigits(page)}
-      </span>
-    );
+type PaginationItem =
+  | { type: "page"; page: number }
+  | { type: "ellipsis"; direction: "backward" | "forward" };
+
+const buildPaginationItems = (
+  totalPages: number,
+  currentPage: number,
+): PaginationItem[] => {
+  if (totalPages <= 0) return [];
+
+  const pages = new Set<number>([
+    1,
+    totalPages,
+    currentPage,
+  ]);
+
+  if (currentPage > 1) pages.add(currentPage - 1);
+  if (currentPage < totalPages) pages.add(currentPage + 1);
+
+  const sorted = [...pages].sort((a, b) => a - b);
+  const items: PaginationItem[] = [];
+
+  for (let i = 0; i < sorted.length; i++) {
+    const page = sorted[i];
+
+    if (i > 0) {
+      const previous = sorted[i - 1];
+      const difference = page - previous;
+
+      if (difference === 2) {
+        items.push({
+          type: "page",
+          page: previous + 1,
+        });
+      } else if (difference > 2) {
+        items.push({
+          type: "ellipsis",
+          direction: previous < currentPage ? "forward" : "backward",
+        });
+      }
+    }
+
+    items.push({ type: "page", page });
   }
 
-  if (type === "prev") {
-    return (
-      <span
-        aria-label="صفحه قبل"
-        className="flex h-full w-full items-center justify-center"
-      >
-        <ChevronRight size={19} strokeWidth={2.2} />
-      </span>
-    );
-  }
+  return items;
+};
 
-  if (type === "next") {
-    return (
-      <span
-        aria-label="صفحه بعد"
-        className="flex h-full w-full items-center justify-center"
-      >
-        <ChevronLeft size={19} strokeWidth={2.2} />
-      </span>
-    );
-  }
-
-  return originalElement;
+const scrollToContentsTop = () => {
+  document
+    .querySelector<HTMLElement>("[data-contents-scroll]")
+    ?.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
 };
 
 export default function ContentsPagination({
@@ -68,44 +82,188 @@ export default function ContentsPagination({
   onChange,
   onPageSizeChange,
 }: ContentsPaginationProps) {
-  if (total <= pageSize) {
-    return null;
-  }
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+
+  const currentPage = Math.min(
+    Math.max(current, 1),
+    totalPages,
+  );
+
+  const paginationItems = useMemo(
+    () => buildPaginationItems(totalPages, currentPage),
+    [totalPages, currentPage],
+  );
+
+  // در صفحات زیاد، کنترل‌ها فشرده‌تر می‌شوند.
+  const compact = totalPages >= 8;
+
+  const goToPage = (page: number) => {
+    const nextPage = Math.min(
+      Math.max(page, 1),
+      totalPages,
+    );
+
+    if (nextPage === currentPage) return;
+
+    onChange(nextPage, pageSize);
+    scrollToContentsTop();
+  };
+
+  const handlePageSizeChange = (newPageSize: number) => {
+    onPageSizeChange(newPageSize);
+    scrollToContentsTop();
+  };
+
+  const handleEllipsisClick = (
+    direction: "backward" | "forward",
+  ) => {
+    const jumpSize = 5;
+
+    goToPage(
+      direction === "forward"
+        ? currentPage + jumpSize
+        : currentPage - jumpSize,
+    );
+  };
 
   return (
     <div
       dir="rtl"
-      className="mt-6 flex w-full justify-center px-1 pb-2 sm:mt-8"
+      className="mt-6 flex w-full min-w-0 justify-center px-1 pb-2 sm:mt-8"
     >
-      <div className="flex w-fit max-w-full items-center gap-2 rounded-2xl border border-(--border) bg-white p-1.5 shadow-[0_3px_14px_rgba(15,23,42,0.05)]">
-        <Pagination
-          current={current}
-          pageSize={pageSize}
-          total={total}
-          onChange={onChange}
-          showSizeChanger={false}
-          showQuickJumper={false}
-          responsive
-          hideOnSinglePage
-          className="contentsPagination"
-          itemRender={renderPaginationItem}
-        />
+      <div
+        className={`flex w-fit max-w-full min-w-0 flex-nowrap items-center justify-center rounded-2xl border border-(--border) bg-white shadow-[0_3px_14px_rgba(15,23,42,0.05)] ${
+          compact ? "gap-1 p-1" : "gap-1.5 p-1.5 sm:gap-2 sm:p-2"
+        }`}
+      >
+        {/* Page navigation */}
+        {totalPages > 1 && (
+          <div
+            className={`flex min-w-0 shrink items-center ${
+              compact ? "gap-0" : "gap-0.5 sm:gap-1"
+            }`}
+          >
+            {/* Previous page */}
+            <button
+              type="button"
+              onClick={() => goToPage(currentPage - 1)}
+              disabled={currentPage === 1}
+              aria-label="صفحه قبل"
+              className={`flex shrink-0 items-center justify-center rounded-lg text-(--text) transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-30 ${
+                compact
+                  ? "h-7 w-6"
+                  : "h-8 w-7 sm:h-9 sm:w-8"
+              }`}
+            >
+              <ChevronRight
+                size={compact ? 16 : 18}
+                strokeWidth={2.2}
+              />
+            </button>
 
-        <div className="h-7 w-px shrink-0 bg-(--border)" />
+            {/* Page numbers */}
+            <div
+              dir="rtl"
+              className={`flex min-w-0 shrink items-center justify-center ${
+                compact ? "gap-0" : "gap-[2px]"
+              }`}
+            >
+              {paginationItems.map((item, index) => {
+                if (item.type === "ellipsis") {
+                  return (
+                    <button
+                      key={`ellipsis-${item.direction}-${index}`}
+                      type="button"
+                      onClick={() => handleEllipsisClick(item.direction)}
+                      aria-label={
+                        item.direction === "forward"
+                          ? "پرش به صفحات جلو"
+                          : "پرش به صفحات عقب"
+                      }
+                      title={
+                        item.direction === "forward"
+                          ? "رفتن به صفحات بعدی"
+                          : "رفتن به صفحات قبلی"
+                      }
+                      className={`flex shrink-0 items-center justify-center rounded-md font-bold text-(--muted) transition-colors hover:bg-slate-100 hover:text-(--primary) ${
+                        compact
+                          ? "h-7 w-4 text-[10px]"
+                          : "h-8 w-5 text-xs sm:h-9"
+                      }`}
+                    >
+                      …
+                    </button>
+                  );
+                }
 
-        <div className="flex h-9 shrink-0 items-center gap-1.5 rounded-xl bg-slate-50 px-2">
-          <span className="whitespace-nowrap text-[10px] font-medium text-(--muted) sm:text-[11px]">
+                const isActive = item.page === currentPage;
+
+                return (
+                  <button
+                    key={item.page}
+                    type="button"
+                    onClick={() => goToPage(item.page)}
+                    aria-label={`صفحه ${toPersianDigits(item.page)}`}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`flex shrink-0 items-center justify-center rounded-lg font-semibold tabular-nums transition-all duration-200 ${
+                      compact
+                        ? "h-7 w-[25px] text-[10px]"
+                        : "h-8 w-[30px] text-xs sm:h-9"
+                    } ${
+                      isActive
+                        ? "bg-(--primary) text-white shadow-sm"
+                        : "text-(--text) hover:bg-slate-100"
+                    }`}
+                  >
+                    {toPersianDigits(item.page)}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Next page */}
+            <button
+              type="button"
+              onClick={() => goToPage(currentPage + 1)}
+              disabled={currentPage === totalPages}
+              aria-label="صفحه بعد"
+              className={`flex shrink-0 items-center justify-center rounded-lg text-(--text) transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-30 ${
+                compact
+                  ? "h-7 w-6"
+                  : "h-8 w-7 sm:h-9 sm:w-8"
+              }`}
+            >
+              <ChevronLeft
+                size={compact ? 16 : 18}
+                strokeWidth={2.2}
+              />
+            </button>
+          </div>
+        )}
+
+        {/* Divider */}
+        {totalPages > 1 && (
+          <div className="h-6 w-px shrink-0 bg-(--border)" />
+        )}
+
+        {/* Page size selector */}
+        <div
+          className={`flex h-9 shrink-0 items-center rounded-xl bg-slate-50 ${
+            compact ? "gap-1 px-1" : "gap-1.5 px-2"
+          }`}
+        >
+          <span className="whitespace-nowrap text-[10px] font-medium text-(--muted)">
             نمایش
           </span>
 
-          <div className="relative">
+          <div className="relative shrink-0">
             <select
               value={pageSize}
               onChange={(event) =>
-                onPageSizeChange(Number(event.target.value))
+                handlePageSizeChange(Number(event.target.value))
               }
               aria-label="تعداد محتوا در هر صفحه"
-              className="h-7 cursor-pointer appearance-none rounded-lg border border-(--border) bg-white pl-6 pr-2.5 text-sm font-bold text-(--text) outline-none transition-all duration-200 hover:border-(--border-hover) hover:bg-[#F4FAFF] focus:border-(--primary) focus:ring-2 focus:ring-[#DFF1FF]"
+              className="h-7 cursor-pointer appearance-none rounded-lg border border-(--border) bg-white pl-5 pr-2 text-xs font-bold text-(--text) outline-none transition-all duration-200 hover:border-(--border-hover) hover:bg-[#F4FAFF] focus:border-(--primary) focus:ring-2 focus:ring-[#DFF1FF]"
             >
               {PAGE_SIZE_OPTIONS.map((size) => (
                 <option key={size} value={size}>
@@ -116,12 +274,11 @@ export default function ContentsPagination({
 
             <ChevronDown
               size={12}
-              strokeWidth={2}
-              className="pointer-events-none absolute left-1.5 top-1/2 -translate-y-1/2 text-(--muted)"
+              className="pointer-events-none absolute left-1 top-1/2 -translate-y-1/2 text-(--muted)"
             />
           </div>
 
-          <span className="whitespace-nowrap text-[10px] font-medium text-(--muted) sm:text-[11px]">
+          <span className="hidden whitespace-nowrap text-[10px] font-medium text-(--muted) sm:inline">
             محتوا در صفحه
           </span>
         </div>

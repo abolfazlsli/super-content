@@ -54,7 +54,15 @@ type GradeMenuItem = {
   }[];
 };
 
-const gradeIcons = [PencilRuler, BookOpen, Calculator, Lightbulb, Brain, FlaskConical, GraduationCap];
+const gradeIcons = [
+  PencilRuler,
+  BookOpen,
+  Calculator,
+  Lightbulb,
+  Brain,
+  FlaskConical,
+  GraduationCap,
+];
 
 const subjectIcons: { match: string; icon: typeof BookOpen }[] = [
   { match: "ریاضی", icon: Calculator },
@@ -185,14 +193,19 @@ const CategoriesMegaMenu = memo(function CategoriesMegaMenu() {
   const [counts, setCounts] = useState<CategoryCounts>({});
 
   const gradeIds = useMemo(
-    () => grades.flatMap((group) => group.categories.map((category) => category.id)),
+    () =>
+      grades.flatMap((group) =>
+        group.categories.map((category) => category.id),
+      ),
     [grades],
   );
 
   useEffect(() => {
     let ignore = false;
     const cols = [
-      ...subjects.flatMap((group) => group.categories.map((category) => category.id)),
+      ...subjects.flatMap((group) =>
+        group.categories.map((category) => category.id),
+      ),
       ...types.map((type) => type.id),
     ];
     getCategoryCounts(gradeIds, cols)
@@ -248,7 +261,9 @@ const CategoriesMegaMenu = memo(function CategoriesMegaMenu() {
               >
                 <span>{group.name}</span>
                 {group.caption && (
-                  <span className="text-[10px] font-medium">{group.caption}</span>
+                  <span className="text-[10px] font-medium">
+                    {group.caption}
+                  </span>
                 )}
               </Link>
 
@@ -261,7 +276,10 @@ const CategoriesMegaMenu = memo(function CategoriesMegaMenu() {
                   return (
                     <Link
                       key={category.id}
-                      href={contentsHref({ base: group.id, level: category.id })}
+                      href={contentsHref({
+                        base: group.id,
+                        level: category.id,
+                      })}
                       onMouseEnter={() => setActiveGrade(category.id)}
                       className={`group flex! w-full! min-w-0! flex-nowrap! items-center! gap-2! rounded-xl px-3 py-2 text-right transition-all duration-200 ${
                         isActive
@@ -307,7 +325,10 @@ const CategoriesMegaMenu = memo(function CategoriesMegaMenu() {
               </div>
 
               <Link
-                href={contentsHref({ base: activeGroup.id, level: activeCategory.id })}
+                href={contentsHref({
+                  base: activeGroup.id,
+                  level: activeCategory.id,
+                })}
                 className="flex! shrink-0! items-center! gap-1! rounded-lg px-2 py-1.5 text-[11px] font-medium text-slate-500 transition-colors hover:bg-slate-50 hover:text-(--primary)"
               >
                 مشاهده همه
@@ -317,12 +338,18 @@ const CategoriesMegaMenu = memo(function CategoriesMegaMenu() {
 
             {types.length > 0 && (
               <div className="mt-4">
-                <p className="mb-2 text-[11px] font-bold text-slate-400">نوع محتوا</p>
+                <p className="mb-2 text-[11px] font-bold text-slate-400">
+                  نوع محتوا
+                </p>
                 <div className="flex flex-wrap gap-2">
                   {types.map((type) => (
                     <Link
                       key={type.id}
-                      href={contentsHref({ base: activeGroup.id, level: activeCategory.id, type: type.id })}
+                      href={contentsHref({
+                        base: activeGroup.id,
+                        level: activeCategory.id,
+                        type: type.id,
+                      })}
                       className="flex items-center gap-1.5 rounded-lg border border-slate-100 bg-slate-50/60 px-2.5 py-1.5 text-[12px] font-semibold text-slate-600 transition-colors hover:border-(--primary)/20 hover:bg-(--primary)/5 hover:text-(--primary)"
                     >
                       {type.name}
@@ -338,8 +365,8 @@ const CategoriesMegaMenu = memo(function CategoriesMegaMenu() {
             <div className="mt-5 grid grid-cols-2 gap-3">
               {subjects.map((group) => {
                 const Icon =
-                  subjectIcons.find((item) => group.name.includes(item.match))?.icon ??
-                  BookOpen;
+                  subjectIcons.find((item) => group.name.includes(item.match))
+                    ?.icon ?? BookOpen;
 
                 return (
                   <div
@@ -347,7 +374,11 @@ const CategoriesMegaMenu = memo(function CategoriesMegaMenu() {
                     className="rounded-xl border border-slate-100 bg-slate-50/40 p-3"
                   >
                     <Link
-                      href={contentsHref({ base: activeGroup.id, level: activeCategory.id, subject: group.id })}
+                      href={contentsHref({
+                        base: activeGroup.id,
+                        level: activeCategory.id,
+                        subject: group.id,
+                      })}
                       className="group flex items-center gap-2"
                     >
                       <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-white text-slate-400 shadow-sm ring-1 ring-slate-100 transition-colors group-hover:text-(--primary)">
@@ -363,7 +394,11 @@ const CategoriesMegaMenu = memo(function CategoriesMegaMenu() {
                         {group.categories.map((category) => (
                           <Link
                             key={category.id}
-                            href={contentsHref({ base: activeGroup.id, level: activeCategory.id, subject: category.id })}
+                            href={contentsHref({
+                              base: activeGroup.id,
+                              level: activeCategory.id,
+                              subject: category.id,
+                            })}
                             className="rounded-md bg-white px-2 py-1 text-[11px] text-slate-500 ring-1 ring-slate-100 transition-colors hover:text-(--primary) hover:ring-(--primary)/20"
                           >
                             {category.name}
@@ -388,7 +423,6 @@ const CategoriesMegaMenu = memo(function CategoriesMegaMenu() {
 export default function Header() {
   const { userInfo } = userStor();
   const pathname = usePathname();
-  const isContentsPage = pathname === "/contents";
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -414,13 +448,7 @@ export default function Header() {
 
   return (
     <>
-      <div
-        className={
-          isContentsPage
-            ? "relative z-10 w-full min-[1024px]:fixed min-[1024px]:inset-x-0 min-[1024px]:top-0 min-[1024px]:z-[99]"
-            : "fixed inset-x-0 top-0 z-[99] w-full"
-        }
-      >
+      <div className={"fixed inset-x-0 top-0 z-[99] w-full"}>
         <div className="absolute inset-0 rounded-b-[30%] backdrop-blur-2xl" />
         <div className="absolute inset-0 bottom-0 bg-linear-to-b from-white via-white/70 via-60% to-transparent" />
 
@@ -710,7 +738,10 @@ export default function Header() {
                             </span>
 
                             <Link
-                              href={contentsHref({ base: activeMobileGrade.baseId, level: activeMobileGrade.id })}
+                              href={contentsHref({
+                                base: activeMobileGrade.baseId,
+                                level: activeMobileGrade.id,
+                              })}
                               onClick={() => setMobileMenuOpen(false)}
                               className="shrink-0 whitespace-nowrap text-[11px] font-semibold text-(--primary)"
                             >
@@ -725,7 +756,11 @@ export default function Header() {
                               return (
                                 <Link
                                   key={subject.id}
-                                  href={contentsHref({ base: activeMobileGrade.baseId, level: activeMobileGrade.id, subject: subject.id })}
+                                  href={contentsHref({
+                                    base: activeMobileGrade.baseId,
+                                    level: activeMobileGrade.id,
+                                    subject: subject.id,
+                                  })}
                                   onClick={() => setMobileMenuOpen(false)}
                                   className="group flex min-h-10 w-full min-w-0 items-center gap-2 rounded-lg border border-slate-100 bg-slate-50/50 px-2.5 py-2 transition-colors hover:border-(--primary)/20 hover:bg-(--primary)/5"
                                 >

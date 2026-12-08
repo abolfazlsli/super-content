@@ -233,7 +233,7 @@ export default function ContentCardCover({
 
       <span className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-lg bg-slate-900/80 px-2.5 py-1.5 text-[10px] font-medium text-white shadow-sm backdrop-blur-md">
         <BookOpen size={12} />
-        مشاهده محتوا
+        مشاهده محتواa
       </span>
     </div>
   );

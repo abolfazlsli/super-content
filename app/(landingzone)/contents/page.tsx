@@ -1,28 +1,26 @@
 "use client";
 
-import {
-  Suspense,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type CSSProperties,
-} from "react";
-
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
-import ContentsFilters from "../../../src/components/contents-page/ContentFilters";
+import QuickLinks from "../../../src/components/quick-links/QuickLinks";
+import ContentsFilters from "../../../src/components/contents-page/ContentsFilters";
 import ContentsHeader from "../../../src/components/contents-page/ContentsHeader";
 import ContentsList, {
   type ContentsListItem,
 } from "../../../src/components/contents-page/ContentsList";
 import ContentsPagination from "../../../src/components/contents-page/ContentsPagination";
-
 import {
   getContents,
   mapEntry,
   type ContentItem,
 } from "../../../src/services/contents";
+// ************
+import {
+  mockContents,
+  USE_MOCK_CONTENTS,
+} from "../../../src/components/contents-page/mockContents";
+// ************
 
 function ContentsPageContent() {
   const router = useRouter();
@@ -36,8 +34,12 @@ function ContentsPageContent() {
     searchParams.get("type") ?? "",
   );
   const [query, setQuery] = useState(searchParams.get("q") ?? "");
+
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(5);
+
+  const [contents, setContents] = useState<ContentItem[]>([]);
+  const [total, setTotal] = useState(0);
 
   useEffect(() => {
     setSort(searchParams.get("sort") ?? "");
@@ -61,9 +63,9 @@ function ContentsPageContent() {
       params.set(key, value);
     }
 
-    const query = params.toString();
+    const nextQuery = params.toString();
 
-    router.replace(query ? `/contents?${query}` : "/contents");
+    router.replace(nextQuery ? `/contents?${nextQuery}` : "/contents");
   };
 
   const handleSortChange = (value: string) => {
@@ -87,9 +89,9 @@ function ContentsPageContent() {
 
     params.delete("level");
 
-    const query = params.toString();
+    const nextQuery = params.toString();
 
-    router.replace(query ? `/contents?${query}` : "/contents");
+    router.replace(nextQuery ? `/contents?${nextQuery}` : "/contents");
   };
 
   const handleLevelChange = (value: string) => {
@@ -110,33 +112,6 @@ function ContentsPageContent() {
     updateFilterQuery("type", value);
   };
 
-  const [contents, setContents] = useState<ContentItem[]>([]);
-  const [total, setTotal] = useState(0);
-  const filterPanelRef = useRef<HTMLElement | null>(null);
-  const [filterPanelHeight, setFilterPanelHeight] = useState(0);
-
-  useEffect(() => {
-    const filterPanel = filterPanelRef.current;
-
-    if (!filterPanel || typeof ResizeObserver === "undefined") {
-      return;
-    }
-
-    const updateFilterPanelHeight = () => {
-      const nextHeight = Math.ceil(filterPanel.getBoundingClientRect().height);
-      setFilterPanelHeight((height) =>
-        height === nextHeight ? height : nextHeight,
-      );
-    };
-
-    updateFilterPanelHeight();
-
-    const resizeObserver = new ResizeObserver(updateFilterPanelHeight);
-    resizeObserver.observe(filterPanel);
-
-    return () => resizeObserver.disconnect();
-  }, []);
-
   useEffect(() => {
     let ignore = false;
 
@@ -149,11 +124,13 @@ function ContentsPageContent() {
     })
       .then((res) => {
         if (ignore) return;
+
         setContents(res.result.map(mapEntry));
         setTotal(res.total);
       })
       .catch(() => {
         if (ignore) return;
+
         setContents([]);
         setTotal(0);
       });
@@ -183,7 +160,18 @@ function ContentsPageContent() {
     [contents],
   );
 
-  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  // ******************
+  const displayedTotal = USE_MOCK_CONTENTS ? mockContents.length : total;
+
+  const displayedContents = USE_MOCK_CONTENTS
+    ? mockContents.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+    : filteredContents;
+
+  const totalPages = Math.max(1, Math.ceil(displayedTotal / pageSize));
+
+  // ******************
+
+  // const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
   useEffect(() => {
     setCurrentPage((page) => Math.min(Math.max(page, 1), totalPages));
@@ -207,9 +195,9 @@ function ContentsPageContent() {
     params.delete("sort");
     params.delete("q");
 
-    const query = params.toString();
+    const nextQuery = params.toString();
 
-    router.replace(query ? `/contents?${query}` : "/contents");
+    router.replace(nextQuery ? `/contents?${nextQuery}` : "/contents");
   };
 
   const handlePageChange = (page: number) => {
@@ -221,21 +209,18 @@ function ContentsPageContent() {
     setCurrentPage(1);
   };
 
+  // Desktop wheel behavior:
+  // When the pointer is outside the results list, route wheel scrolling
+  // to the results list instead of scrolling the whole page.
   useEffect(() => {
     const handleWheel = (event: WheelEvent) => {
-      if (window.innerWidth < 1024) {
-        return;
-      }
+      if (window.innerWidth < 1024) return;
 
       const target = event.target;
 
-      if (!(target instanceof HTMLElement)) {
-        return;
-      }
+      if (!(target instanceof HTMLElement)) return;
 
-      if (target.closest("[data-contents-scroll]")) {
-        return;
-      }
+      if (target.closest("[data-contents-scroll]")) return;
 
       if (
         target.closest(
@@ -251,6 +236,7 @@ function ContentsPageContent() {
         element = element.parentElement
       ) {
         const { overflowY } = window.getComputedStyle(element);
+
         const scrollable =
           (overflowY === "auto" || overflowY === "scroll") &&
           element.scrollHeight > element.clientHeight;
@@ -259,7 +245,8 @@ function ContentsPageContent() {
 
         const canScroll =
           event.deltaY > 0
-            ? element.scrollTop + element.clientHeight < element.scrollHeight - 1
+            ? element.scrollTop + element.clientHeight <
+              element.scrollHeight - 1
             : element.scrollTop > 0;
 
         if (canScroll) return;
@@ -269,25 +256,19 @@ function ContentsPageContent() {
         "[data-contents-scroll]",
       );
 
-      if (!scrollContainer) {
-        return;
-      }
+      if (!scrollContainer) return;
 
       const maxScroll =
         scrollContainer.scrollHeight - scrollContainer.clientHeight;
 
-      if (maxScroll <= 0) {
-        return;
-      }
+      if (maxScroll <= 0) return;
 
       const nextScrollTop = Math.max(
         0,
         Math.min(maxScroll, scrollContainer.scrollTop + event.deltaY),
       );
 
-      if (nextScrollTop === scrollContainer.scrollTop) {
-        return;
-      }
+      if (nextScrollTop === scrollContainer.scrollTop) return;
 
       scrollContainer.scrollTop = nextScrollTop;
       event.preventDefault();
@@ -305,71 +286,88 @@ function ContentsPageContent() {
   return (
     <main
       dir="rtl"
-      className="contentsPage relative isolate flex min-h-screen w-full max-w-full flex-col overflow-x-clip bg-[#f7f8f8] [--contents-mobile-bottom-nav-height:4.5rem] [--contents-mobile-header-offset:0px] md:[--contents-mobile-bottom-nav-height:0px] md:[--contents-mobile-header-offset:0px] lg:h-[calc(100dvh-6rem)] lg:min-h-0 lg:overflow-hidden lg:[--contents-mobile-header-offset:6.5rem] lg:[--contents-side-width:clamp(16rem,18vw,17rem)] lg:[--contents-layout-gap:1.75rem]"
+      className="contentsPage relative isolate flex h-[calc(100dvh-9.5rem)] min-h-0 w-full max-w-full flex-col overflow-x-hidden overflow-y-auto bg-[#f7f8f8] [--contents-mobile-bottom-nav-height:4.5rem] [--contents-mobile-header-offset:0px] md:h-[calc(100dvh-6rem)] md:overflow-hidden md:[--contents-mobile-bottom-nav-height:0px] md:[--contents-mobile-header-offset:0px] lg:h-[calc(100dvh-6rem)] lg:overflow-hidden lg:[--contents-mobile-header-offset:6.5rem] lg:[--contents-side-width:clamp(16rem,18vw,17rem)] lg:[--contents-layout-gap:1.75rem]"
     >
-      <ContentsHeader total={total} />
+      {/* Mobile quick links: the only part that scrolls away */}
+      <div className="mx-auto w-[calc(100%-2.5rem)] max-w-6xl shrink-0 pt-1 md:hidden">
+        <div className="flex w-full items-center overflow-hidden rounded-2xl bg-white px-3 py-4 shadow-cu">
+          <QuickLinks variant="contents" />
+        </div>
+      </div>
 
-      <div className="mx-auto flex min-h-0 w-[calc(100%-2.5rem)] max-w-6xl flex-1 flex-col pb-6 pt-3 sm:pt-4 md:w-[calc(100%-5rem)] md:pb-8 lg:w-[calc(100%-5rem)] lg:max-w-[1392px] lg:pb-16 lg:pt-5">
-        <div
-          dir="ltr"
-          className="flex min-h-0 w-full max-w-full flex-1 flex-col gap-3 lg:grid lg:h-full lg:grid-cols-[minmax(0,1fr)_var(--contents-side-width)] lg:items-start lg:gap-(--contents-layout-gap)"
-        >
-          <aside
-            dir="rtl"
-            ref={filterPanelRef}
-            className="relative sticky top-(--contents-mobile-header-offset) z-30 order-1 w-full max-w-full min-w-0 overflow-visible bg-[#f7f8f8] pb-1 before:pointer-events-none before:absolute before:-top-3 before:right-0 before:left-0 before:h-3 before:bg-[#f7f8f8] before:content-[''] lg:static lg:order-1 lg:col-start-2 lg:row-start-1 lg:h-full lg:bg-transparent lg:pb-0 lg:before:hidden"
-          >
-            <ContentsFilters
-              base={base}
-              setBase={handleBaseChange}
-              level={level}
-              setLevel={handleLevelChange}
-              subject={subject}
-              setSubject={handleSubjectChange}
-              contentType={contentType}
-              setContentType={handleContentTypeChange}
-              sort={sort}
-              setSort={handleSortChange}
-              query={query}
-              setQuery={(value) => {
-                setQuery(value);
-                setCurrentPage(1);
-                updateFilterQuery("q", value);
-              }}
-              onReset={resetFilters}
-            />
-          </aside>
+      {/* Sticky main area */}
+      <div className="contents-sticky-shell sticky top-0 flex h-full min-h-0 w-full shrink-0 flex-col bg-[#f7f8f8]">
+        {/* Page header */}
+        <div className="shrink-0 bg-[#f7f8f8] pt-2">
+          <ContentsHeader total={total} />
+        </div>
 
-          <section
-            dir="rtl"
-            style={
-              {
-                "--contents-filter-height": `${filterPanelHeight}px`,
-              } as CSSProperties
-            }
-            className="relative order-2 flex h-[calc(100dvh-var(--contents-mobile-header-offset)-var(--contents-filter-height)-var(--contents-mobile-bottom-nav-height))] min-h-0 w-full max-w-full min-w-0 flex-col bg-[#f7f8f8] max-lg:h-auto! max-lg:flex-none! lg:col-start-1 lg:row-start-1 lg:h-full lg:bg-transparent"
+        {/* Main contents area */}
+        <div className="mx-auto flex min-h-0 w-[calc(100%-2.5rem)] max-w-6xl flex-1 flex-col pb-0 pt-3 sm:pt-4 md:w-[calc(100%-5rem)] md:pb-0 lg:w-[calc(100%-5rem)] lg:max-w-[1392px] lg:pb-0 lg:pt-4">
+          <div
+            dir="ltr"
+            className="contents-layout flex min-h-0 w-full max-w-full flex-1 flex-col gap-3 lg:grid lg:h-full lg:min-h-0 lg:grid-cols-[minmax(0,1fr)_var(--contents-side-width)] lg:grid-rows-[minmax(0,1fr)] lg:items-stretch lg:gap-(--contents-layout-gap)"
           >
-            <div
-              dir="ltr"
-              data-contents-scroll
-              style={{ scrollbarGutter: "auto" }}
-              className="cu-content-scroll contents-list-scroll min-h-0 w-full max-w-full flex-1 overflow-y-auto overscroll-contain pb-4 max-lg:flex-none max-lg:overflow-visible max-lg:overscroll-auto lg:pl-2 lg:pr-1 lg:pt-1"
+            {/* Filters */}
+            <aside
+              dir="rtl"
+              className="contents-filter-slot z-30 order-1 w-full max-w-full min-w-0 shrink-0 overflow-visible bg-[#f7f8f8] pb-3 lg:static lg:order-1 lg:col-start-2 lg:row-start-1 lg:h-full lg:min-h-0 lg:overflow-hidden lg:bg-transparent lg:pb-0"
             >
-              <div dir="rtl" className="min-h-full w-full">
-                <ContentsList items={filteredContents} />
+              <ContentsFilters
+                base={base}
+                setBase={handleBaseChange}
+                level={level}
+                setLevel={handleLevelChange}
+                subject={subject}
+                setSubject={handleSubjectChange}
+                contentType={contentType}
+                setContentType={handleContentTypeChange}
+                sort={sort}
+                setSort={handleSortChange}
+                query={query}
+                setQuery={(value) => {
+                  setQuery(value);
+                  setCurrentPage(1);
+                  updateFilterQuery("q", value);
+                }}
+                onReset={resetFilters}
+              />
+            </aside>
 
-                <div className="pt-4">
-                  <ContentsPagination
-                    current={currentPage}
-                    pageSize={pageSize}
-                    total={total}
-                    onChange={handlePageChange}
-                    onPageSizeChange={handlePageSizeChange}
-                  />
+            {/* Results */}
+            <section
+              dir="rtl"
+              className="contents-results-slot relative order-2 flex min-h-0 w-full max-w-full min-w-0 flex-1 flex-col bg-[#f7f8f8] lg:col-start-1 lg:row-start-1 lg:h-full lg:bg-transparent"
+            >
+              <div
+                dir="ltr"
+                data-contents-scroll
+                className="cu-content-scroll contents-list-scroll min-h-0 w-full max-w-full flex-1 overflow-y-auto overscroll-contain pb-4 lg:pl-2 lg:pr-1 lg:pt-1"
+              >
+                <div dir="rtl" className="flex min-h-full w-full flex-col">
+                  {/* <ContentsList items={filteredContents} /> */}
+                  <ContentsList items={displayedContents} />
+
+                  <div className="pt-4">
+                    {/* <ContentsPagination
+                      current={currentPage}
+                      pageSize={pageSize}
+                      total={total}
+                      onChange={handlePageChange}
+                      onPageSizeChange={handlePageSizeChange}
+                    /> */}
+                    <ContentsPagination
+                      current={currentPage}
+                      pageSize={pageSize}
+                      total={displayedTotal}
+                      onChange={handlePageChange}
+                      onPageSizeChange={handlePageSizeChange}
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
-          </section>
+            </section>
+          </div>
         </div>
       </div>
     </main>
