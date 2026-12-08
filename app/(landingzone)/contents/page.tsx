@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
 import QuickLinks from "../../../src/components/quick-links/QuickLinks";
@@ -15,12 +15,6 @@ import {
   mapEntry,
   type ContentItem,
 } from "../../../src/services/contents";
-// ************
-import {
-  mockContents,
-  USE_MOCK_CONTENTS,
-} from "../../../src/components/contents-page/mockContents";
-// ************
 
 function ContentsPageContent() {
   const router = useRouter();
@@ -40,6 +34,12 @@ function ContentsPageContent() {
 
   const [contents, setContents] = useState<ContentItem[]>([]);
   const [total, setTotal] = useState(0);
+
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+
+  const mainRef = useRef<HTMLElement>(null);
+  const quickLinksRef = useRef<HTMLDivElement>(null);
+  const movingQuickLinksOutRef = useRef(false);
 
   useEffect(() => {
     setSort(searchParams.get("sort") ?? "");
@@ -160,18 +160,7 @@ function ContentsPageContent() {
     [contents],
   );
 
-  // ******************
-  const displayedTotal = USE_MOCK_CONTENTS ? mockContents.length : total;
-
-  const displayedContents = USE_MOCK_CONTENTS
-    ? mockContents.slice((currentPage - 1) * pageSize, currentPage * pageSize)
-    : filteredContents;
-
-  const totalPages = Math.max(1, Math.ceil(displayedTotal / pageSize));
-
-  // ******************
-
-  // const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
   useEffect(() => {
     setCurrentPage((page) => Math.min(Math.max(page, 1), totalPages));
@@ -208,6 +197,72 @@ function ContentsPageContent() {
     setPageSize(Math.min(size, 30));
     setCurrentPage(1);
   };
+
+  const handleMobileFiltersChange = (open: boolean) => {
+    setMobileFiltersOpen(open);
+
+    if (!open) {
+      movingQuickLinksOutRef.current = false;
+      return;
+    }
+
+    if (window.innerWidth >= 1024) return;
+
+    const main = mainRef.current;
+    const quickLinks = quickLinksRef.current;
+
+    if (!main || !quickLinks) return;
+
+    const mainRect = main.getBoundingClientRect();
+    const quickLinksRect = quickLinks.getBoundingClientRect();
+
+    const quickLinksIsVisible =
+      quickLinksRect.bottom > mainRect.top &&
+      quickLinksRect.top < mainRect.bottom;
+
+    if (!quickLinksIsVisible) return;
+
+    movingQuickLinksOutRef.current = true;
+
+    const targetScrollTop =
+      main.scrollTop + quickLinksRect.bottom - mainRect.top;
+
+    main.scrollTo({
+      top: targetScrollTop,
+      behavior: "smooth",
+    });
+  };
+
+  useEffect(() => {
+    const main = mainRef.current;
+    const quickLinks = quickLinksRef.current;
+
+    if (!main || !quickLinks) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (window.innerWidth >= 1024) return;
+
+        if (entry.isIntersecting) {
+          if (movingQuickLinksOutRef.current) return;
+
+          setMobileFiltersOpen(false);
+        } else {
+          movingQuickLinksOutRef.current = false;
+        }
+      },
+      {
+        root: main,
+        threshold: 0,
+      },
+    );
+
+    observer.observe(quickLinks);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
 
   // Desktop wheel behavior:
   // When the pointer is outside the results list, route wheel scrolling
@@ -285,11 +340,15 @@ function ContentsPageContent() {
 
   return (
     <main
+      ref={mainRef}
       dir="rtl"
       className="contentsPage relative isolate flex h-[calc(100dvh-9.5rem)] min-h-0 w-full max-w-full flex-col overflow-x-hidden overflow-y-auto bg-[#f7f8f8] [--contents-mobile-bottom-nav-height:4.5rem] [--contents-mobile-header-offset:0px] md:h-[calc(100dvh-6rem)] md:overflow-hidden md:[--contents-mobile-bottom-nav-height:0px] md:[--contents-mobile-header-offset:0px] lg:h-[calc(100dvh-6rem)] lg:overflow-hidden lg:[--contents-mobile-header-offset:6.5rem] lg:[--contents-side-width:clamp(16rem,18vw,17rem)] lg:[--contents-layout-gap:1.75rem]"
     >
       {/* Mobile quick links: the only part that scrolls away */}
-      <div className="mx-auto w-[calc(100%-2.5rem)] max-w-6xl shrink-0 pt-1 md:hidden">
+      <div
+        ref={quickLinksRef}
+        className="mx-auto w-[calc(100%-2.5rem)] max-w-6xl shrink-0 pt-1 md:hidden"
+      >
         <div className="flex w-full items-center overflow-hidden rounded-2xl bg-white px-3 py-4 shadow-cu">
           <QuickLinks variant="contents" />
         </div>
@@ -331,6 +390,8 @@ function ContentsPageContent() {
                   updateFilterQuery("q", value);
                 }}
                 onReset={resetFilters}
+                mobileOpen={mobileFiltersOpen}
+                onMobileOpenChange={handleMobileFiltersChange}
               />
             </aside>
 
@@ -345,21 +406,13 @@ function ContentsPageContent() {
                 className="cu-content-scroll contents-list-scroll min-h-0 w-full max-w-full flex-1 overflow-y-auto overscroll-contain pb-4 lg:pl-2 lg:pr-1 lg:pt-1"
               >
                 <div dir="rtl" className="flex min-h-full w-full flex-col">
-                  {/* <ContentsList items={filteredContents} /> */}
-                  <ContentsList items={displayedContents} />
+                  <ContentsList items={filteredContents} />
 
                   <div className="pt-4">
-                    {/* <ContentsPagination
-                      current={currentPage}
-                      pageSize={pageSize}
-                      total={total}
-                      onChange={handlePageChange}
-                      onPageSizeChange={handlePageSizeChange}
-                    /> */}
                     <ContentsPagination
                       current={currentPage}
                       pageSize={pageSize}
-                      total={displayedTotal}
+                      total={total}
                       onChange={handlePageChange}
                       onPageSizeChange={handlePageSizeChange}
                     />

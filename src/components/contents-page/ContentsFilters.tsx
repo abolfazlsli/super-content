@@ -23,6 +23,8 @@ interface ContentsFiltersProps {
   query?: string;
   setQuery?: (value: string) => void;
   onReset?: () => void;
+  mobileOpen?: boolean;
+  onMobileOpenChange?: (open: boolean) => void;
 }
 
 type SelectOption = {
@@ -54,10 +56,15 @@ export default function ContentsFilters({
   query = "",
   setQuery,
   onReset,
+  mobileOpen,
+  onMobileOpenChange,
 }: ContentsFiltersProps) {
   const taxonomy = useTaxonomy();
+
   const [searchText, setSearchText] = useState(query);
-  const [mobileOpen, setMobileOpen] = useState(true);
+  const [internalMobileOpen, setInternalMobileOpen] = useState(false);
+
+  const isMobileOpen = mobileOpen ?? internalMobileOpen;
 
   useEffect(() => {
     setSearchText(query);
@@ -115,7 +122,7 @@ export default function ContentsFilters({
       onSearch={(value) => setQuery(value.trim())}
       placeholder="جستجو در محتوا..."
       allowClear
-      size="large"
+      size="medium"
       className="mobile-filter-search"
     />
   ) : null;
@@ -127,7 +134,13 @@ export default function ContentsFilters({
   const selectedContentType = contentType || undefined;
 
   const toggleMobileFilters = () => {
-    setMobileOpen((open) => !open);
+    const nextOpen = !isMobileOpen;
+
+    if (onMobileOpenChange) {
+      onMobileOpenChange(nextOpen);
+    } else {
+      setInternalMobileOpen(nextOpen);
+    }
   };
 
   return (
@@ -241,23 +254,24 @@ export default function ContentsFilters({
       {/* Mobile filters */}
       <div className="w-full lg:hidden">
         <div className="overflow-hidden rounded-2xl border border-(--border) bg-white shadow-cu">
-          <div className="flex items-center gap-2 border-b border-(--border) px-3 py-2">
+          {/* Mobile heading */}
+          <div className="flex items-center gap-1.5 border-b border-(--border) px-2.5 py-1.5">
             <button
               type="button"
               onClick={toggleMobileFilters}
-              aria-expanded={mobileOpen}
+              aria-expanded={isMobileOpen}
               aria-controls="mobile-contents-filter-fields"
-              className="flex min-w-0 flex-1 items-center gap-3 text-right"
+              className="flex min-w-0 flex-1 items-center gap-2.5 text-right"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-(--primary-light) text-(--primary)">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-(--primary-light) text-sm text-(--primary)">
                 <FilterOutlined />
               </span>
 
               <span className="min-w-0 flex-1">
-                <span className="block text-[11px] font-black text-(--text)">
+                <span className="block text-[10px] font-black text-(--text)">
                   فیلترها
                 </span>
-                <span className="mt-0.5 block text-[9px] font-medium text-(--muted)">
+                <span className="mt-0.5 block text-[8px] font-medium text-(--muted)">
                   گزینه‌های موردنظر خودت را انتخاب کن
                 </span>
               </span>
@@ -268,39 +282,40 @@ export default function ContentsFilters({
               icon={<ReloadOutlined />}
               onClick={onReset}
               aria-label="پاک کردن فیلترها"
-              className="flex! h-9! w-9! shrink-0! items-center! justify-center! rounded-xl! p-0! text-(--muted)! hover:bg-(--surface)! hover:text-(--primary)!"
+              className="flex! h-8! w-8! shrink-0! items-center! justify-center! rounded-lg! p-0! text-xs! text-(--muted)! hover:bg-(--surface)! hover:text-(--primary)!"
             />
 
             <Button
               type="text"
-              aria-label={mobileOpen ? "بستن فیلترها" : "باز کردن فیلترها"}
-              aria-expanded={mobileOpen}
+              aria-label={isMobileOpen ? "بستن فیلترها" : "باز کردن فیلترها"}
+              aria-expanded={isMobileOpen}
               aria-controls="mobile-contents-filter-fields"
               onClick={toggleMobileFilters}
-              className="flex! h-9! w-9! shrink-0! items-center! justify-center! rounded-xl! p-0! text-(--muted)! transition-all! duration-300! hover:bg-(--surface)! hover:text-(--primary)!"
+              className="flex! h-8! w-8! shrink-0! items-center! justify-center! rounded-lg! p-0! text-(--muted)! transition-all! duration-300! hover:bg-(--surface)! hover:text-(--primary)!"
               icon={
                 <DownOutlined
-                  className={`transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    mobileOpen ? "rotate-180" : "rotate-0"
+                  className={`text-[10px]! transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isMobileOpen ? "rotate-180" : "rotate-0"
                   }`}
                 />
               }
             />
           </div>
 
+          {/* Animated fields */}
           <div
             id="mobile-contents-filter-fields"
             className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-              mobileOpen
+              isMobileOpen
                 ? "grid-rows-[1fr] opacity-100"
                 : "pointer-events-none grid-rows-[0fr] opacity-0"
             }`}
-            aria-hidden={!mobileOpen}
+            aria-hidden={!isMobileOpen}
           >
             <div className="min-h-0 overflow-hidden">
               <div
                 dir="rtl"
-                className="grid grid-cols-2 gap-2.5 px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3"
+                className="grid grid-cols-2 gap-2 px-2.5 py-2 sm:gap-3 sm:px-4 sm:py-3"
               >
                 {searchBox && (
                   <div className="col-span-2 min-w-0">{searchBox}</div>
@@ -312,7 +327,7 @@ export default function ContentsFilters({
                     onChange={setSort}
                     options={sortOptions}
                     className={mobileSelectClassName}
-                    size="large"
+                    size="medium"
                     labelRender={({ label }) => (
                       <span className="whitespace-nowrap">{label}</span>
                     )}
@@ -327,7 +342,7 @@ export default function ContentsFilters({
                     options={baseOptions}
                     allowClear
                     className={mobileSelectClassName}
-                    size="large"
+                    size="medium"
                   />
                 </div>
 
@@ -340,7 +355,7 @@ export default function ContentsFilters({
                     allowClear
                     disabled={!base}
                     className={mobileSelectClassName}
-                    size="large"
+                    size="medium"
                   />
                 </div>
 
@@ -352,7 +367,7 @@ export default function ContentsFilters({
                     options={subjectOptions}
                     allowClear
                     className={mobileSelectClassName}
-                    size="large"
+                    size="medium"
                   />
                 </div>
 
@@ -364,7 +379,7 @@ export default function ContentsFilters({
                     options={contentTypeOptions}
                     allowClear
                     className={mobileSelectClassName}
-                    size="large"
+                    size="medium"
                   />
                 </div>
               </div>
