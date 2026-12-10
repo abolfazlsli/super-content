@@ -180,40 +180,46 @@ export default function ContentDetailPage() {
     setLoading(true);
     setFiles(null);
 
-    getContentById(params.id).then((entry) => {
-      if (ignore) return;
+    getContentById(params.id)
+      .then((entry) => {
+        if (ignore) return;
 
-      const mapped = entry ? mapEntry(entry) : null;
-      setItem(mapped);
-      setLoading(false);
+        const mapped = entry ? mapEntry(entry) : null;
+        setItem(mapped);
+        setLoading(false);
 
-      if (!mapped) return;
+        if (!mapped) return;
 
-      const related =
-        mapped.categories.find(
-          (category) => !category.group?.kind || category.group.kind === "subject",
-        ) ?? mapped.categories.find((category) => category.group?.kind === "grade");
-
-      getContents({
-        size: 9,
-        categories: related ? [related.id] : [],
-      })
-        .then((res) => {
-          if (ignore) return;
-          setRelatedContents(
-            res.result
-              .filter((related) => related.id !== mapped.id)
-              .slice(0, 8)
-              .map((related) => createContentDetail(mapEntry(related))),
+        const related =
+          mapped.categories.find(
+            (category) =>
+              !category.group?.kind || category.group.kind === "subject",
+          ) ??
+          mapped.categories.find(
+            (category) => category.group?.kind === "grade",
           );
+
+        getContents({
+          size: 9,
+          categories: related ? [related.id] : [],
         })
-        .catch(() => setRelatedContents([]));
-    }).catch(() => {
-      if (ignore) return;
-      setItem(null);
-      setRelatedContents([]);
-      setLoading(false);
-    });
+          .then((res) => {
+            if (ignore) return;
+            setRelatedContents(
+              res.result
+                .filter((related) => related.id !== mapped.id)
+                .slice(0, 8)
+                .map((related) => createContentDetail(mapEntry(related))),
+            );
+          })
+          .catch(() => setRelatedContents([]));
+      })
+      .catch(() => {
+        if (ignore) return;
+        setItem(null);
+        setRelatedContents([]);
+        setLoading(false);
+      });
 
     if (isLoggedIn()) {
       getSavedEntriesIds().then((res) => {
@@ -300,7 +306,10 @@ export default function ContentDetailPage() {
 
   if (!item) {
     return (
-      <main dir="rtl" className="flex min-h-[60vh] flex-col items-center justify-center gap-4 bg-[#f7f8f8]">
+      <main
+        dir="rtl"
+        className="flex min-h-[60vh] flex-col items-center justify-center gap-4 bg-[#f7f8f8]"
+      >
         <h1 className="text-lg font-black text-slate-800">محتوا پیدا نشد</h1>
         <Link href="/contents" className="text-sm font-bold text-(--primary)">
           بازگشت به محتواها
@@ -583,7 +592,9 @@ export default function ContentDetailPage() {
             })}
           </div>
         ) : (
-          <p className="text-sm text-slate-500">فایلی برای این محتوا ثبت نشده است.</p>
+          <p className="text-sm text-slate-500">
+            فایلی برای این محتوا ثبت نشده است.
+          </p>
         )}
       </Modal>
     </main>

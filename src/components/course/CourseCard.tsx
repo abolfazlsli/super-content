@@ -28,7 +28,7 @@ export default function CourseCard({ course }: CourseCardProps) {
       />
 
       <div className="flex flex-1 flex-col p-4">
-        <h3 className="h-12 shrink-0 overflow-hidden text-right text-sm font-bold leading-6 text-slate-900 transition-colors group-hover:text-(--primary)">
+        <h3 className="h-12 shrink-0 overflow-hidden mx-auto text-right text-sm font-bold leading-6 text-slate-900 transition-colors group-hover:text-(--primary)">
           {course.title}
         </h3>
 

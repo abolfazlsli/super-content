@@ -1,4 +1,5 @@
 import ContentsCard from "./ContentsCard";
+import { SearchX } from "lucide-react";
 
 export interface ContentsListItem {
   id: number | string;
@@ -33,7 +34,7 @@ export default function ContentsList({ items }: ContentsListProps) {
           className="flex min-h-60 w-full flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-(--border) bg-white px-5 text-center shadow-cu sm:px-6"
         >
           <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-(--primary-light) text-2xl text-(--primary)">
-            −
+            <SearchX size={28} strokeWidth={2.2} />
           </div>
 
           <h3 className="text-base font-black text-(--text)">

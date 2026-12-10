@@ -1124,3 +1124,13 @@ select {
     height: 34px !important;
   }
 }
+
+@media (max-width: 1023px) {
+  .contentsPage {
+    direction: ltr;
+  }
+
+  .contentsPage > * {
+    direction: rtl;
+  }
+}
