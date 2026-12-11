@@ -77,4 +77,10 @@ export const MenuItems: {
         link: "/dashboard/wallet",
         roles: ["students", "managers"],
     },
+    {
+        icon: WalletOutlined,
+        label: "افزودن فیلد",
+        link: "/dashboard/create-filds",
+        roles: ["admin"],
+    },
 ];

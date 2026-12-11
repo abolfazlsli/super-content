@@ -11,6 +11,19 @@ export const getInstancese = (querySize : QuerySize | null) =>
     network(`/content/instances?offset=${querySize?.offset ?? 0}&size=${querySize?.size ?? 30}`)
 
 
+export type CreateFildsDto = {
+  name: string;
+  type_of: "str" | "int" | "bool" | "select" | "multiselect" | "file";
+  options: {
+    label: string;
+    value: string;
+    order: number;
+  }[];
+};
+
+export const createFilds = (data : CreateFildsDto) => 
+    network("/content/filds" , "POST" , data)
+
 
 export const archiveInstance = (id : string) =>
     network(`/content/instance/archive/${id}` , "DELETE")
