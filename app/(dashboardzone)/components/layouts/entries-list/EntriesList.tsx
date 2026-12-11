@@ -4,6 +4,7 @@ import { Empty, Pagination, Skeleton, Tag } from "antd";
 import Link from "next/link";
 import { FileText } from "lucide-react";
 import { ContentItem } from "../../../../../src/services/contents";
+import { safeHttpUrl } from "../../../../../src/utils/url";
 
 export const STATUS_META: Record<string, { label: string; color: string }> = {
     active: { label: "تایید شده", color: "green" },
@@ -56,13 +57,15 @@ export const EntriesList = ({
     return (
         <div dir="rtl" className="flex w-full flex-col gap-3">
             {items.map((item) => {
+                const bannerUrl = safeHttpUrl(item.bannerUrl);
                 const body = (
                     <div className="flex min-w-0 flex-1 items-center gap-4">
-                        {item.bannerUrl ? (
-                            // eslint-disable-next-line @next/next/no-img-element
+                        {bannerUrl ? (
                             <img
-                                src={item.bannerUrl}
+                                src={bannerUrl}
                                 alt={item.title}
+                                loading="lazy"
+                                decoding="async"
                                 className="h-14 w-14 shrink-0 rounded-2xl object-cover"
                             />
                         ) : (

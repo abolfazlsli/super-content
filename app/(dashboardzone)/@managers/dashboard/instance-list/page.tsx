@@ -73,7 +73,6 @@ export default function Page() {
                 </div>
             </div>
 
-            {/* Loading */}
             {loading ? (
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     {Array.from({ length: 6 }).map((_, index) => (
@@ -94,7 +93,6 @@ export default function Page() {
                     <Empty description="دسته‌بندی‌ای وجود ندارد" />
                 </div>
             ) : (
-                /* Cards */
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     {pageData.map((item, index) => {
                         const isFile = item.name.includes("جزوه");
@@ -125,7 +123,6 @@ export default function Page() {
                                         },
                                     }}
                                 >
-                                    {/* Decorative background */}
                                     <div
                                         className="
                                             pointer-events-none
@@ -145,7 +142,6 @@ export default function Page() {
                                         "
                                     />
 
-                                    {/* Top accent */}
                                     <div
                                         className="
                                             absolute
@@ -161,9 +157,7 @@ export default function Page() {
                                     />
 
                                     <div className="relative flex min-h-[250px] flex-col p-6">
-                                        {/* Top */}
                                         <div className="flex items-start justify-between">
-                                            {/* Icon */}
                                             <div
                                                 className="
                                                     flex

@@ -23,11 +23,8 @@ export interface TaxonomyGroup {
 }
 
 export interface Taxonomy {
-  /* مقطع‌ها (گروه) ← پایه‌ها (دسته‌بندی) */
   grades: TaxonomyGroup[];
-  /* گروه‌های درسی ← درس‌ها */
   subjects: TaxonomyGroup[];
-  /* دسته‌بندی‌های نوع محتوا */
   types: TaxonomyCategory[];
   all: TaxonomyGroup[];
 }
@@ -40,7 +37,6 @@ const loadTaxonomy = async (): Promise<Taxonomy> => {
   const groups: TaxonomyGroup[] = [];
   let offset = 0;
 
-  // همه گروه‌ها (هر درخواست حداکثر ۳۰ تا)
   while (true) {
     const res = await network<{ result: TaxonomyGroup[]; total: number }>(
       `/categorys/group-categories?offset=${offset}&size=30`,
@@ -53,7 +49,6 @@ const loadTaxonomy = async (): Promise<Taxonomy> => {
 
   return {
     grades: groups.filter((group) => group.kind === "grade"),
-    // گروه بدون نوع، گروه درسی حساب میشه
     subjects: groups.filter((group) => !group.kind || group.kind === "subject"),
     types: groups
       .filter((group) => group.kind === "type")
@@ -98,13 +93,11 @@ export function useTaxonomy() {
   return { ...taxonomy, loading };
 }
 
-/* پیدا کردن مقطعِ یک پایه */
 export const findGradeGroup = (taxonomy: Taxonomy, gradeId: string) =>
   taxonomy.grades.find((group) =>
     group.categories.some((category) => category.id === gradeId),
   );
 
-/* ---------------- لینک صفحه محتواها ---------------- */
 
 export type ContentsQuery = {
   base?: string;
@@ -124,7 +117,6 @@ export const contentsHref = (query: ContentsQuery) => {
   return text ? `/contents?${text}` : "/contents";
 };
 
-/* ---------------- آمار ---------------- */
 
 export type CategoryCounts = Record<string, Record<string, number>>;
 

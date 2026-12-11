@@ -5,7 +5,6 @@ import { CuButton } from "../../../../../src/components/widgets/buttons"
 import { UserInfo } from "../../../../../src/store/user-store/type"
 import Link from "next/link"
 
-/* دکمه اصلی هدر برای هر نقش */
 const headerAction: Record<UserInfo["role"], { href: string, label: string, icon: React.ReactNode }> = {
     managers: { href: "/dashboard/instance-list", label: "افزودن محتوا", icon: <Plus /> },
     admin: { href: "/dashboard/accept-contents", label: "تایید محتوا", icon: <FileCheck /> },
@@ -20,7 +19,7 @@ export const DashboardHeader = (userInfo : UserInfo) => {
         <div className="w-full flex justify-center items-center p-2 dashboard-scope">
             <div className="w-full flex justify-between items-center bg-white p-5 rounded-3xl shadow-cu">
                 <div className="w-[20%] flex justify-center items-center">
-                    <Logo />
+                    <Logo priority />
                 </div>
                 <div className="w-[60%] max-md:hidden! flex justify-center items-center">
                     <SearchBox />

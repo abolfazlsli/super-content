@@ -10,7 +10,6 @@ const STATUS_LABEL: Record<RoleRequest["status"], { label: string, color: string
     rejected: { label: "رد شده", color: "red" },
 }
 
-/* درخواست تغییر نقش دانش‌آموز به معلم */
 export const RoleRequestInfo = () => {
     const [request, setRequest] = useState<RoleRequest | null>(null)
     const [loading, setLoading] = useState(false)

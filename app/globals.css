@@ -23,6 +23,9 @@
     --border-hover: #C3E2EF;
 } */
 :root {
+  --font-landing: "vazirmatn", Tahoma, Arial, sans-serif;
+  --font-dashboard: "lahze", Tahoma, Arial, sans-serif;
+
   /* =========================
        Primary — Electric Blue
     ========================= */
@@ -75,20 +78,96 @@
 
 @font-face {
   font-family: "lahze";
-  src: url("/fonts/Lahzeh-FaNum-Regular.woff");
+  src: url("/fonts/Lahzeh-FaNum-Regular.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
 }
 
 @font-face {
   font-family: "vazirmatn";
-  src: url("/fonts/Vazirmatn-Regular.woff2");
+  src: url("/fonts/Vazirmatn-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
 }
 
+.landings-scope,
 .landings-scope * {
-  font-family: "vazirmatn" !important;
+  font-family: var(--font-landing) !important;
 }
 
+.dashboard-scope,
 .dashboard-scope * {
-  font-family: "lahze" !important;
+  font-family: var(--font-dashboard) !important;
+}
+
+body[data-font-zone="landing"]
+  :is(
+    .ant-message,
+    .ant-notification,
+    .ant-modal-wrap,
+    .ant-drawer,
+    .ant-dropdown,
+    .ant-select-dropdown,
+    .ant-picker-dropdown,
+    .ant-cascader-menus,
+    .ant-tree-select-dropdown,
+    .ant-popover,
+    .ant-tooltip,
+    .ant-popconfirm
+  ),
+body[data-font-zone="landing"]
+  :is(
+    .ant-message,
+    .ant-notification,
+    .ant-modal-wrap,
+    .ant-drawer,
+    .ant-dropdown,
+    .ant-select-dropdown,
+    .ant-picker-dropdown,
+    .ant-cascader-menus,
+    .ant-tree-select-dropdown,
+    .ant-popover,
+    .ant-tooltip,
+    .ant-popconfirm
+  )
+  * {
+  font-family: var(--font-landing) !important;
+}
+
+body[data-font-zone="dashboard"]
+  :is(
+    .ant-message,
+    .ant-notification,
+    .ant-modal-wrap,
+    .ant-drawer,
+    .ant-dropdown,
+    .ant-select-dropdown,
+    .ant-picker-dropdown,
+    .ant-cascader-menus,
+    .ant-tree-select-dropdown,
+    .ant-popover,
+    .ant-tooltip,
+    .ant-popconfirm
+  ),
+body[data-font-zone="dashboard"]
+  :is(
+    .ant-message,
+    .ant-notification,
+    .ant-modal-wrap,
+    .ant-drawer,
+    .ant-dropdown,
+    .ant-select-dropdown,
+    .ant-picker-dropdown,
+    .ant-cascader-menus,
+    .ant-tree-select-dropdown,
+    .ant-popover,
+    .ant-tooltip,
+    .ant-popconfirm
+  )
+  * {
+  font-family: var(--font-dashboard) !important;
 }
 
 * {
@@ -130,10 +209,29 @@ body {
   padding: 0;
   background-color: #f7f8f8;
 }
+
+/* Below-the-fold sections keep their layout footprint but avoid expensive
+   paint work until they approach the viewport. */
+.belowFoldSection {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-vazir), Tahoma, Arial, sans-serif;
+  font-family: var(--font-landing);
 }
 button,
 input,
@@ -645,11 +743,14 @@ select {
   }
 }
 
-/* اسکرول باریک که فقط موقع هاور دیده میشه */
+/* =========================================================
+   CONTENTS PAGE — SCROLLBAR
+   ========================================================= */
+
 .cu-content-scroll {
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;
-  scrollbar-gutter: stable;
+  scrollbar-gutter: auto;
   transition: scrollbar-color 0.2s ease;
 }
 
@@ -678,4 +779,358 @@ select {
 
 .cu-content-scroll::-webkit-scrollbar-thumb:hover {
   background: #aeb6c4;
+}
+
+/* =========================================================
+   CONTENTS PAGE — DESKTOP LAYOUT
+   ========================================================= */
+
+@media (min-width: 1024px) {
+  .contentsPage {
+    overflow: hidden !important;
+  }
+
+  .contents-sticky-shell {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .contents-layout {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .contents-filter-slot {
+    align-self: start;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .contents-filter-desktop {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    min-height: 0;
+  }
+
+  .contents-filter-desktop-panel {
+    display: flex;
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .contents-filter-desktop-body {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+    padding: 16px;
+  }
+
+  .contents-filter-desktop-body:hover {
+    scrollbar-color: #cfd5df transparent;
+  }
+
+  .contents-filter-desktop-body::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .contents-filter-desktop-body::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 9999px;
+  }
+
+  .contents-filter-desktop-body:hover::-webkit-scrollbar-thumb {
+    background: #cfd5df;
+  }
+
+  .contents-filter-desktop-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .contents-filter-desktop-heading > div {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .contents-filter-reset {
+    white-space: nowrap;
+  }
+
+  .contents-filter-desktop-fields {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(8px, 1.15vh, 15px);
+    margin-top: 16px !important;
+  }
+
+  .contents-filter-desktop-fields > * {
+    min-width: 0;
+    margin-block-start: 0 !important;
+    margin-block-end: 0 !important;
+  }
+
+  .contents-filter-desktop-fields > .h-px {
+    flex: 0 0 1px;
+  }
+
+  .contents-filter-desktop-fields .ant-select,
+  .contents-filter-desktop-fields .ant-select-single {
+    width: 100%;
+  }
+
+  .contents-filter-desktop-fields .ant-select-lg,
+  .contents-filter-desktop-fields .ant-select-lg .ant-select-selector {
+    min-height: 36px;
+  }
+
+  .contents-filter-desktop-fields .ant-select-lg .ant-select-selector {
+    padding-inline: 10px !important;
+  }
+
+  .contents-filter-desktop-fields .ant-select-selection-item,
+  .contents-filter-desktop-fields .ant-select-selection-placeholder {
+    font-size: 12px;
+  }
+
+  .contents-filter-desktop-fields .ant-input-search .ant-input-affix-wrapper,
+  .contents-filter-desktop-fields .ant-input-search .ant-input-search-button {
+    min-height: 36px;
+  }
+
+  .contents-filter-desktop-fields label {
+    margin-bottom: 5px !important;
+  }
+
+  .contents-results-slot {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .contents-list-scroll {
+    height: 100%;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* =========================================================
+   CONTENTS PAGE — SHORT DESKTOP HEIGHTS
+   Compact controls, internal filter scrolling
+   ========================================================= */
+
+@media (min-width: 1024px) and (max-height: 800px) {
+  .contents-filter-desktop-body {
+    padding: 12px;
+  }
+
+  .contents-filter-desktop-heading {
+    gap: 8px;
+  }
+
+  .contents-filter-desktop-heading > span:first-child {
+    width: 34px;
+    height: 34px;
+  }
+
+  .contents-filter-desktop-heading h2 {
+    font-size: 12px;
+  }
+
+  .contents-filter-desktop-heading p {
+    margin-top: 2px;
+    font-size: 9px;
+  }
+
+  .contents-filter-reset {
+    height: 30px !important;
+    padding-inline: 7px !important;
+    font-size: 10px !important;
+  }
+
+  .contents-filter-desktop-fields {
+    gap: 9px;
+    margin-top: 11px !important;
+  }
+
+  .contents-filter-desktop-fields label {
+    margin-bottom: 3px !important;
+    font-size: 11px !important;
+  }
+
+  .contents-filter-desktop-fields .ant-select-lg,
+  .contents-filter-desktop-fields .ant-select-lg .ant-select-selector {
+    min-height: 33px;
+  }
+
+  .contents-filter-desktop-fields .ant-select-lg .ant-select-selector {
+    padding-inline: 8px !important;
+  }
+
+  .contents-filter-desktop-fields .ant-select-selection-item,
+  .contents-filter-desktop-fields .ant-select-selection-placeholder {
+    font-size: 11px;
+    line-height: 31px !important;
+  }
+
+  .contents-filter-desktop-fields .ant-input-search .ant-input-affix-wrapper,
+  .contents-filter-desktop-fields .ant-input-search .ant-input-search-button {
+    min-height: 33px;
+  }
+}
+
+/* =========================================================
+   CONTENTS PAGE — VERY SHORT DESKTOP HEIGHTS
+   Keep vertical filter layout and scroll inside the panel
+   ========================================================= */
+
+@media (min-width: 1024px) and (max-height: 600px) {
+  .contents-filter-desktop-body {
+    padding: 9px;
+  }
+
+  .contents-filter-desktop-heading > span:first-child {
+    width: 30px;
+    height: 30px;
+  }
+
+  .contents-filter-desktop-heading p {
+    display: none;
+  }
+
+  .contents-filter-desktop-fields {
+    gap: 7px;
+    margin-top: 8px !important;
+  }
+
+  .contents-filter-desktop-fields label {
+    font-size: 10px !important;
+  }
+
+  .contents-filter-desktop-fields .ant-select-lg,
+  .contents-filter-desktop-fields .ant-select-lg .ant-select-selector {
+    min-height: 30px;
+  }
+
+  .contents-filter-desktop-fields .ant-select-selection-item,
+  .contents-filter-desktop-fields .ant-select-selection-placeholder {
+    font-size: 10px;
+    line-height: 28px !important;
+  }
+
+  .contents-filter-reset {
+    height: 27px !important;
+    font-size: 9px !important;
+  }
+}
+
+/* =========================================================
+   CONTENTS PAGE — MOBILE / TABLET SCROLL
+   QuickLinks scrolls away; main shell stays sticky
+   ========================================================= */
+
+@media (max-width: 1023px) {
+  .contentsPage {
+    overscroll-behavior-y: none;
+  }
+
+  .contents-sticky-shell {
+    position: sticky;
+    top: 0;
+    height: 100%;
+    min-height: 0;
+    flex: 0 0 100%;
+    overflow: hidden;
+  }
+
+  .contents-sticky-shell > div:last-child {
+    min-height: 0;
+    flex: 1 1 0;
+    overflow: hidden;
+  }
+
+  .contents-layout {
+    min-height: 0;
+    height: 100%;
+    flex: 1 1 0;
+  }
+
+  .contents-results-slot {
+    min-height: 0;
+    flex: 1 1 0;
+    overflow: hidden;
+  }
+
+  .contents-list-scroll {
+    min-height: 0;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mobile-filter-select .ant-select-selector {
+    height: 34px !important;
+    min-height: 34px !important;
+    padding-inline: 8px !important;
+    border-radius: 9px !important;
+    font-size: 11px !important;
+  }
+
+  .mobile-filter-select .ant-select-selection-item,
+  .mobile-filter-select .ant-select-selection-placeholder {
+    font-size: 11px !important;
+    line-height: 32px !important;
+  }
+
+  .mobile-filter-select .ant-select-selection-search-input {
+    font-size: 11px !important;
+  }
+
+  .mobile-filter-select .ant-select-arrow,
+  .mobile-filter-select .ant-select-clear {
+    font-size: 10px !important;
+  }
+
+  .mobile-filter-search .ant-input-affix-wrapper {
+    height: 34px !important;
+    min-height: 34px !important;
+    padding-inline: 8px !important;
+    border-radius: 9px !important;
+    font-size: 11px !important;
+  }
+
+  .mobile-filter-search .ant-input {
+    font-size: 11px !important;
+  }
+
+  .mobile-filter-search .ant-input-search-button {
+    width: 34px !important;
+    height: 34px !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  .contentsPage {
+    direction: ltr;
+  }
+
+  .contentsPage > * {
+    direction: rtl;
+  }
 }

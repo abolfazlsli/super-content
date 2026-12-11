@@ -1,20 +1,25 @@
-'use client'
-import { message } from "antd";
-import { UserAuthProvider } from "../../src/providers/userAuth";
-import { useRouter } from "next/navigation";
+import type { Metadata } from "next";
+import { webName } from "../data/webname";
+import ZoneProviders from "../zone-providers";
+import LoginZoneShell from "../../src/components/layout/LoginZoneShell";
 
-export default function RootLayout({children} : {children : React.ReactNode}) {
-    const router = useRouter()
-    return (
-        <>
-        <UserAuthProvider sucsessAction={() => {message.success("شما قبلا وارد شدید"); router.push("/")}} showMessage={true} messageInfo={{
-            text : "برای استفاده ابتدا لاگین کنید" ,
-            type : "info"
-        }}>
-            <div className="w-full landings-scope">
-                {children}
-            </div>
-        </UserAuthProvider>
-        </>
-    )
+export const metadata: Metadata = {
+  title: `ورود و ثبت‌نام | ${webName}`,
+  robots: {
+    index: false,
+    follow: false,
+  },
+  alternates: { canonical: "/login" },
+};
+
+export default function LoginZoneLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <ZoneProviders zone="landing">
+      <LoginZoneShell>{children}</LoginZoneShell>
+    </ZoneProviders>
+  );
 }

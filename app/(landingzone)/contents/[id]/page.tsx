@@ -33,6 +33,7 @@ import {
   toggleSaveEntry,
 } from "../../../../src/services/users";
 import { getCookie } from "../../../../src/services/cookie";
+import { safeHttpUrl } from "../../../../src/utils/url";
 
 interface ContentDetail {
   id: string;
@@ -179,36 +180,46 @@ export default function ContentDetailPage() {
     setLoading(true);
     setFiles(null);
 
-    getContentById(params.id).then((entry) => {
-      if (ignore) return;
+    getContentById(params.id)
+      .then((entry) => {
+        if (ignore) return;
 
-      const mapped = entry ? mapEntry(entry) : null;
-      setItem(mapped);
-      setLoading(false);
+        const mapped = entry ? mapEntry(entry) : null;
+        setItem(mapped);
+        setLoading(false);
 
-      if (!mapped) return;
+        if (!mapped) return;
 
-      // محتوای مرتبط : هم‌درس (یا هم‌پایه اگه درس نداشت)
-      const related =
-        mapped.categories.find(
-          (category) => !category.group?.kind || category.group.kind === "subject",
-        ) ?? mapped.categories.find((category) => category.group?.kind === "grade");
-
-      getContents({
-        size: 9,
-        categories: related ? [related.id] : [],
-      })
-        .then((res) => {
-          if (ignore) return;
-          setRelatedContents(
-            res.result
-              .filter((related) => related.id !== mapped.id)
-              .slice(0, 8)
-              .map((related) => createContentDetail(mapEntry(related))),
+        const related =
+          mapped.categories.find(
+            (category) =>
+              !category.group?.kind || category.group.kind === "subject",
+          ) ??
+          mapped.categories.find(
+            (category) => category.group?.kind === "grade",
           );
+
+        getContents({
+          size: 9,
+          categories: related ? [related.id] : [],
         })
-        .catch(() => setRelatedContents([]));
-    });
+          .then((res) => {
+            if (ignore) return;
+            setRelatedContents(
+              res.result
+                .filter((related) => related.id !== mapped.id)
+                .slice(0, 8)
+                .map((related) => createContentDetail(mapEntry(related))),
+            );
+          })
+          .catch(() => setRelatedContents([]));
+      })
+      .catch(() => {
+        if (ignore) return;
+        setItem(null);
+        setRelatedContents([]);
+        setLoading(false);
+      });
 
     if (isLoggedIn()) {
       getSavedEntriesIds().then((res) => {
@@ -257,7 +268,6 @@ export default function ContentDetailPage() {
   const handleDownload = async () => {
     if (!item) return;
 
-    // محتوای رایگان: فایل‌ها در خروجی عمومی هستن
     if (item.entryType === "free") {
       setFiles(item.files);
       return;
@@ -296,7 +306,10 @@ export default function ContentDetailPage() {
 
   if (!item) {
     return (
-      <main dir="rtl" className="flex min-h-[60vh] flex-col items-center justify-center gap-4 bg-[#f7f8f8]">
+      <main
+        dir="rtl"
+        className="flex min-h-[60vh] flex-col items-center justify-center gap-4 bg-[#f7f8f8]"
+      >
         <h1 className="text-lg font-black text-slate-800">محتوا پیدا نشد</h1>
         <Link href="/contents" className="text-sm font-bold text-(--primary)">
           بازگشت به محتواها
@@ -557,24 +570,31 @@ export default function ContentDetailPage() {
       >
         {files && files.length ? (
           <div className="flex flex-col gap-2">
-            {files.map((file) => (
-              <a
-                key={file.id}
-                href={file.url}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center justify-between gap-3 rounded-xl border border-slate-100 px-4 py-3 text-xs font-bold text-slate-700 transition-colors hover:border-(--primary) hover:text-(--primary)"
-              >
-                <span className="truncate">{file.fieldName}</span>
-                <span className="flex shrink-0 items-center gap-1.5 text-(--primary)">
-                  <DownloadOutlined />
-                  {file.name}
-                </span>
-              </a>
-            ))}
+            {files.map((file) => {
+              const url = safeHttpUrl(file.url);
+              if (!url) return null;
+
+              return (
+                <a
+                  key={file.id}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-100 px-4 py-3 text-xs font-bold text-slate-700 transition-colors hover:border-(--primary) hover:text-(--primary)"
+                >
+                  <span className="truncate">{file.fieldName}</span>
+                  <span className="flex shrink-0 items-center gap-1.5 text-(--primary)">
+                    <DownloadOutlined />
+                    {file.name}
+                  </span>
+                </a>
+              );
+            })}
           </div>
         ) : (
-          <p className="text-sm text-slate-500">فایلی برای این محتوا ثبت نشده است.</p>
+          <p className="text-sm text-slate-500">
+            فایلی برای این محتوا ثبت نشده است.
+          </p>
         )}
       </Modal>
     </main>

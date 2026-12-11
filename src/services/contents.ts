@@ -156,7 +156,6 @@ export function mapEntry(entry: ContentEntry): ContentItem {
     .map((item) => ({ label: item.fild.name, value: displayValue(item) }))
     .filter((item) => item.value);
 
-  // دسته‌بندی‌ها بر اساس نوع گروهشون (پایه / درس / نوع محتوا)
   const byKind = (kind: string) =>
     entry.categorys.filter((category) =>
       kind === "subject"
@@ -195,17 +194,18 @@ export function mapEntry(entry: ContentEntry): ContentItem {
   };
 }
 
-/* ---------------- api ---------------- */
 
 export async function getContents(
   params: GetContentsParams = {},
 ): Promise<ContentsResponse> {
   const searchParams = new URLSearchParams();
 
-  searchParams.set("offset", String(params.offset ?? 0));
-  searchParams.set("size", String(Math.min(params.size ?? 30, 30)));
+  const offset = Math.max(0, Math.floor(params.offset ?? 0));
+  const size = Math.min(Math.max(Math.floor(params.size ?? 30), 1), 30);
 
-  // هر شناسه یک شرط AND در بکند (دسته‌بندی یا گروه)
+  searchParams.set("offset", String(offset));
+  searchParams.set("size", String(size));
+
   params.categories
     ?.filter(Boolean)
     .forEach((category) => searchParams.append("category", category));
@@ -231,7 +231,7 @@ export async function getContents(
 
 export async function getContentById(id: string): Promise<ContentEntry | null> {
   const response = await network<{ result: ContentEntry }>(
-    `/categorys/categorys/entries/${id}`,
+    `/categorys/categorys/entries/${encodeURIComponent(id)}`,
     "GET",
   );
 

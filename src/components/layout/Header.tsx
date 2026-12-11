@@ -13,7 +13,7 @@ import {
 } from "@ant-design/icons";
 import { Badge, Button, Col, Dropdown, Row, Space } from "antd";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { memo, useEffect, useMemo, useState } from "react";
 import {
   BookOpen,
@@ -54,7 +54,15 @@ type GradeMenuItem = {
   }[];
 };
 
-const gradeIcons = [PencilRuler, BookOpen, Calculator, Lightbulb, Brain, FlaskConical, GraduationCap];
+const gradeIcons = [
+  PencilRuler,
+  BookOpen,
+  Calculator,
+  Lightbulb,
+  Brain,
+  FlaskConical,
+  GraduationCap,
+];
 
 const subjectIcons: { match: string; icon: typeof BookOpen }[] = [
   { match: "ریاضی", icon: Calculator },
@@ -65,7 +73,6 @@ const subjectIcons: { match: string; icon: typeof BookOpen }[] = [
   { match: "شیمی", icon: Microscope },
 ];
 
-/* منوی پایه‌ها : مقطع (گروه) ← پایه (دسته‌بندی) ، درس‌ها از گروه‌های درسی */
 const useGradeMenuItems = (): GradeMenuItem[] => {
   const { grades, subjects } = useTaxonomy();
 
@@ -140,7 +147,7 @@ export const DashboardMenu = () => {
       </Row>
 
       <Row>
-        <Link href="/register" className="w-full cursor-pointer">
+        <Link href="/dashboard/wallet" className="w-full cursor-pointer">
           <CuButton className="profileBtn" icon={<WalletOutlined />}>
             کیف پول
           </CuButton>
@@ -180,26 +187,40 @@ const mobileNavigation = [
 const formatCount = (value: number) =>
   new Intl.NumberFormat("fa-IR").format(value);
 
-/* مگامنو : مقطع‌ها ← پایه‌ها (راست) ، درس‌ها و نوع محتوای پایه انتخاب شده با تعداد واقعی (چپ) */
 const CategoriesMegaMenu = memo(function CategoriesMegaMenu() {
   const { grades, subjects, types, loading } = useTaxonomy();
   const [activeGrade, setActiveGrade] = useState<string | null>(null);
   const [counts, setCounts] = useState<CategoryCounts>({});
 
   const gradeIds = useMemo(
-    () => grades.flatMap((group) => group.categories.map((category) => category.id)),
+    () =>
+      grades.flatMap((group) =>
+        group.categories.map((category) => category.id),
+      ),
     [grades],
   );
 
   useEffect(() => {
+    let ignore = false;
     const cols = [
-      ...subjects.flatMap((group) => group.categories.map((category) => category.id)),
+      ...subjects.flatMap((group) =>
+        group.categories.map((category) => category.id),
+      ),
       ...types.map((type) => type.id),
     ];
-    getCategoryCounts(gradeIds, cols).then(setCounts);
+    getCategoryCounts(gradeIds, cols)
+      .then((nextCounts) => {
+        if (!ignore) setCounts(nextCounts);
+      })
+      .catch(() => {
+        if (!ignore) setCounts({});
+      });
+
+    return () => {
+      ignore = true;
+    };
   }, [gradeIds, subjects, types]);
 
-  // پیش‌فرض اولین پایه
   const activeId = activeGrade ?? gradeIds[0] ?? null;
   const activeGroup = grades.find((group) =>
     group.categories.some((category) => category.id === activeId),
@@ -240,7 +261,9 @@ const CategoriesMegaMenu = memo(function CategoriesMegaMenu() {
               >
                 <span>{group.name}</span>
                 {group.caption && (
-                  <span className="text-[10px] font-medium">{group.caption}</span>
+                  <span className="text-[10px] font-medium">
+                    {group.caption}
+                  </span>
                 )}
               </Link>
 
@@ -253,7 +276,10 @@ const CategoriesMegaMenu = memo(function CategoriesMegaMenu() {
                   return (
                     <Link
                       key={category.id}
-                      href={contentsHref({ base: group.id, level: category.id })}
+                      href={contentsHref({
+                        base: group.id,
+                        level: category.id,
+                      })}
                       onMouseEnter={() => setActiveGrade(category.id)}
                       className={`group flex! w-full! min-w-0! flex-nowrap! items-center! gap-2! rounded-xl px-3 py-2 text-right transition-all duration-200 ${
                         isActive
@@ -299,7 +325,10 @@ const CategoriesMegaMenu = memo(function CategoriesMegaMenu() {
               </div>
 
               <Link
-                href={contentsHref({ base: activeGroup.id, level: activeCategory.id })}
+                href={contentsHref({
+                  base: activeGroup.id,
+                  level: activeCategory.id,
+                })}
                 className="flex! shrink-0! items-center! gap-1! rounded-lg px-2 py-1.5 text-[11px] font-medium text-slate-500 transition-colors hover:bg-slate-50 hover:text-(--primary)"
               >
                 مشاهده همه
@@ -309,12 +338,18 @@ const CategoriesMegaMenu = memo(function CategoriesMegaMenu() {
 
             {types.length > 0 && (
               <div className="mt-4">
-                <p className="mb-2 text-[11px] font-bold text-slate-400">نوع محتوا</p>
+                <p className="mb-2 text-[11px] font-bold text-slate-400">
+                  نوع محتوا
+                </p>
                 <div className="flex flex-wrap gap-2">
                   {types.map((type) => (
                     <Link
                       key={type.id}
-                      href={contentsHref({ base: activeGroup.id, level: activeCategory.id, type: type.id })}
+                      href={contentsHref({
+                        base: activeGroup.id,
+                        level: activeCategory.id,
+                        type: type.id,
+                      })}
                       className="flex items-center gap-1.5 rounded-lg border border-slate-100 bg-slate-50/60 px-2.5 py-1.5 text-[12px] font-semibold text-slate-600 transition-colors hover:border-(--primary)/20 hover:bg-(--primary)/5 hover:text-(--primary)"
                     >
                       {type.name}
@@ -330,8 +365,8 @@ const CategoriesMegaMenu = memo(function CategoriesMegaMenu() {
             <div className="mt-5 grid grid-cols-2 gap-3">
               {subjects.map((group) => {
                 const Icon =
-                  subjectIcons.find((item) => group.name.includes(item.match))?.icon ??
-                  BookOpen;
+                  subjectIcons.find((item) => group.name.includes(item.match))
+                    ?.icon ?? BookOpen;
 
                 return (
                   <div
@@ -339,7 +374,11 @@ const CategoriesMegaMenu = memo(function CategoriesMegaMenu() {
                     className="rounded-xl border border-slate-100 bg-slate-50/40 p-3"
                   >
                     <Link
-                      href={contentsHref({ base: activeGroup.id, level: activeCategory.id, subject: group.id })}
+                      href={contentsHref({
+                        base: activeGroup.id,
+                        level: activeCategory.id,
+                        subject: group.id,
+                      })}
                       className="group flex items-center gap-2"
                     >
                       <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-white text-slate-400 shadow-sm ring-1 ring-slate-100 transition-colors group-hover:text-(--primary)">
@@ -355,7 +394,11 @@ const CategoriesMegaMenu = memo(function CategoriesMegaMenu() {
                         {group.categories.map((category) => (
                           <Link
                             key={category.id}
-                            href={contentsHref({ base: activeGroup.id, level: activeCategory.id, subject: category.id })}
+                            href={contentsHref({
+                              base: activeGroup.id,
+                              level: activeCategory.id,
+                              subject: category.id,
+                            })}
                             className="rounded-md bg-white px-2 py-1 text-[11px] text-slate-500 ring-1 ring-slate-100 transition-colors hover:text-(--primary) hover:ring-(--primary)/20"
                           >
                             {category.name}
@@ -380,7 +423,8 @@ const CategoriesMegaMenu = memo(function CategoriesMegaMenu() {
 export default function Header() {
   const { userInfo } = userStor();
   const pathname = usePathname();
-  const [loading, setLoading] = useState<boolean>(false);
+  const router = useRouter();
+  const [searchQuery, setSearchQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const [mobileCategoriesOpen, setMobileCategoriesOpen] = useState(false);
@@ -397,9 +441,14 @@ export default function Header() {
     gradeMenuItems.find((grade) => grade.id === mobileActiveGrade) ??
     gradeMenuItems[0];
 
+  const handleSearch = () => {
+    const query = searchQuery.trim();
+    if (query) router.push(contentsHref({ q: query }));
+  };
+
   return (
     <>
-      <div className="fixed inset-x-0 top-0 z-[99] w-full">
+      <div className={"fixed inset-x-0 top-0 z-[99] w-full"}>
         <div className="absolute inset-0 rounded-b-[30%] backdrop-blur-2xl" />
         <div className="absolute inset-0 bottom-0 bg-linear-to-b from-white via-white/70 via-60% to-transparent" />
 
@@ -409,6 +458,7 @@ export default function Header() {
               <Button
                 type="text"
                 shape="circle"
+                aria-label="باز کردن منو"
                 icon={<MenuOutlined />}
                 className="flex! h-9! w-9! shrink-0! items-center! justify-center! p-0! min-[1200px]:hidden!"
                 onClick={() => {
@@ -419,15 +469,22 @@ export default function Header() {
 
               <Link
                 href="/"
+                prefetch={false}
                 className="flex! shrink-0! items-center!"
                 aria-label="بعثت محتوا"
               >
-                <Logo />
+                <Logo priority />
               </Link>
 
               <div className="relative min-w-0 flex-1 max-w-md min-[1200px]:mx-6! min-[1200px]:ml-auto!">
                 <input
                   type="text"
+                  aria-label="جستجو در محتوا"
+                  value={searchQuery}
+                  onChange={(event) => setSearchQuery(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") handleSearch();
+                  }}
                   placeholder="جستجو در محتوا..."
                   className="h-11 w-full rounded-full bg-gray-100 px-5 text-sm outline-none transition focus:bg-white focus:ring-2 focus:ring-gray-200 max-md:h-9 max-md:px-4 max-md:text-[12px]"
                 />
@@ -436,6 +493,7 @@ export default function Header() {
               <nav className="flex shrink-0 items-center gap-6 max-[1199px]:hidden!">
                 <Link
                   href="/"
+                  prefetch={false}
                   aria-current={pathname === "/" ? "page" : undefined}
                   className={`relative flex h-full shrink-0 items-center whitespace-nowrap border-b-2 text-[15px] transition-colors ${
                     pathname === "/"
@@ -451,13 +509,15 @@ export default function Header() {
                   onMouseEnter={() => setCategoriesOpen(true)}
                   onMouseLeave={() => setCategoriesOpen(false)}
                 >
-                  <Link
-                    href="#"
-                    onClick={(event) => event.preventDefault()}
-                    className="shrink-0 whitespace-nowrap text-[15px] font-medium text-slate-800"
+                  <button
+                    type="button"
+                    aria-haspopup="menu"
+                    aria-expanded={categoriesOpen}
+                    onClick={() => setCategoriesOpen((open) => !open)}
+                    className="shrink-0 cursor-pointer whitespace-nowrap text-[15px] font-medium text-slate-800"
                   >
                     دسته‌بندی‌ها
-                  </Link>
+                  </button>
 
                   {categoriesOpen && (
                     <div className="absolute right-1/2 top-full z-[100] translate-x-1/2 pt-6">
@@ -468,6 +528,7 @@ export default function Header() {
 
                 <Link
                   href="/about-us"
+                  prefetch={false}
                   className="shrink-0 whitespace-nowrap text-[15px] font-medium text-slate-800"
                 >
                   درباره ما
@@ -475,6 +536,7 @@ export default function Header() {
 
                 <Link
                   href="/under-construction"
+                  prefetch={false}
                   className="shrink-0 whitespace-nowrap text-[15px] font-medium text-slate-800"
                 >
                   پشتیبانی
@@ -485,6 +547,7 @@ export default function Header() {
                 <Button
                   type="text"
                   shape="circle"
+                  aria-label="علاقه‌مندی‌ها"
                   className="cursor-pointer"
                   icon={<HeartOutlined style={{ fontSize: 19 }} />}
                 />
@@ -493,6 +556,7 @@ export default function Header() {
                   <Button
                     type="text"
                     shape="circle"
+                    aria-label="اعلان‌ها"
                     className="cursor-pointer"
                     icon={<BellOutlined style={{ fontSize: 19 }} />}
                   />
@@ -507,7 +571,6 @@ export default function Header() {
                   <Button
                     className="mt-0! flex! max-w-[180px]! cursor-pointer items-center! overflow-hidden bg-[#f5f7fb]! px-3! text-[#53617b]!"
                     icon={<CircleUserRound size={21} strokeWidth={1.8} />}
-                    loading={loading}
                   >
                     <span className="truncate">
                       {userInfo?.name ?? "ورود | ثبت نام"}
@@ -526,7 +589,6 @@ export default function Header() {
                   <Button
                     className="mt-0! h-10! max-w-[140px]! min-w-0! cursor-pointer! overflow-hidden bg-[#f5f7fb]! px-3! text-[#53617b]! max-[900px]:max-w-[110px]!"
                     icon={<CircleUserRound size={20} strokeWidth={1.8} />}
-                    loading={loading}
                   >
                     <span className="truncate text-sm">
                       {userInfo?.name ?? "ورود | ثبت نام"}
@@ -581,6 +643,7 @@ export default function Header() {
                       <Link
                         key={item.label}
                         href={item.href}
+                        prefetch={false}
                         onClick={() => setMobileMenuOpen(false)}
                         style={{
                           transitionDelay: mobileMenuOpen
@@ -675,7 +738,10 @@ export default function Header() {
                             </span>
 
                             <Link
-                              href={contentsHref({ base: activeMobileGrade.baseId, level: activeMobileGrade.id })}
+                              href={contentsHref({
+                                base: activeMobileGrade.baseId,
+                                level: activeMobileGrade.id,
+                              })}
                               onClick={() => setMobileMenuOpen(false)}
                               className="shrink-0 whitespace-nowrap text-[11px] font-semibold text-(--primary)"
                             >
@@ -690,7 +756,11 @@ export default function Header() {
                               return (
                                 <Link
                                   key={subject.id}
-                                  href={contentsHref({ base: activeMobileGrade.baseId, level: activeMobileGrade.id, subject: subject.id })}
+                                  href={contentsHref({
+                                    base: activeMobileGrade.baseId,
+                                    level: activeMobileGrade.id,
+                                    subject: subject.id,
+                                  })}
                                   onClick={() => setMobileMenuOpen(false)}
                                   className="group flex min-h-10 w-full min-w-0 items-center gap-2 rounded-lg border border-slate-100 bg-slate-50/50 px-2.5 py-2 transition-colors hover:border-(--primary)/20 hover:bg-(--primary)/5"
                                 >

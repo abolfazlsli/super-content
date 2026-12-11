@@ -14,7 +14,7 @@ export default function PopularContents() {
   return (
     <section
       dir="rtl"
-      className="mx-auto w-full max-w-[1440px] px-4 py-6 md:px-6"
+      className="belowFoldSection mx-auto w-full max-w-[1440px] px-4 py-6 md:px-6"
     >
       <div className="mb-5 flex items-end justify-between gap-4">
         <div className="min-w-0">

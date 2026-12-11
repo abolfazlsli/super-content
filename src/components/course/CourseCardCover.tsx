@@ -2,6 +2,7 @@
 
 import { PlayCircle } from "lucide-react";
 import { Tag } from "antd";
+import Image from "next/image";
 
 interface CourseCardCoverProps {
   image: string;
@@ -16,9 +17,11 @@ export default function CourseCardCover({
 }: CourseCardCoverProps) {
   return (
     <div className="relative aspect-video overflow-hidden bg-slate-100">
-      <img
+      <Image
         src={image}
         alt={title}
+        fill
+        sizes="(max-width: 768px) 90vw, (max-width: 1200px) 45vw, 320px"
         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
       />
 

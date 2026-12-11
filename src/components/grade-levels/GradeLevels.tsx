@@ -57,7 +57,6 @@ export interface EducationGroup {
   grades: GradeLevel[];
 }
 
-/* استایل‌ها به ترتیب روی مقطع‌ها و لینک‌های نوع محتوا تکرار میشن */
 const groupStyles = [
   {
     icon: School,
@@ -113,7 +112,6 @@ export default function GradeLevels() {
   const taxonomy = useTaxonomy();
   const [counts, setCounts] = useState<CategoryCounts>({});
 
-  // چهار نوع محتوای اول به عنوان لینک سریع هر پایه
   const gradeQuickLinks: GradeQuickLink[] = useMemo(
     () =>
       taxonomy.types.slice(0, 4).map((type, index) => ({
@@ -150,12 +148,23 @@ export default function GradeLevels() {
   }, [taxonomy.grades]);
 
   useEffect(() => {
+    let ignore = false;
     const rows = educationGroups.flatMap((group) =>
       group.grades.map((grade) => grade.id),
     );
     const cols = gradeQuickLinks.map((link) => link.id);
 
-    getCategoryCounts(rows, cols).then(setCounts);
+    getCategoryCounts(rows, cols)
+      .then((nextCounts) => {
+        if (!ignore) setCounts(nextCounts);
+      })
+      .catch(() => {
+        if (!ignore) setCounts({});
+      });
+
+    return () => {
+      ignore = true;
+    };
   }, [educationGroups, gradeQuickLinks]);
 
   const getCount = (typeId: string, gradeId: string) =>
@@ -166,7 +175,7 @@ export default function GradeLevels() {
   return (
     <section
       dir="rtl"
-      className="mx-auto w-full max-w-[90rem] px-[clamp(0.75rem,2vw,1.5rem)] py-[clamp(1.5rem,3vw,2rem)]"
+      className="belowFoldSection mx-auto w-full max-w-[90rem] px-[clamp(0.75rem,2vw,1.5rem)] py-[clamp(1.5rem,3vw,2rem)]"
     >
       <div className="mb-[clamp(1.25rem,2.5vw,1.75rem)] flex items-center justify-between gap-4">
         <div className="flex min-w-0 items-center gap-[clamp(0.625rem,1.25vw,0.75rem)]">

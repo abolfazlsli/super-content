@@ -1,5 +1,6 @@
 import { QuerySize } from "../../app/(dashboardzone)/types/basics";
 import { buildFormData, network } from "./network";
+const pathSegment = (value: string) => encodeURIComponent(value);
 
 export const getFields = (querySize : QuerySize | null) => network(`/content/filds?offset=${querySize?.offset ?? 0}&size=${querySize?.size ?? 30}`)
 
@@ -26,10 +27,10 @@ export const createFilds = (data : CreateFildsDto) =>
 
 
 export const archiveInstance = (id : string) =>
-    network(`/content/instance/archive/${id}` , "DELETE")
+    network(`/content/instance/archive/${pathSegment(id)}` , "DELETE")
 
 export const getInstanceFilds = (instance_id : string) =>
-    network(`/content/instance/filds/${instance_id}`)
+    network(`/content/instance/filds/${pathSegment(instance_id)}`)
 
 
 /* Entries */
@@ -67,7 +68,6 @@ export type EntriesSummary = {
     likes : number
 }
 
-/* خلاصه محتواهای معلم برای داشبورد */
 export const getMyEntriesSummary = () =>
     network<{ result : EntriesSummary }>(`/content/entry/summary`)
 

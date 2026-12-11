@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 
 import {
   BookOpen,
@@ -19,7 +20,6 @@ import {
 
 import { useTaxonomy } from "../../services/taxonomy";
 
-/* آیکن هر نوع محتوا بر اساس اسمش ؛ نوع جدید آیکن پیش‌فرض می‌گیره */
 const typeIcons: { match: string; icon: LucideIcon }[] = [
   { match: "گنجینه", icon: LibraryBig },
   { match: "سوال", icon: FileQuestion },
@@ -41,7 +41,7 @@ interface QuickLinksProps {
   variant?: "default" | "contents";
 }
 
-export default function QuickLinks({
+function QuickLinksContent({
   compact = false,
   variant = "default",
 }: QuickLinksProps) {
@@ -55,7 +55,6 @@ export default function QuickLinks({
 
   const { types } = useTaxonomy();
 
-  // در صفحه محتواها بقیه فیلترها حفظ میشن
   const buildContentsHref = (value: string) => {
     const params = new URLSearchParams(
       pathname === "/contents" ? searchParams.toString() : "",
@@ -172,5 +171,13 @@ export default function QuickLinks({
         })}
       </div>
     </div>
+  );
+}
+
+export default function QuickLinks(props: QuickLinksProps) {
+  return (
+    <Suspense fallback={null}>
+      <QuickLinksContent {...props} />
+    </Suspense>
   );
 }

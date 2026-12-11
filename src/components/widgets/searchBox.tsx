@@ -8,7 +8,6 @@ export const SearchBox = () => {
     const router = useRouter()
     const [query, setQuery] = useState("")
 
-    // جستجو در صفحه محتواها
     const handleSearch = () => {
         const q = query.trim()
         if (q) router.push(contentsHref({ q }))

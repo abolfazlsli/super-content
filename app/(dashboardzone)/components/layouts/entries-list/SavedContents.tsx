@@ -10,7 +10,6 @@ import { EntriesList } from "./EntriesList";
 
 const PAGE_SIZE = 10;
 
-/* لیست علاقه‌مندی‌های کاربر (دانش‌آموز و معلم) */
 export const SavedContents = () => {
     const [items, setItems] = useState<ContentItem[]>([]);
     const [total, setTotal] = useState(0);

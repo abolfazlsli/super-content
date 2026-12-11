@@ -65,7 +65,6 @@ const UNIQUE_PLACEMENTS = ["title", "caption", "badge", "banner"];
 const inputClassName =
     "h-13 rounded-2xl! border-slate-200! bg-slate-50! px-4! text-sm! shadow-none! transition-all hover:border-(--primary)! focus:border-(--primary)! focus:bg-white!";
 
-/* جایگاه پیش‌فرض هر فیلد: اولین متن عنوان، دومی کپشن، اولین انتخابی بج، اولین فایل بنر */
 const guessPlacements = (fields: Field[]) => {
     const used = new Set<string>();
     const result: Record<string, string> = {};
@@ -95,7 +94,6 @@ const isEmptyValue = (value: unknown) =>
     value === "" ||
     (Array.isArray(value) && value.length === 0);
 
-/* گزینه‌های گروه‌بندی شده : گروه ← دسته‌بندی‌ها */
 const groupedOptions = (groups: TaxonomyGroup[]) =>
     groups.map((group) => ({
         label: group.name,
@@ -120,7 +118,6 @@ export default function DynamicForm({
     const taxonomy = useTaxonomy();
     const [uploading, setUploading] = useState<Record<string, boolean>>({});
     const [submitting, setSubmitting] = useState(false);
-    // اگه ساخت entry موفق بود ولی ارسال دیتا خطا داد، دوباره entry نمی‌سازیم
     const [createdEntryId, setCreatedEntryId] = useState<string | null>(null);
 
     const entryType: EntryType = Form.useWatch("entry_type", form) ?? "free";
@@ -138,7 +135,6 @@ export default function DynamicForm({
         [placements]
     );
 
-    // بنر فقط برای فیلد فایل ؛ فیلد فایل فقط بنر یا محتوای اصلی
     const placementOptionsFor = (typeOf: Field["fild"]["type_of"]) =>
         placementOptions.filter((option) =>
             typeOf === "file"
@@ -283,7 +279,6 @@ export default function DynamicForm({
             return;
         }
 
-        // عنوان، کپشن، بج و بنر فقط یک بار
         const duplicated = UNIQUE_PLACEMENTS.find(
             (key) => filds.filter((item) => item.data.placement === key).length > 1
         );
@@ -433,7 +428,6 @@ export default function DynamicForm({
                             onFinish={handleSubmit}
                             requiredMark={false}
                         >
-                            {/* تنظیمات محتوا */}
                             <div className="mb-8 grid grid-cols-1 gap-x-8 gap-y-2 rounded-3xl bg-slate-50 p-5 md:grid-cols-3">
                                 <Form.Item
                                     name="entry_type"

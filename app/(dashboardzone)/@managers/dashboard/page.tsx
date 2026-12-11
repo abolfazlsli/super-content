@@ -18,11 +18,15 @@ export default function Page() {
     const [loading , setLoading] = useState(true)
 
     useEffect(() => {
+        let ignore = false
+
         getMyEntriesSummary().then((res) => {
+            if (ignore) return
             if (res.sucsess) setSummary(res.data.data.result)
         })
 
         getMyEntries({offset : 0 , size : 12}).then((res) => {
+            if (ignore) return
             if (res.sucsess) {
                 setContents(
                     (res.data.data.result as ContentEntry[]).map((entry) => {
@@ -35,7 +39,6 @@ export default function Page() {
                             instructor : STATUS_META[entry.status]?.label ?? entry.status ,
                             duration : item.updatedAt ,
                             owner_id : 0 ,
-                            // فقط محتوای تایید شده صفحه عمومی داره
                             href : entry.status === "active" ? item.href : "/dashboard/my-content" ,
                         }
                     })
@@ -43,6 +46,10 @@ export default function Page() {
             }
             setLoading(false)
         })
+
+        return () => {
+            ignore = true
+        }
     } , [])
 
     return (
