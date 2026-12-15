@@ -362,7 +362,7 @@ const CategoriesMegaMenu = memo(function CategoriesMegaMenu() {
               </div>
             )}
 
-            <div className="mt-5 grid grid-cols-2 gap-3">
+            <div className="mt-5 grid grid-cols-1 gap-3">
               {subjects.map((group) => {
                 const Icon =
                   subjectIcons.find((item) => group.name.includes(item.match))
