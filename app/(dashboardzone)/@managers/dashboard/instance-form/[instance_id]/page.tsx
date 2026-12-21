@@ -2,6 +2,7 @@
 
 import DynamicForm from "../../../../components/layouts/daynamic-form/daynamic-form";
 import { getInstanceFilds } from "../../../../../../src/services/fields";
+import { Skeleton } from "antd";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -13,6 +14,8 @@ export default function Page() {
     const [error, setError] = useState(false);
 
     useEffect(() => {
+        let ignore = false;
+
         const handleGetData = async () => {
             if (!instance_id) return;
 
@@ -22,34 +25,47 @@ export default function Page() {
                 const response = await getInstanceFilds(instance_id);
 
                 if (!response.sucsess) {
-                    setError(true);
+                    if (!ignore) setError(true);
                     return;
                 }
 
-                setData(response.data.data.result);
+                if (!ignore) setData(response.data.data.result);
             } catch (error) {
-                console.error(error);
-                setError(true);
+                if (!ignore) {
+                    console.error(error);
+                    setError(true);
+                }
             } finally {
-                setLoading(false);
+                if (!ignore) setLoading(false);
             }
         };
 
-        handleGetData();
+        void handleGetData();
+
+        return () => {
+            ignore = true;
+        };
     }, [instance_id]);
 
     if (loading) {
-        return <div>در حال دریافت اطلاعات...</div>;
+        return (
+            <section dir="rtl" className="min-h-full w-full rounded-3xl bg-white p-5">
+                <Skeleton active paragraph={{ rows: 8 }} />
+            </section>
+        );
     }
 
     if (error || !data) {
-        return <div>مشکلی در دریافت اطلاعات پیش آمد</div>;
+        return (
+            <section dir="rtl" className="flex min-h-full w-full items-center justify-center rounded-3xl bg-white p-5 text-sm text-slate-500">
+                مشکلی در دریافت اطلاعات پیش آمد
+            </section>
+        );
     }
 
     return (
-        <DynamicForm
-            instance={data.instance}
-            fields={data.filds}
-        />
+        <div dir="rtl" className="min-h-full w-full min-w-0">
+            <DynamicForm instance={data.instance} fields={data.filds} />
+        </div>
     );
 }

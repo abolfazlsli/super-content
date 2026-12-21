@@ -14,7 +14,7 @@ import {
 import { Badge, Button, Col, Dropdown, Row, Space } from "antd";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { memo, useEffect, useMemo, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import {
   BookOpen,
   Brain,
@@ -115,6 +115,7 @@ export const RegisterMenu = () => {
           <CuButton
             className="profileBtn mb-2! w-full!"
             icon={<LogIn size={19} strokeWidth={1.9} />}
+            iconPosition="end"
           >
             <span className="text-[15px] font-medium">ورود</span>
           </CuButton>
@@ -126,6 +127,7 @@ export const RegisterMenu = () => {
           <CuButton
             className="profileBtn"
             icon={<UserRoundPlus size={19} strokeWidth={1.9} />}
+            iconPosition="end"
           >
             <span className="text-[15px] font-medium">ثبت نام</span>
           </CuButton>
@@ -140,7 +142,7 @@ export const DashboardMenu = () => {
     <MenuHolder>
       <Row>
         <Link href="/dashboard" className="w-full! cursor-pointer">
-          <CuButton className="profileBtn w-full!" icon={<DashboardOutlined />}>
+          <CuButton className="profileBtn w-full!" icon={<DashboardOutlined />} iconPosition="end">
             داشبورد
           </CuButton>
         </Link>
@@ -148,7 +150,7 @@ export const DashboardMenu = () => {
 
       <Row>
         <Link href="/dashboard/wallet" className="w-full cursor-pointer">
-          <CuButton className="profileBtn" icon={<WalletOutlined />}>
+          <CuButton className="profileBtn" icon={<WalletOutlined />} iconPosition="end">
             کیف پول
           </CuButton>
         </Link>
@@ -430,6 +432,26 @@ export default function Header() {
   const [mobileCategoriesOpen, setMobileCategoriesOpen] = useState(false);
   const gradeMenuItems = useGradeMenuItems();
   const [mobileActiveGrade, setMobileActiveGrade] = useState("");
+  const desktopProfileButtonRef = useRef<HTMLButtonElement>(null);
+  const compactProfileButtonRef = useRef<HTMLButtonElement>(null);
+  const [profileMenuWidth, setProfileMenuWidth] = useState<number>();
+
+  useEffect(() => {
+    const buttons = [desktopProfileButtonRef.current, compactProfileButtonRef.current].filter(
+      (button): button is HTMLButtonElement => Boolean(button),
+    );
+    if (!buttons.length) return;
+
+    const updateWidth = () => {
+      const visibleButton = buttons.find((button) => button.getBoundingClientRect().width > 0);
+      if (visibleButton) setProfileMenuWidth(visibleButton.getBoundingClientRect().width);
+    };
+
+    updateWidth();
+    const observer = new ResizeObserver(updateWidth);
+    buttons.forEach((button) => observer.observe(button));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     setCategoriesOpen(false);
@@ -564,11 +586,13 @@ export default function Header() {
 
                 <Dropdown
                   trigger={["click"]}
+                  overlayStyle={{ width: profileMenuWidth, minWidth: 0 }}
                   popupRender={() =>
                     userInfo?.name ? <DashboardMenu /> : <RegisterMenu />
                   }
                 >
                   <Button
+                    ref={desktopProfileButtonRef}
                     className="mt-0! flex! max-w-[180px]! cursor-pointer items-center! overflow-hidden bg-[#f5f7fb]! px-3! text-[#53617b]!"
                     icon={<CircleUserRound size={21} strokeWidth={1.8} />}
                   >
@@ -582,11 +606,13 @@ export default function Header() {
               <div className="hidden shrink-0 items-center min-[768px]:flex! min-[1200px]:hidden!">
                 <Dropdown
                   trigger={["click"]}
+                  overlayStyle={{ width: profileMenuWidth, minWidth: 0 }}
                   popupRender={() =>
                     userInfo?.name ? <DashboardMenu /> : <RegisterMenu />
                   }
                 >
                   <Button
+                    ref={compactProfileButtonRef}
                     className="mt-0! h-10! max-w-[140px]! min-w-0! cursor-pointer! overflow-hidden bg-[#f5f7fb]! px-3! text-[#53617b]! max-[900px]:max-w-[110px]!"
                     icon={<CircleUserRound size={20} strokeWidth={1.8} />}
                   >

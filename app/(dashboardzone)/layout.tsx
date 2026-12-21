@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { webName } from "../data/webname";
 import ZoneProviders from "../zone-providers";
 import DashboardZoneShell from "../../src/components/layout/DashboardZoneShell";
 
 export const metadata: Metadata = {
-  title: `داشبورد | ${webName}`,
+  title: "داشبورد",
   robots: {
     index: false,
     follow: false,

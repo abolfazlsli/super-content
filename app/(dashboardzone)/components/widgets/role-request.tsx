@@ -20,7 +20,15 @@ export const RoleRequestInfo = () => {
     }
 
     useEffect(() => {
-        handleGetData()
+        let ignore = false
+
+        void getMyRoleRequest().then((res) => {
+            if (!ignore && res.sucsess) setRequest(res.data.data.result)
+        })
+
+        return () => {
+            ignore = true
+        }
     }, [])
 
     const handleSend = async () => {

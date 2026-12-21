@@ -1,10 +1,9 @@
 'use client'
-import { Book, UserPlus } from "lucide-react";
-import Link from "next/link";
+import { FileClock, Plus, UserRoundCheck } from "lucide-react";
 import { useEffect, useState } from "react";
-import { CounterCart } from "../../components/widgets/counterCart";
 import { ActionCart } from "../../components/widgets/actions-cart";
 import { ActionsCarts } from "../../components/data/actions-carts";
+import { DashboardSummaryCard } from "../../components/widgets/DashboardSummaryCard";
 import { getEntriesByStatus, getRoleRequests } from "../../../../src/services/users";
 
 export default function Page() {
@@ -31,36 +30,47 @@ export default function Page() {
 
     return (
         <>
-            <div className="p-2 flex justify-center items-center gap-3">
-                <Link href="/dashboard/accept-roles" className="p-2 w-[50%]">
-                    <CounterCart
-                        bgColor="#E8F5FF"
-                        Icon={<UserPlus className="text-[#1976D2]" />}
-                        counter={formatCount(roleRequests)}
-                        textColor="#1976D2"
-                        title="درخواست‌های تغییر نقش"
-                    />
-                </Link>
-
-                <Link href="/dashboard/accept-contents" className="p-2 w-[50%]">
-                    <CounterCart
-                        bgColor="#FFF3E0"
-                        Icon={<Book className="text-[#F57C00]" />}
-                        counter={formatCount(newContents)}
-                        textColor="#F57C00"
-                        title="محتواهای جدید"
-                    />
-                </Link>
-            </div>
-            <div className="w-full flex justify-center items-center p-2">
-                {
-                    ActionsCarts.map(
-                        (item , index) => (
-                            <ActionCart actionText={item.label} icon={<item.icon />} link={item.link} key={index} />
-                        )
-                    )
-                }
-            </div>
+            <section aria-label="خلاصه داشبورد" className="dashboard-summary-grid grid w-full grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                {[
+                    {
+                        href: "/dashboard/instance-list",
+                        title: "افزودن محتوا",
+                        detail: "محتوای تازه بسازید",
+                        value: "شروع",
+                        icon: Plus,
+                        background: "#d0f0fe",
+                        accent: "#0875a5",
+                    },
+                    {
+                        href: "/dashboard/accept-roles",
+                        title: "کاربران در انتظار نقش",
+                        detail: "درخواست‌های دسترسی",
+                        value: formatCount(roleRequests),
+                        icon: UserRoundCheck,
+                        background: "#d1ecdd",
+                        accent: "#26764d",
+                    },
+                    {
+                        href: "/dashboard/accept-contents",
+                        title: "محتواهای در انتظار تایید",
+                        detail: "محتواهای نیازمند بررسی",
+                        value: formatCount(newContents),
+                        icon: FileClock,
+                        background: "#f8eac9",
+                        accent: "#946316",
+                    },
+                ].map((card) => (
+                    <DashboardSummaryCard key={card.href} {...card} />
+                ))}
+            </section>
+            <section aria-labelledby="admin-actions-title" className="w-full pb-5 pt-4">
+                <h2 id="admin-actions-title" className="mb-3 px-1 text-base font-bold text-slate-800">مدیریت سریع</h2>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+                    {ActionsCarts.map((item) => (
+                        <ActionCart actionText={item.label} icon={<item.icon />} link={item.link} key={item.label} />
+                    ))}
+                </div>
+            </section>
         </>
     )
 }

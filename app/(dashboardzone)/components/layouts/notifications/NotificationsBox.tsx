@@ -9,6 +9,7 @@ import { userStor } from "../../../../../src/store/user-store/userStore";
 import { ContentEntry, formatDate, mapEntry } from "../../../../../src/services/contents";
 import { getMyEntries } from "../../../../../src/services/fields";
 import { getMyRoleRequest } from "../../../../../src/services/users";
+import { markDashboardNotificationsRead } from "../../../../../src/services/dashboard-notifications";
 
 type Notification = {
     id: string;
@@ -33,6 +34,7 @@ export const NotificationsBox = () => {
         let ignore = false;
 
         if (!userInfo) {
+            setLoading(false);
             return () => {
                 ignore = true;
             };
@@ -94,10 +96,16 @@ export const NotificationsBox = () => {
 
             if (ignore) return;
             setItems(result);
-            setLoading(false);
+            markDashboardNotificationsRead(userInfo.role, result.map((item) => item.id));
         };
 
-        void load();
+        void load()
+            .catch(() => {
+                if (!ignore) setItems([]);
+            })
+            .finally(() => {
+                if (!ignore) setLoading(false);
+            });
 
         return () => {
             ignore = true;
@@ -105,7 +113,7 @@ export const NotificationsBox = () => {
     }, [userInfo]);
 
     return (
-        <div className="w-full rounded-3xl bg-white p-5 mt-2">
+        <div className="w-full rounded-3xl bg-white p-5">
             <div className="mb-5">
                 <Title text="اعلان‌ها" />
             </div>
@@ -113,23 +121,23 @@ export const NotificationsBox = () => {
             {loading ? (
                 <Skeleton active />
             ) : !items.length ? (
-                <Empty description="اعلانی ندارید" className="py-10" />
+                <Empty description="اعلانی ندارید" className="dashboard-empty-state" />
             ) : (
                 <div className="flex flex-col gap-3">
                     {items.map((item) => {
                         const body = (
-                            <div className="flex items-start gap-3 rounded-2xl border border-slate-100 p-4 transition-shadow hover:shadow-cu">
-                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-(--primary-light) text-(--primary)">
+                            <div className="relative flex flex-row items-start gap-3 rounded-2xl border border-slate-100 p-3 transition-shadow hover:shadow-cu sm:items-start sm:p-4">
+                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-(--primary-light) text-(--primary) sm:h-11 sm:w-11">
                                     <Bell size={18} />
                                 </div>
-                                <div className="min-w-0 flex-1">
+                                <div className="min-w-0 flex-1 max-md:pl-14">
                                     <div className="flex flex-wrap items-center gap-2">
                                         <span className="truncate font-bold text-slate-800">{item.title}</span>
                                         <Tag color={item.color} className="m-0!">{item.tag}</Tag>
                                     </div>
-                                    <p className="mt-1 text-xs text-slate-500">{item.text}</p>
+                                    <p className="mt-1 line-clamp-2 text-xs leading-5 text-slate-500">{item.text}</p>
                                 </div>
-                                <span className="shrink-0 text-[10px] text-slate-400">{item.date}</span>
+                                <span className="absolute left-3 top-3 text-[10px] text-slate-400 sm:left-4 sm:top-4">{item.date}</span>
                             </div>
                         );
                         return item.href ? (

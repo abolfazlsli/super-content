@@ -1,25 +1,16 @@
-import { Book, BookAIcon, BookPlus, FormInput, HeadphonesIcon, Mail, Shapes, UserPlus, Wallet } from "lucide-react";
+import { Book, BookAIcon, FormInput, HeadphonesIcon, Mail, Shapes, Wallet } from "lucide-react";
 
 export const ActionsCarts = [
+
     {
-        label : "تایید دسترسی" ,
-        icon : UserPlus , 
-        link : "/dashboard/accept-roles"
-    } , 
-    {
-        label : "تایید محتوا" ,
-        icon : BookPlus , 
-        link : "/dashboard/accept-contents"
-    } ,
-    {
-        label : "لیست محوا ها" ,
+        label : "لیست محتوا ها" ,
         icon : Book , 
         link : "/dashboard/accept-contents"
     },
     {
         label : "ایجاد فیلد" ,
         icon : FormInput , 
-        link : "/dashboard/accept-contents"
+        link : "/dashboard/create-filds"
     } ,
     {
         label : "ایجاد نوع محتوا" ,
@@ -29,21 +20,21 @@ export const ActionsCarts = [
     {
         label : "نامه نگار" ,
         icon : Mail , 
-        link : "/dashboard/accept-contents"
+        link : null
     } ,
     {
         label : "پشتیبانی" ,
         icon : HeadphonesIcon , 
-        link : "/dashboard/accept-contents"
+        link : null
     } ,
     {
         label : "مالی" ,
         icon : Wallet , 
-        link : "/dashboard/accept-contents"
+        link : null
     } ,
     {
         label : "تگ و دسته بندی" ,
         icon : Shapes , 
-        link : "/dashboard/accept-contents"
+        link : null
     } ,
 ]

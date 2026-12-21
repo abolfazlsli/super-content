@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Eye, EyeOff, LockKeyhole, User2 } from "lucide-react"
+import { Eye, EyeOff, LoaderCircle, LockKeyhole, User2 } from "lucide-react"
 import { Button } from "antd"
 import Input from "../../../src/components/widgets/input"
 
@@ -15,18 +15,27 @@ export default function Page() {
     const [showPassword, setShowPassword] = useState(false)
     const [username , setUsername] = useState("")
     const [password , setPassword] = useState("")
+    const [isSubmitting, setIsSubmitting] = useState(false)
     const router = useRouter()
     const handleLogin = async () => {
-        const res = await createUsersLogin({
-            username : username ,
-            password : password
-        })
-        if (res.sucsess) {
-            setCookie("acsess_token" , res.data.data.result.token)
-            const user = await checkUserInfo()
-            if (user) {
-                router.push("/dashboard")
+        if (isSubmitting) return
+
+        setIsSubmitting(true)
+
+        try {
+            const res = await createUsersLogin({
+                username : username ,
+                password : password
+            })
+            if (res.sucsess) {
+                setCookie("acsess_token" , res.data.data.result.token)
+                const user = await checkUserInfo()
+                if (user) {
+                    router.push("/dashboard")
+                }
             }
+        } finally {
+            setIsSubmitting(false)
         }
     }
     return (
@@ -54,11 +63,13 @@ export default function Page() {
                 <div className="rounded-3xl border border-gray-200 bg-white p-7 shadow-sm sm:p-8">
                     <form
                         className="space-y-5"
+                        aria-busy={isSubmitting}
                         onSubmit={(event) => {
                             event.preventDefault()
                             void handleLogin()
                         }}
                     >
+                        <fieldset disabled={isSubmitting} className="contents">
                         {/* Email */}
                         <div>
                             <label
@@ -132,7 +143,7 @@ export default function Page() {
 
                             <label
                                 htmlFor="remember"
-                                className="cursor-pointer text-sm text-gray-600"
+                                className="cursor-pointer text-sm text-gray-600 py-2"
                             >
                                 مرا به خاطر بسپار
                             </label>
@@ -143,10 +154,16 @@ export default function Page() {
                             htmlType="submit"
                             type="primary"
                             size="large"
-                            className="h-12 w-full rounded-xl bg-(--primary)! text-sm font-semibold text-white transition hover:bg-black active:scale-[0.99]"
+                            disabled={isSubmitting}
+                            aria-busy={isSubmitting}
+                            className="group relative h-12 w-full overflow-hidden rounded-xl bg-(--primary)! text-sm font-semibold text-white shadow-[0_8px_24px_rgba(12,137,254,0.2)] transition duration-300 hover:bg-black active:scale-[0.99] disabled:cursor-wait disabled:opacity-100"
                         >
-                            ورود به حساب
+                            <span className="relative inline-flex items-center justify-center gap-2">
+                                {isSubmitting && <LoaderCircle size={18} className="animate-spin" aria-hidden="true" />}
+                                {isSubmitting ? "در حال ورود..." : "ورود به حساب"}
+                            </span>
                         </Button>
+                        </fieldset>
                     </form>
 
                     {/* Register */}

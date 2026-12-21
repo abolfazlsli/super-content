@@ -75,8 +75,6 @@ export default function ContentsPagination({
   onChange,
   onPageSizeChange,
 }: ContentsPaginationProps) {
-  if (total < 6) return null;
-
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
   const currentPage = Math.min(Math.max(current, 1), totalPages);
@@ -85,6 +83,8 @@ export default function ContentsPagination({
     () => buildPaginationItems(totalPages, currentPage),
     [totalPages, currentPage],
   );
+
+  if (total < 6) return null;
 
   const compact = totalPages >= 8;
 
@@ -113,10 +113,10 @@ export default function ContentsPagination({
   return (
     <div
       dir="rtl"
-      className="my-1 flex w-full min-w-0 justify-center px-1 py-0.5 sm:my-1.5"
+      className="my-1 flex w-full min-w-0 justify-center overflow-hidden px-1 py-0.5 sm:my-1.5"
     >
       <div
-        className={`flex w-fit max-w-full min-w-0 flex-nowrap items-center justify-center rounded-2xl border border-(--border) bg-white shadow-[0_3px_14px_rgba(15,23,42,0.05)] ${
+        className={`flex w-full max-w-full min-w-0 flex-wrap items-center justify-center rounded-2xl border border-(--border) bg-white shadow-[0_3px_14px_rgba(15,23,42,0.05)] sm:w-fit sm:flex-nowrap ${
           compact
             ? "gap-1 p-1 md:gap-1.5 md:p-2"
             : "gap-1.5 p-1.5 sm:gap-2 sm:p-2 md:gap-3 md:p-2.5"
@@ -125,7 +125,7 @@ export default function ContentsPagination({
         {/* Page navigation */}
         {totalPages > 1 && (
           <div
-            className={`flex min-w-0 shrink items-center ${
+            className={`flex w-full min-w-0 shrink items-center justify-center sm:w-auto ${
               compact ? "gap-0" : "gap-0.5 sm:gap-1 md:gap-1.5"
             }`}
           >
@@ -231,12 +231,12 @@ export default function ContentsPagination({
 
         {/* Divider */}
         {totalPages > 1 && (
-          <div className="h-6 w-px shrink-0 bg-(--border) md:h-8" />
+          <div className="hidden h-6 w-px shrink-0 bg-(--border) sm:block md:h-8" />
         )}
 
         {/* Page size selector */}
         <div
-          className={`flex h-9 shrink-0 items-center rounded-xl bg-slate-50 md:h-11 ${
+          className={`flex h-9 w-full shrink-0 items-center justify-center rounded-xl bg-slate-50 sm:w-auto md:h-11 ${
             compact
               ? "gap-1 px-1 md:gap-2 md:px-2"
               : "gap-1.5 px-2 md:gap-2.5 md:px-3"

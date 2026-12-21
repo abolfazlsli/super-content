@@ -78,7 +78,7 @@ export default function Hero() {
                   width={768}
                   height={slide.id === 2 ? 849 : 1152}
                   sizes="(max-width: 767px) 55vw, (max-width: 1199px) 48vw, 48vw"
-                  loading={slide.id === 1 ? "eager" : "lazy"}
+                  priority={slide.id === 1}
                   fetchPriority={slide.id === 1 ? "high" : "auto"}
                   decoding="async"
                   className="absolute bottom-0 left-[4%] z-1 h-[92%] w-auto max-w-[48%] object-contain object-bottom max-md:left-[-3%] max-md:h-[96%] max-md:max-w-[55%] sm:left-[2%] sm:h-[94%] sm:max-w-[52%] md:left-[4%] md:h-[92%] md:max-w-[48%]"

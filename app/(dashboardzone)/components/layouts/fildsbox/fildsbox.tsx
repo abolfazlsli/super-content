@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Button,
   Card,
@@ -9,7 +9,6 @@ import {
   Form,
   Input,
   Modal,
-  Pagination,
   Space,
   Spin,
   Tag,
@@ -22,10 +21,9 @@ import {
   SearchOutlined,
 } from "@ant-design/icons";
 import { createInstance, getFields } from "../../../../../src/services/fields";
+import ContentsPagination from "../../../../../src/components/contents-page/ContentsPagination";
 
 const { Text } = Typography;
-
-const PAGE_SIZE = 30;
 
 type ContentFormValues = {
   name: string;
@@ -58,21 +56,26 @@ export const FieldsBox = () => {
   const [fields, setFields] = useState<Field[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [form] = Form.useForm<ContentFormValues>();
+  const fetchId = useRef(0);
 
   const [selectedMap, setSelectedMap] = useState<Record<string, Field>>({});
 
   const handleGetFields = async () => {
+    const currentFetch = ++fetchId.current;
     setLoading(true);
     try {
       const res = await getFields({
-        size: PAGE_SIZE,
-        offset: (page - 1) * PAGE_SIZE,
+        size: pageSize,
+        offset: (page - 1) * pageSize,
       });
+
+      if (currentFetch !== fetchId.current) return;
 
       if (res.sucsess) {
         setFields(res.data.data.result);
@@ -83,13 +86,19 @@ export const FieldsBox = () => {
     } catch {
       message.error("خطا در ارتباط با سرور");
     } finally {
-      setLoading(false);
+      if (currentFetch === fetchId.current) setLoading(false);
     }
   };
 
   useEffect(() => {
-    handleGetFields();
-  }, [page]);
+    void handleGetFields();
+    return () => { fetchId.current += 1; };
+  }, [page, pageSize]);
+
+  const handlePageSizeChange = (nextPageSize: number) => {
+    setPageSize(nextPageSize);
+    setPage(1);
+  };
 
   const handleToggleField = (field: Field) => {
     setSelectedMap((prev) => {
@@ -300,21 +309,19 @@ const handleSubmit = async (values: ContentFormValues) => {
             })}
           </div>
         ) : (
-          !loading && <Empty description="فیلدی پیدا نشد" className="py-10" />
+          !loading && <Empty description="فیلدی پیدا نشد" className="dashboard-empty-state" />
         )}
       </Spin>
 
-      {total > PAGE_SIZE && (
-        <div className="flex justify-center p-5" dir="ltr">
-          <Pagination
-            current={page}
-            pageSize={PAGE_SIZE}
-            total={total}
-            showSizeChanger={false}
-            onChange={(p) => setPage(p)}
-          />
-        </div>
-      )}
+      <div className="pt-1">
+        <ContentsPagination
+          current={page}
+          pageSize={pageSize}
+          total={total}
+          onChange={setPage}
+          onPageSizeChange={handlePageSizeChange}
+        />
+      </div>
     </div>
   );
 };

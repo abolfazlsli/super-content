@@ -27,21 +27,25 @@ export default function PopularContents() {
           </p>
         </div>
 
-        <Button
-          type="link"
-          href="/contents?sort=best"
-          className="px-0! text-xs! font-semibold! text-(--primary)! md:hidden!"
-        >
-          مشاهده همه محتواها
-        </Button>
+        {items.length > 4 && (
+          <>
+            <Button
+              type="link"
+              href="/contents?sort=best"
+              className="px-0! text-xs! font-semibold! text-(--primary)! md:hidden!"
+            >
+              مشاهده همه محتواها
+            </Button>
 
-        <Button
-          type="link"
-          href="/contents?sort=best"
-          className="hidden! px-0! text-sm! font-semibold! text-(--primary)! md:block!"
-        >
-          مشاهده همه
-        </Button>
+            <Button
+              type="link"
+              href="/contents?sort=best"
+              className="hidden! px-0! text-sm! font-semibold! text-(--primary)! md:block!"
+            >
+              مشاهده همه
+            </Button>
+          </>
+        )}
       </div>
 
       <ResponsiveCarousel

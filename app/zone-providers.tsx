@@ -16,7 +16,7 @@ const zoneConfig: Record<
   },
   dashboard: {
     scopeClass: "dashboard-scope",
-    fontVariable: "var(--font-dashboard)",
+    fontVariable: "var(--font-landing)",
   },
 };
 

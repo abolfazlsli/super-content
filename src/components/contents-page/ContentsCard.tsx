@@ -27,14 +27,14 @@ interface ContentsCardProps {
   href?: string;
 }
 
-const formatNumber = (value: number) =>
-  new Intl.NumberFormat("fa-IR").format(value);
+const numberFormatter = new Intl.NumberFormat("fa-IR");
+const ratingFormatter = new Intl.NumberFormat("fa-IR", {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
 
-const formatRating = (value: number) =>
-  new Intl.NumberFormat("fa-IR", {
-    minimumFractionDigits: 1,
-    maximumFractionDigits: 1,
-  }).format(value);
+const formatNumber = (value: number) => numberFormatter.format(value);
+const formatRating = (value: number) => ratingFormatter.format(value);
 
 const formatPrice = (value: number) => `${formatNumber(value)} تومان`;
 
@@ -185,49 +185,56 @@ export default function ContentsCard({
     </div>
   ) : null;
 
+  const mobilePriceSection = hasPrice ? (
+    <div className="max-md:block md:hidden">{priceSection}</div>
+  ) : null;
+
   return (
     <Link
       href={href}
       dir="rtl"
-      className="group block min-w-0 rounded-2xl border border-(--border) bg-white p-3.5 transition-all duration-200 hover:bg-slate-50 hover:shadow-cu sm:p-4 md:p-5"
+      className={`group relative block min-w-0 overflow-hidden rounded-[1.35rem] border border-slate-200/80 bg-linear-to-l from-white via-white to-slate-50/70 p-3 shadow-[0_8px_24px_rgba(15,23,42,0.045)] transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-[0_16px_34px_rgba(15,23,42,0.09)] sm:rounded-2xl sm:p-4 md:p-5 ${visual.border}`}
     >
-      <div className="flex min-w-0 flex-col gap-2.5 sm:flex-row sm:gap-4">
+      <div className="relative -mr-1 flex min-w-0 flex-col gap-2 sm:-mr-2 sm:flex-row sm:gap-4">
         {/* Mobile: badges only */}
-        <div className="flex min-w-0 items-center gap-1.5 overflow-hidden sm:hidden">
+        <div className="flex min-w-0 flex-wrap items-center gap-1 overflow-hidden rounded-xl bg-slate-50/80 px-2 py-1.5 sm:hidden">
           {badges}
         </div>
 
         {/* Desktop: separate icon */}
         <div
-          className={`hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl text-lg transition-transform duration-200 group-hover:scale-105 sm:flex sm:h-14 sm:w-14 sm:rounded-2xl sm:text-xl ${visual.badgeBackground} ${visual.badgeColor}`}
+          className={`hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl text-lg shadow-sm ring-1 ring-white/80 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 sm:flex sm:h-16 sm:w-16 sm:rounded-[1.25rem] sm:text-xl ${visual.badgeBackground} ${visual.badgeColor}`}
         >
           {visual.icon}
         </div>
 
         {/* Main content: full width on mobile */}
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 max-md:mr-1">
           {/* Desktop badges */}
           <div className="mb-1.5 hidden flex-wrap items-center gap-1.5 sm:mb-2 sm:flex sm:gap-2">
             {badges}
           </div>
 
           {/* Title */}
-          <h3 className="line-clamp-2 text-[13px] font-black leading-6 text-(--text) transition-colors group-hover:text-(--primary) sm:text-sm sm:leading-7 md:text-[15px]">
-            {title}
-          </h3>
+          <div className="flex min-w-0 items-start justify-between gap-2">
+            <h3 className="min-w-0 flex-1 line-clamp-2 text-[12px] font-black leading-5 text-(--text) transition-colors group-hover:text-(--primary) sm:text-sm sm:leading-7 md:text-[15px]">
+              {title}
+            </h3>
+            {mobilePriceSection}
+          </div>
 
           {/* Description */}
           {description && (
-            <p className="mt-1 line-clamp-2 text-[10px] leading-5 text-(--muted) sm:mt-1.5 sm:text-xs sm:leading-6">
+            <p className="mt-1 line-clamp-1 text-[9px] leading-4 text-(--muted) sm:mt-1.5 sm:line-clamp-2 sm:text-xs sm:leading-6">
               {description}
             </p>
           )}
 
           {/* Footer */}
-          <div className="mt-3 border-t border-(--border) pt-2.5 sm:mt-4 sm:pt-3">
+          <div className="mt-2 border-t border-slate-100 pt-2 sm:mt-4 sm:pt-3">
             <div className="flex min-w-0 flex-wrap items-end justify-between gap-x-3 gap-y-2">
               {metadata}
-              {priceSection}
+              <div className="max-md:hidden">{priceSection}</div>
             </div>
           </div>
         </div>

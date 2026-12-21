@@ -1,23 +1,13 @@
 export const CounterCart = ({bgColor , Icon , title , textColor , counter} : {bgColor : string , Icon : React.ReactNode , title : string , textColor : string , counter : string}) => {
     return (
-        <div className={`w-full h-50  rounded-3xl m-2 relative cursor-pointer`} style={{backgroundColor : bgColor}}>
-            <div className="w-full flex justify-start items-center" >
-                <div className="flex justify-start items-center w-full p-5">
-                    {/* <DollarCircleOutlined className="text-(--primary)!" /> */}
-                        {Icon}
-                    <h1 className="text-xl font-bold">
-                        {title}
-                    </h1>
-                </div>
+        <div className="flex h-40 w-full min-w-0 flex-col justify-between overflow-hidden rounded-3xl p-4 ring-1 ring-black/5 sm:p-5" style={{backgroundColor: bgColor}}>
+            <div className="flex min-w-0 items-center gap-2">
+                {Icon}
+                <h2 className="min-w-0 text-base font-semibold leading-6 text-slate-800">{title}</h2>
             </div>
-            <div className="w-full flex justify-end items-end p-5 absolute bottom-2 flex-col">
-                <h1 className="text-xl font-bold">
-                    {counter}
-                </h1>
-                <div className="w-15 h-1 rounded-2xl" style={{backgroundColor : textColor}} />
-                {/* <Button type="text" style={{color : textColor }}>
-                    مشاهده همه
-                </Button> */}
+            <div className="flex items-end justify-between gap-3">
+                <span className="text-3xl font-bold tabular-nums text-slate-900">{counter}</span>
+                <span className="h-1 w-12 shrink-0 rounded-full" style={{backgroundColor: textColor}} />
             </div>
         </div>
     )

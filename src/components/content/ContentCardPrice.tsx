@@ -6,8 +6,8 @@ interface ContentCardPriceProps {
   originalPrice: number;
 }
 
-const formatPrice = (price: number) =>
-  new Intl.NumberFormat("fa-IR").format(price);
+const priceFormatter = new Intl.NumberFormat("fa-IR");
+const formatPrice = (price: number) => priceFormatter.format(price);
 
 export default function ContentCardPrice({
   price,

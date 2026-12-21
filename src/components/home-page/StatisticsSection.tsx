@@ -10,6 +10,8 @@ import {
 } from "lucide-react";
 import { getSiteStats, type SiteStats } from "../../services/taxonomy";
 
+const numberFormatter = new Intl.NumberFormat("fa-IR");
+
 function useCountUp(target: number, duration = 1400) {
   const [value, setValue] = useState(0);
   const [started, setStarted] = useState(false);
@@ -84,7 +86,7 @@ function MetricNumber({
             : "text-3xl font-black tracking-[-0.04em] text-(--text) md:text-4xl"
         }
       >
-        {new Intl.NumberFormat("fa-IR").format(animatedValue)}
+        {numberFormatter.format(animatedValue)}
       </span>
 
       <span

@@ -10,6 +10,23 @@ import {
   Wrench,
 } from "lucide-react";
 
+const copy = {
+  titleFirst: "\u0628\u0631\u0646\u0627\u0645\u0647 \u0646\u0648\u06ccسان",
+  titleSecond: "\u062f\u0631\u062d\u0627\u0644 \u067e\u062eت \u0648 \u067eز \u0647ستند!",
+  titleThird: "\u0645زاحم \u0646شوید",
+  description:
+    "\u0627\u06ccن \u0628\u062eش \u0647نوز \u0622ماده \u0646شده \u0627ست\u060c \u0627\u0645\u0627 \u062a\u06cc\u0645 \u0645\u0627 \u062f\u0631 \u062d\u0627\u0644 \u062a\u06a9\u0645\u06cc\u0644 \u0622\u0646 \u0627\u0633\u062a. \u0628\u0647\u200c\u0632\u0648\u062f\u06cc \u0628\u0627 \u06cc\u062c\u0627\u062f \u062a\u062c\u0631\u0628\u0647\u200c\u0627\u06cc \u0631\u0648\u0627\u0646\u200c\u062a\u0631 \u0628\u0631\u0645\u06cc\u200c\u06af\u0631\u062f\u06cc\u0645.",
+  home: "\u0628\u0631\u06af\u0634\u062a \u0628\u0647 \u062e\u0627\u0646\u0647",
+} as const;
+
+const dashboardCopy = {
+  titleFirst: String.fromCharCode(1576, 1585, 1606, 1575, 1605, 1607, 32, 1606, 1608, 1740, 1587, 1575, 1606),
+  titleSecond: String.fromCharCode(1583, 1585, 1581, 1575, 1604, 32, 1662, 1582, 1578, 32, 1608, 32, 1662, 1586, 32, 1607, 1587, 1578, 1606, 1583, 33),
+  titleThird: String.fromCharCode(1605, 1586, 1575, 1581, 1605, 32, 1606, 1588, 1608, 1740, 1583),
+  description: String.fromCharCode(1575, 1740, 1606, 32, 1576, 1582, 1588, 32, 1607, 1606, 1608, 1586, 32, 1570, 1605, 1575, 1583, 1607, 32, 1606, 1588, 1583, 1607, 32, 1575, 1587, 1578),
+  home: String.fromCharCode(1576, 1585, 1711, 1588, 1578, 32, 1576, 1607, 32, 1582, 1575, 1606, 1607),
+} as const;
+
 function Gear({
   size,
   teeth = 12,
@@ -327,6 +344,88 @@ function MechanicalCore() {
   );
 }
 
+function DashboardPreview() {
+  return (
+    <div
+      aria-hidden="true"
+      className="absolute left-1/2 top-1/2 z-[35] aspect-[1.52] w-[min(76%,520px)] -translate-x-1/2 -translate-y-1/2 rotate-[-2deg]"
+    >
+      <div className="h-full overflow-hidden rounded-[22px] border border-white/90 bg-white/80 shadow-[0_24px_55px_rgba(45,60,110,.18)] backdrop-blur-md sm:rounded-[28px]">
+        <div className="flex h-full min-w-0" dir="rtl">
+          <aside className="w-[22%] shrink-0 border-l border-slate-200/70 bg-white/75 p-[4%]">
+            <div className="mb-[22%] flex items-center gap-1.5">
+              <span className="size-3 rounded-[4px] bg-(--primary) shadow-[0_3px_8px_rgba(12,137,254,.25)]" />
+              <span className="h-1.5 w-[45%] rounded-full bg-slate-300/80" />
+            </div>
+            <div className="space-y-2">
+              <span className="flex h-5 items-center gap-1.5 rounded-md bg-(--primary)/10 px-1.5">
+                <span className="size-2 rounded-[3px] bg-(--primary)" />
+                <span className="h-1 w-[52%] rounded-full bg-(--primary)/45" />
+              </span>
+              <span className="flex h-5 items-center gap-1.5 px-1.5">
+                <span className="size-2 rounded-[3px] bg-slate-300" />
+                <span className="h-1 w-[62%] rounded-full bg-slate-300" />
+              </span>
+              <span className="flex h-5 items-center gap-1.5 px-1.5">
+                <span className="size-2 rounded-[3px] bg-slate-300" />
+                <span className="h-1 w-[44%] rounded-full bg-slate-300" />
+              </span>
+              <span className="flex h-5 items-center gap-1.5 px-1.5">
+                <span className="size-2 rounded-[3px] bg-slate-300" />
+                <span className="h-1 w-[57%] rounded-full bg-slate-300" />
+              </span>
+            </div>
+          </aside>
+
+          <div className="min-w-0 flex-1 bg-slate-50/75 p-[4%]">
+            <div className="mb-[5%] flex items-center justify-between gap-2">
+              <div className="flex min-w-0 items-center gap-1.5">
+                <span className="size-5 rounded-full bg-(--primary)/15" />
+                <span className="h-1.5 w-16 rounded-full bg-slate-300/80" />
+              </div>
+              <span className="size-5 rounded-lg border border-slate-200 bg-white" />
+            </div>
+
+            <div className="mb-[5%] grid grid-cols-2 gap-2">
+              <span className="h-12 rounded-xl border border-slate-200/70 bg-white p-2 shadow-sm">
+                <span className="block h-1 w-1/2 rounded-full bg-slate-300" />
+                <span className="mt-2 block h-3 w-2/3 rounded-md bg-(--primary)/20" />
+              </span>
+              <span className="h-12 rounded-xl border border-slate-200/70 bg-white p-2 shadow-sm">
+                <span className="block h-1 w-2/5 rounded-full bg-slate-300" />
+                <span className="mt-2 block h-3 w-1/2 rounded-md bg-emerald-400/25" />
+              </span>
+              <span className="h-12 rounded-xl border border-slate-200/70 bg-white p-2 shadow-sm">
+                <span className="block h-1 w-3/5 rounded-full bg-slate-300" />
+                <span className="mt-2 block h-3 w-1/3 rounded-md bg-amber-400/30" />
+              </span>
+              <span className="h-12 rounded-xl border border-slate-200/70 bg-white p-2 shadow-sm">
+                <span className="block h-1 w-1/2 rounded-full bg-slate-300" />
+                <span className="mt-2 block h-3 w-3/5 rounded-md bg-violet-400/20" />
+              </span>
+            </div>
+
+            <div className="rounded-xl border border-slate-200/70 bg-white p-2.5 shadow-sm">
+              <div className="mb-3 flex items-center justify-between">
+                <span className="h-1.5 w-16 rounded-full bg-slate-300/80" />
+                <span className="h-1 w-8 rounded-full bg-(--primary)/35" />
+              </div>
+              <div className="flex h-16 items-end gap-1.5">
+                <span className="h-[42%] flex-1 rounded-t bg-(--primary)/20" />
+                <span className="h-[67%] flex-1 rounded-t bg-(--primary)/35" />
+                <span className="h-[54%] flex-1 rounded-t bg-(--primary)/25" />
+                <span className="h-[82%] flex-1 rounded-t bg-(--primary)" />
+                <span className="h-[62%] flex-1 rounded-t bg-(--primary)/45" />
+                <span className="h-[92%] flex-1 rounded-t bg-(--accent)/70" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function WorkshopScene() {
   return (
     <div className="relative h-[400px] w-full overflow-hidden sm:h-[500px] md:h-[570px] lg:h-full lg:min-h-[680px]">
@@ -405,6 +504,8 @@ function WorkshopScene() {
 
       <MechanicalCore />
 
+      <DashboardPreview />
+
       <FloatingTool
         type="hammer"
         className="bottom-[8%] left-[8%] -rotate-12 sm:left-[10%]"
@@ -455,6 +556,33 @@ export default function UnderConstructionPage() {
               <div className="relative z-10 w-full max-w-[610px]">
                 <div className="relative">
                   <h1 className="relative text-[clamp(2.7rem,5vw,4.8rem)] font-black leading-[1.18] tracking-[-0.055em] text-(--text)">
+                    {dashboardCopy.titleFirst}
+                    <br />
+                    <span className="text-(--primary)">{dashboardCopy.titleSecond}</span>
+                    <br />
+                    {dashboardCopy.titleThird}
+                  </h1>
+
+                  <p className="block! mt-7 max-w-[560px] text-sm font-medium leading-8 text-(--muted) sm:text-base sm:leading-9">
+                    {dashboardCopy.description}
+                  </p>
+
+                  <div className="mt-9">
+                    <Link
+                      href="/"
+                      className="new-cta group inline-flex h-13 items-center gap-2.5 rounded-2xl bg-(--primary) px-6 text-sm font-bold text-white shadow-[0_14px_30px_rgba(59,130,246,0.18)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_38px_rgba(59,130,246,0.24)]"
+                    >
+                      <span>{dashboardCopy.home}</span>
+                      <ArrowLeft
+                        size={18}
+                        className="transition-transform duration-300 group-hover:-translate-x-1"
+                      />
+                    </Link>
+                  </div>
+                </div>
+
+                <div className="relative hidden">
+                  <h1 className="relative text-[clamp(2.7rem,5vw,4.8rem)] font-black leading-[1.18] tracking-[-0.055em] text-(--text)">
                     برنامه نویسان
                     <br />
                     <span className="text-(--primary)"> درحال پخت و پز هستند!</span>
@@ -463,14 +591,14 @@ export default function UnderConstructionPage() {
                   </h1>
                 </div>
 
-                <p className="mt-7 max-w-[560px] text-sm font-medium leading-8 text-(--muted) sm:text-base sm:leading-9">
+                <p className="hidden mt-7 max-w-[560px] text-sm font-medium leading-8 text-(--muted) sm:text-base sm:leading-9">
                   این بخش هنوز آماده نشده...
                 </p>
 
                 <div className="mt-9">
                   <Link
                     href="/"
-                    className="group inline-flex h-13 items-center gap-2.5 rounded-2xl bg-(--primary) px-6 text-sm font-bold text-white shadow-[0_14px_30px_rgba(59,130,246,0.18)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_38px_rgba(59,130,246,0.24)]"
+                    className="hidden group inline-flex h-13 items-center gap-2.5 rounded-2xl bg-(--primary) px-6 text-sm font-bold text-white shadow-[0_14px_30px_rgba(59,130,246,0.18)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_38px_rgba(59,130,246,0.24)]"
                   >
                     <span>برگشت به خانه</span>
 

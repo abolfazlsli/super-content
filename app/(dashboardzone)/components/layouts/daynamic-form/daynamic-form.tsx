@@ -63,7 +63,7 @@ const BODY_PLACEMENT = "body";
 const UNIQUE_PLACEMENTS = ["title", "caption", "badge", "banner"];
 
 const inputClassName =
-    "h-13 rounded-2xl! border-slate-200! bg-slate-50! px-4! text-sm! shadow-none! transition-all hover:border-(--primary)! focus:border-(--primary)! focus:bg-white!";
+    "h-11 rounded-xl! border-slate-200! bg-slate-50! px-3! text-sm! shadow-none! transition-all hover:border-(--primary)! focus:border-(--primary)! focus:bg-white! md:h-13 md:rounded-2xl! md:px-4!";
 
 const guessPlacements = (fields: Field[]) => {
     const used = new Set<string>();
@@ -143,9 +143,15 @@ export default function DynamicForm({
         );
 
     useEffect(() => {
-        getEntryPlacements().then((res) => {
-            if (res.sucsess) setPlacements(res.data.data.result);
+        let ignore = false;
+
+        void getEntryPlacements().then((res) => {
+            if (!ignore && res.sucsess) setPlacements(res.data.data.result);
         });
+
+        return () => {
+            ignore = true;
+        };
     }, []);
 
     useEffect(() => {
@@ -201,7 +207,7 @@ export default function DynamicForm({
                         size="large"
                         precision={0}
                         placeholder={`وارد کردن ${fild.name}`}
-                        className="h-13 w-full! rounded-2xl! border-slate-200! bg-slate-50!"
+                        className="h-11 w-full! rounded-xl! border-slate-200! bg-slate-50! md:h-13 md:rounded-2xl!"
                     />
                 );
 
@@ -214,7 +220,7 @@ export default function DynamicForm({
                         size="large"
                         allowClear
                         placeholder={`انتخاب ${fild.name}`}
-                        className="h-13 w-full"
+                        className="dashboard-form-select h-11 w-full md:h-13"
                         options={activeOptions}
                     />
                 );
@@ -226,7 +232,7 @@ export default function DynamicForm({
                         mode="multiple"
                         allowClear
                         placeholder={`انتخاب ${fild.name}`}
-                        className="min-h-13 w-full"
+                        className="dashboard-form-select min-h-11 w-full md:min-h-13"
                         options={activeOptions}
                     />
                 );
@@ -351,14 +357,14 @@ export default function DynamicForm({
     return (
         <div
             dir="rtl"
-            className="min-h-screen bg-[#f7f9fc] px-4 py-6 md:px-8 md:py-10"
+            className="min-h-full w-full min-w-0"
         >
-            <div className="mx-auto max-w-5xl">
+            <div className="w-full min-w-0">
                 {/* Main Card */}
-                <div className="overflow-hidden rounded-[32px] border border-slate-100 bg-white shadow-[0_10px_50px_rgba(15,23,42,0.06)]">
+                <div className="w-full overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-[0_10px_50px_rgba(15,23,42,0.06)]">
 
                     {/* Header */}
-                    <div className="relative overflow-hidden border-b border-slate-100 px-6 py-8 md:px-10 md:py-10">
+                    <div className="relative overflow-hidden border-b border-slate-100 px-4 py-4 md:px-6 md:py-7">
 
                         {/* Decorative circle */}
                         <div
@@ -376,27 +382,31 @@ export default function DynamicForm({
                             "
                         />
 
-                        <div className="relative flex items-start gap-5">
+                        <div className="relative flex items-start gap-3 md:gap-5">
                             {/* Icon */}
                             <div
                                 className="
                                     flex
-                                    h-16
-                                    w-16
+                                    h-12
+                                    w-12
                                     shrink-0
                                     items-center
                                     justify-center
-                                    rounded-[22px]
+                                    rounded-2xl
                                     bg-(--primary-light)
-                                    text-2xl
+                                    text-xl
                                     text-(--primary)
+                                    md:h-16
+                                    md:w-16
+                                    md:rounded-[22px]
+                                    md:text-2xl
                                 "
                             >
                                 <FileTextOutlined />
                             </div>
 
                             <div>
-                                <div className="mb-2 flex items-center gap-2">
+                                <div className="mb-1 flex items-center gap-2 md:mb-2">
                                     <span className="h-1.5 w-1.5 rounded-full bg-(--primary)" />
 
                                     <span className="text-xs font-bold text-(--primary)">
@@ -406,13 +416,13 @@ export default function DynamicForm({
 
                                 <Typography.Title
                                     level={2}
-                                    className="mb-2! text-2xl! font-extrabold! tracking-tight! text-slate-800!"
+                                    className="mb-1! text-xl! font-extrabold! tracking-tight! text-slate-800! md:mb-2! md:text-2xl!"
                                 >
                                     {instance.name}
                                 </Typography.Title>
 
                                 {instance.caption && (
-                                    <Typography.Text className="text-sm! text-slate-400!">
+                                    <Typography.Text className="text-xs! text-slate-400! md:text-sm!">
                                         {instance.caption}
                                     </Typography.Text>
                                 )}
@@ -421,14 +431,14 @@ export default function DynamicForm({
                     </div>
 
                     {/* Form */}
-                    <div className="px-6 py-8 md:px-10 md:py-10">
+                    <div className="px-4 py-4 md:px-6 md:py-7">
                         <Form
                             form={form}
                             layout="vertical"
                             onFinish={handleSubmit}
                             requiredMark={false}
                         >
-                            <div className="mb-8 grid grid-cols-1 gap-x-8 gap-y-2 rounded-3xl bg-slate-50 p-5 md:grid-cols-3">
+                            <div className="mb-5 grid grid-cols-1 gap-x-8 gap-y-1.5 rounded-2xl bg-slate-50 p-3 md:mb-8 md:grid-cols-3 md:gap-y-2 md:rounded-3xl md:p-5">
                                 <Form.Item
                                     name="entry_type"
                                     label={<span className="text-sm font-bold text-slate-700">نوع دسترسی</span>}
@@ -437,6 +447,7 @@ export default function DynamicForm({
                                     <Select
                                         size="large"
                                         disabled={!!createdEntryId}
+                                        className="dashboard-form-select"
                                         options={[
                                             { value: "free", label: "رایگان" },
                                             { value: "free_users", label: "رایگان برای کاربران" },
@@ -473,6 +484,7 @@ export default function DynamicForm({
                                         disabled={!!createdEntryId}
                                         loading={taxonomy.loading}
                                         placeholder="انتخاب نوع محتوا"
+                                        className="dashboard-form-select"
                                         options={taxonomy.types.map((category) => ({
                                             value: category.id,
                                             label: category.name,
@@ -495,6 +507,7 @@ export default function DynamicForm({
                                         placeholder="انتخاب پایه"
                                         showSearch
                                         filterOption={filterByLabel}
+                                        className="dashboard-form-select"
                                         options={groupedOptions(taxonomy.grades)}
                                     />
                                 </Form.Item>
@@ -514,6 +527,7 @@ export default function DynamicForm({
                                         placeholder="انتخاب درس"
                                         showSearch
                                         filterOption={filterByLabel}
+                                        className="dashboard-form-select"
                                         options={groupedOptions(taxonomy.subjects)}
                                     />
                                 </Form.Item>
@@ -522,8 +536,8 @@ export default function DynamicForm({
                             <div className="grid grid-cols-1 gap-x-8 gap-y-2 md:grid-cols-2">
                                 {sortedFields.map(
                                     (field, index) => (
-                                        <div key={field.fild.id} className="mb-5">
-                                            <div className="mb-2 flex items-center justify-between gap-2">
+                                        <div key={field.fild.id} className="mb-3 md:mb-5">
+                                            <div className="mb-1.5 flex items-center justify-between gap-2 md:mb-2">
                                                 <div className="flex items-center gap-2">
                                                     <span
                                                         className="
@@ -569,7 +583,7 @@ export default function DynamicForm({
                                                     <Select
                                                         size="small"
                                                         variant="borderless"
-                                                        className="min-w-28 text-xs"
+                                                        className="dashboard-form-select min-w-28 text-xs"
                                                         options={placementOptionsFor(field.fild.type_of)}
                                                     />
                                                 </Form.Item>
@@ -621,7 +635,7 @@ export default function DynamicForm({
                                                                 size="large"
                                                                 icon={<UploadOutlined />}
                                                                 loading={!!uploading[field.fild.id]}
-                                                                className="h-13! rounded-2xl!"
+                                                                className="h-11! rounded-xl! md:h-13! md:rounded-2xl!"
                                                             >
                                                                 آپلود
                                                             </Button>
@@ -635,8 +649,8 @@ export default function DynamicForm({
                             </div>
 
                             {/* Footer */}
-                            <div className="mt-8 flex flex-col-reverse items-center justify-between gap-4 border-t border-slate-100 pt-7 sm:flex-row">
-                                <div className="text-xs text-slate-400">
+                            <div className="mt-5 flex flex-col-reverse items-center justify-between gap-2 border-t border-slate-100 pt-4 sm:flex-row md:mt-8 md:gap-4 md:pt-7">
+                                <div className="text-[11px] text-slate-400 md:text-xs">
                                     <span className="text-red-400">
                                         *
                                     </span>{" "}
@@ -650,16 +664,20 @@ export default function DynamicForm({
                                     loading={submitting}
                                     icon={<CheckOutlined />}
                                     className="
-                                        h-13!
-                                        min-w-40
-                                        rounded-2xl!
+                                        h-11!
+                                        min-w-36
+                                        rounded-xl!
                                         border-0!
-                                        px-7!
+                                        px-5!
                                         text-sm!
                                         font-bold!
                                         shadow-[0_8px_20px_rgba(0,0,0,0.10)]!
                                         transition-all!
                                         hover:-translate-y-0.5!
+                                        md:h-13!
+                                        md:min-w-40
+                                        md:rounded-2xl!
+                                        md:px-7!
                                     "
                                 >
                                     ذخیره اطلاعات

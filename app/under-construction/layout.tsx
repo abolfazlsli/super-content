@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { webName } from "../data/webname";
 
 export const metadata: Metadata = {
-  title: `به‌زودی | ${webName}`,
+  title: "به‌زودی",
   robots: {
     index: false,
     follow: false,

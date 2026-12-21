@@ -123,7 +123,7 @@ export default function ContentsFilters({
       placeholder="جستجو در محتوا..."
       allowClear
       size="medium"
-      className="mobile-filter-search"
+      className="contents-search-field mobile-filter-search"
     />
   ) : null;
 

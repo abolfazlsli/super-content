@@ -5,9 +5,9 @@ import Link from "next/link";
 
 export default function Page() {
     return (
-        <div dir="rtl" className="w-full bg-gray-50 p-4 md:p-6 min-h-full">
-            <div className="mx-auto flex w-full max-w-6xl flex-col gap-5">
-                <div className="flex flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+        <div dir="rtl" className="min-h-full w-full">
+            <div className="flex w-full min-w-0 flex-col gap-5">
+                <div className="flex flex-col gap-4 rounded-3xl border border-gray-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex flex-col gap-1">
                         <h1 className="m-0 text-xl font-bold text-gray-800">
                             نمونه‌ها
@@ -29,7 +29,7 @@ export default function Page() {
                     </Link>
                 </div>
 
-                <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white p-2 shadow-sm md:p-4">
+                <div className="w-full min-w-0 overflow-hidden rounded-3xl border border-gray-200 bg-white p-2 shadow-sm md:p-4">
                     <InstanceTabale />
                 </div>
             </div>

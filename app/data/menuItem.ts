@@ -8,6 +8,7 @@ import {
     WalletOutlined,
     AppstoreAddOutlined,
     UserSwitchOutlined,
+    TeamOutlined,
     FileDoneOutlined,
 } from "@ant-design/icons";
 import { UserInfo } from "../../src/store/user-store/type";
@@ -57,6 +58,12 @@ export const MenuItems: {
         icon: UserSwitchOutlined,
         label: "تایید دسترسی",
         link: "/dashboard/accept-roles",
+        roles: ["admin"],
+    },
+    {
+        icon: TeamOutlined,
+        label: "کاربران",
+        link: "/dashboard/users",
         roles: ["admin"],
     },
     {

@@ -14,7 +14,6 @@ import Input from "../../../src/components/widgets/input"
 
 import { useRouter } from "next/navigation"
 
-import { setCookie } from "../../../src/services/cookie"
 import { createUsersRegister } from "../../../src/services/user-auth"
 
 export default function Page() {
@@ -38,8 +37,7 @@ export default function Page() {
         e.preventDefault()
         const res = await createUsersRegister({...form})
         if (res.sucsess) {
-            setCookie("acsess_token" , res.data.data.result.token)
-            router.push("/")
+            router.push("/login")
         }
     }
 

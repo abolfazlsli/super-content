@@ -7,12 +7,11 @@ import { ContentItem, mapEntry } from "../../../../../src/services/contents";
 import { getPurchasedEntries } from "../../../../../src/services/users";
 import { EntriesList } from "../../../components/layouts/entries-list/EntriesList";
 
-const PAGE_SIZE = 10;
-
 export default function page() {
     const [items, setItems] = useState<ContentItem[]>([]);
     const [total, setTotal] = useState(0);
     const [page, setPage] = useState(1);
+    const [pageSize, setPageSize] = useState(10);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
@@ -21,8 +20,8 @@ export default function page() {
         const handleGetData = async () => {
             setLoading(true);
             const res = await getPurchasedEntries({
-                offset: (page - 1) * PAGE_SIZE,
-                size: PAGE_SIZE,
+                offset: (page - 1) * pageSize,
+                size: pageSize,
             });
             if (ignore) return;
             if (res.sucsess) {
@@ -36,10 +35,15 @@ export default function page() {
         return () => {
             ignore = true;
         };
-    }, [page]);
+    }, [page, pageSize]);
+
+    const handlePageSizeChange = (nextPageSize: number) => {
+        setPageSize(nextPageSize);
+        setPage(1);
+    };
 
     return (
-        <div className="w-full rounded-3xl bg-white p-5 mt-2">
+        <div className="w-full rounded-3xl bg-white p-5">
             <div className="mb-5 flex items-center justify-between">
                 <Title text="محتواهای من" />
                 <Link href="/contents">
@@ -52,8 +56,10 @@ export default function page() {
                 loading={loading}
                 total={total}
                 page={page}
-                pageSize={PAGE_SIZE}
+                pageSize={pageSize}
                 onPageChange={setPage}
+                onPageSizeChange={handlePageSizeChange}
+                mobileFeatured
                 emptyText="هنوز محتوایی خریداری نکرده‌اید"
             />
         </div>

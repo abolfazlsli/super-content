@@ -1,7 +1,6 @@
 import { getUsersProfile } from "../services/user-auth"
 import { removeCookie } from "../services/cookie"
 import { userStor } from "../store/user-store/userStore"
-import { redirect } from "next/navigation"
 
 const {setUser} = userStor.getState()
 export const checkUserInfo = async () => {
@@ -17,6 +16,7 @@ export const checkUserInfo = async () => {
 export const logOut = () => {
     removeCookie("acsess_token")
     setUser(null)
-    redirect("/")   
-    
+    if (typeof window !== "undefined") {
+        window.location.assign("/")
+    }
 }

@@ -96,11 +96,11 @@ export const CreateFieldsForm = () => {
   };
 
   return (
-    <div dir="rtl" className="flex flex-col gap-4">
+    <div dir="rtl" className="flex min-h-full w-full min-w-0 flex-col gap-4">
 
       <Card
         title="ایجاد فیلد جدید"
-        className="rounded-xl"
+        className="w-full rounded-3xl! border-0! shadow-none!"
       >
         <Form<FormValues>
           form={form}
