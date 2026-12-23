@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ZoneProviders from "../zone-providers";
+import BottomNav from "../../src/components/layout/BottomNav";
 import DashboardZoneShell from "../../src/components/layout/DashboardZoneShell";
 
 export const metadata: Metadata = {
@@ -27,6 +28,7 @@ export default function DashboardZoneLayout({
         students={students}
         admin={admin}
       />
+      <BottomNav />
     </ZoneProviders>
   );
 }

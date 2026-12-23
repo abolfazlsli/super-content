@@ -15,8 +15,7 @@ interface DashboardSummaryCardProps {
 }
 
 const cardClassName =
-    "dashboard-summary-card group relative flex min-h-40 min-w-0 flex-col justify-between overflow-hidden rounded-3xl p-4 text-slate-900 shadow-sm ring-1 ring-black/5 transition duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--primary) max-md:h-full max-md:min-h-0 max-md:p-3";
-
+    "dashboard-summary-card group relative flex min-h-40 min-w-0 flex-col justify-between overflow-hidden rounded-3xl p-4 text-slate-900 shadow-sm ring-1 ring-black/5 transition duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--primary) max-md:p-3";
 export function DashboardSummaryCard({
     href,
     title,

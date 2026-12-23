@@ -23,12 +23,13 @@ export default function DashboardZoneShell({
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
   return (
-    <div className="dashboard-scope h-dvh overflow-hidden">
+    <div className="dashboard-scope flex h-dvh flex-col overflow-hidden">
       <DashboardHeader
         userInfo={userInfo}
         mobileSidebarOpen={mobileSidebarOpen}
         onMobileSidebarToggle={() => setMobileSidebarOpen((open) => !open)}
       />
+
       <UserAuthProvider
         failAction={() => {
           message.warning("ابتدا وارد شوید ");
@@ -38,18 +39,21 @@ export default function DashboardZoneShell({
       >
         <div
           dir="rtl"
-          className="h-[calc(100dvh-6rem)] w-full min-h-0 pt-1 max-md:h-[calc(100dvh-5rem)] min-[1200px]:pt-3"
+          className="flex min-h-0 w-full flex-1 flex-col pt-1 pb-[var(--bottom-nav-height)] md:pb-0 min-[1200px]:pt-3"
         >
-          <main className="mx-auto h-full w-full min-h-0 min-w-0 overflow-y-auto rounded-3xl bg-white p-2 shadow-cu ring-1 ring-gray-200 cu-scroll min-[1200px]:h-[calc(100dvh-7.25rem)] min-[1200px]:w-[calc(100vw-clamp(420px,34vw,480px)-1rem)] min-[1200px]:max-w-none md:max-[1199px]:rounded-none md:max-[1199px]:p-0 md:max-[1199px]:shadow-none md:max-[1199px]:ring-0">
-              {userInfo?.role === "managers"
-                ? managers
-                : userInfo?.role === "students"
-                  ? students
-                  : userInfo?.role === "admin"
-                    ? admin
-                    : <DashboardLoadingState />}
+          <main className="mx-auto h-full min-h-0 w-full min-w-0 overflow-y-auto rounded-3xl bg-white p-2 shadow-cu ring-1 ring-gray-200 cu-scroll min-[1200px]:w-[calc(100vw-clamp(420px,34vw,480px)-1rem)] min-[1200px]:max-w-none md:max-[1199px]:rounded-none md:max-[1199px]:p-0 md:max-[1199px]:shadow-none md:max-[1199px]:ring-0">
+            {userInfo?.role === "managers" ? (
+              managers
+            ) : userInfo?.role === "students" ? (
+              students
+            ) : userInfo?.role === "admin" ? (
+              admin
+            ) : (
+              <DashboardLoadingState />
+            )}
           </main>
         </div>
+
         <DashboardSideBar
           mobileOpen={mobileSidebarOpen}
           onMobileOpenChange={setMobileSidebarOpen}
