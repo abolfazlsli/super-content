@@ -19,11 +19,11 @@ export default function DashboardZoneShell({
   admin: React.ReactNode;
 }) {
   const router = useRouter();
-  const { userInfo } = userStor();
+  const { userInfo, isLoggingOut } = userStor();
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
   return (
-    <div className="dashboard-scope flex h-dvh flex-col overflow-hidden">
+    <div className="dashboard-scope flex h-dvh flex-col overflow-hidden overscroll-none">
       <DashboardHeader
         userInfo={userInfo}
         mobileSidebarOpen={mobileSidebarOpen}
@@ -39,9 +39,11 @@ export default function DashboardZoneShell({
       >
         <div
           dir="rtl"
-          className="flex min-h-0 w-full flex-1 flex-col pt-1 pb-[var(--bottom-nav-height)] md:pb-0 min-[1200px]:pt-3"
+          className="flex min-h-0 w-full flex-1 flex-col pt-1 pb-[var(--bottom-nav-height)] overscroll-none md:pb-0 min-[1200px]:pt-3"
         >
-          <main className="mx-auto h-full min-h-0 w-full min-w-0 overflow-y-auto rounded-3xl bg-white p-2 shadow-cu ring-1 ring-gray-200 cu-scroll min-[1200px]:w-[calc(100vw-clamp(420px,34vw,480px)-1rem)] min-[1200px]:max-w-none md:max-[1199px]:rounded-none md:max-[1199px]:p-0 md:max-[1199px]:shadow-none md:max-[1199px]:ring-0">
+          <main
+            className="mx-auto h-full min-h-0 w-full min-w-0 overflow-y-auto overflow-x-hidden overscroll-y-contain rounded-3xl bg-white p-2 shadow-cu ring-1 ring-gray-200 cu-scroll [contain:layout_paint] [touch-action:pan-y] [scrollbar-gutter:stable] max-md:flex-1 max-md:!h-full md:max-[1199px]:rounded-none md:max-[1199px]:p-0 md:max-[1199px]:shadow-none md:max-[1199px]:ring-0 min-[1200px]:w-[calc(100vw-clamp(420px,34vw,480px)-1rem)] min-[1200px]:max-w-none"
+          >
             {userInfo?.role === "managers" ? (
               managers
             ) : userInfo?.role === "students" ? (
@@ -49,7 +51,7 @@ export default function DashboardZoneShell({
             ) : userInfo?.role === "admin" ? (
               admin
             ) : (
-              <DashboardLoadingState />
+              <DashboardLoadingState isLoggingOut={isLoggingOut} />
             )}
           </main>
         </div>

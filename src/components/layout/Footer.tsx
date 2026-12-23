@@ -11,13 +11,9 @@ import {
   Youtube,
 } from "lucide-react";
 
-import { Button, Col, Divider, Grid, Row, Space, Typography } from "antd";
-
 import Link from "next/link";
 
 import { Logo } from "../widgets/logo";
-
-const { Text, Title } = Typography;
 
 const footerColumns = [
   {
@@ -71,8 +67,6 @@ const socialLinks = [
 ];
 
 export default function Footer() {
-  const screens = Grid.useBreakpoint();
-
   return (
     <footer
       dir="rtl"
@@ -82,8 +76,8 @@ export default function Footer() {
       <div className="pointer-events-none absolute -bottom-48 -left-32 h-[460px] w-[460px] rounded-full bg-[#4A3BD0]/12 blur-[140px]" />
 
       <div className="relative mx-auto w-full max-w-[1440px] px-5 md:px-8">
-        <Row gutter={[48, 48]} className="py-14 md:py-16 lg:py-20">
-          <Col xs={24} lg={8} xl={7}>
+        <div className="grid grid-cols-1 gap-12 py-14 md:py-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.7fr)] lg:py-20">
+          <div>
             <div className="max-w-[390px]">
               <Link
                 href="/"
@@ -97,50 +91,46 @@ export default function Footer() {
                 محتوای دیجیتال مورد نیاز برای یادگیری و رشد حرفه‌ای.
               </p>
 
-              <Space wrap size={8} className="!mt-7">
+              <div className="mt-7 flex flex-wrap gap-2">
                 {socialLinks.map((social) => {
                   const Icon = social.icon;
 
                   return (
-                    <Button
+                    <Link
                       key={social.title}
-                      type="text"
                       aria-label={social.title}
-                      href={social.href === "#" ? undefined : social.href}
-                      icon={<Icon size={17} strokeWidth={1.8} />}
-                      className="!flex !h-10 !w-10 !items-center !justify-center !rounded-xl !border !border-white/10 !bg-white/[0.04] !p-0 !text-white/65 transition-all duration-300 hover:-translate-y-1 hover:!border-[#38D9F5]/40 hover:!bg-[#0C89FE]/15 hover:!text-[#38D9F5]"
-                    />
+                      href={social.href === "#" ? "/" : social.href}
+                      className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] p-0 text-white/65 transition-all duration-300 hover:-translate-y-1 hover:border-[#38D9F5]/40 hover:bg-[#0C89FE]/15 hover:text-[#38D9F5]"
+                    >
+                      <Icon size={17} strokeWidth={1.8} />
+                    </Link>
                   );
                 })}
-              </Space>
+              </div>
 
-              <Space direction="vertical" size={12} className="!mt-7">
-                <Text className="!flex !items-center !gap-2 !text-xs !text-white/55">
+              <div className="mt-7 space-y-3">
+                <div className="flex items-center gap-2 text-xs text-white/55">
                   <Mail size={15} className="shrink-0 text-[#38D9F5]" />
                   support@mohtavaplus.ir
-                </Text>
+                </div>
 
-                <Text className="!flex !items-center !gap-2 !text-xs !text-white/55">
+                <div className="flex items-center gap-2 text-xs text-white/55">
                   <MapPin size={15} className="shrink-0 text-[#38D9F5]" />
                   ساخته شده برای یادگیری بهتر
-                </Text>
-              </Space>
+                </div>
+              </div>
             </div>
-          </Col>
+          </div>
 
-          <Col xs={24} lg={16} xl={17}>
-            <Row gutter={[32, 44]}>
+          <div>
+            <div className="grid grid-cols-2 gap-x-8 gap-y-11 sm:grid-cols-4">
               {footerColumns.map((column) => (
-                <Col key={column.title} xs={12} sm={6}>
-                  <div>
-                    <Title
-                      level={5}
-                      className="!m-0 !mb-6 !text-[15px] !font-extrabold !text-white"
-                    >
+                <div key={column.title}>
+                  <h2 className="m-0 mb-6 text-[15px] font-extrabold text-white">
                       {column.title}
-                    </Title>
+                  </h2>
 
-                    <Space direction="vertical" size={15} className="w-full">
+                    <div className="flex w-full flex-col gap-[15px]">
                       {column.links.map((link) => (
                         <Link
                           key={link.title}
@@ -154,35 +144,20 @@ export default function Footer() {
                           />
                         </Link>
                       ))}
-                    </Space>
-                  </div>
-                </Col>
+                    </div>
+                </div>
               ))}
-            </Row>
-          </Col>
-        </Row>
+            </div>
+          </div>
+        </div>
 
-        <Divider className="!my-0 !border-white/10" />
+        <div className="h-px w-full bg-white/10" />
 
-        <Row
-          gutter={[16, 16]}
-          justify="space-between"
-          align={screens.sm ? "middle" : "top"}
-          className="py-6"
-        >
-          <Col xs={24} sm={14}>
-            <Space
-              wrap
-              size={screens.sm ? 20 : 14}
-              split={
-                screens.sm ? (
-                  <span className="h-1 w-1 rounded-full bg-white/25" />
-                ) : undefined
-              }
-            >
-              <Text className="!text-xs !font-medium !text-white/50">
+        <div className="grid grid-cols-1 gap-4 py-6 sm:grid-cols-[1.4fr_1fr] sm:items-center">
+          <div className="flex flex-wrap items-center gap-[14px] sm:gap-5">
+              <span className="text-xs font-medium text-white/50">
                 © ۱۴۰۵ بعثت محتوا
-              </Text>
+              </span>
 
               <Link
                 href="/terms"
@@ -197,19 +172,16 @@ export default function Footer() {
               >
                 حریم خصوصی
               </Link>
-            </Space>
-          </Col>
+          </div>
 
-          <Col xs={24} sm={10}>
+          <div>
             <div
-              className={`flex items-center gap-2 text-xs font-medium text-white/40 ${
-                screens.sm ? "justify-end" : "justify-start"
-              }`}
+              className="flex items-center justify-start gap-2 text-xs font-medium text-white/40 sm:justify-end"
             >
               <span>تمام حقوق برای بعثت محتوا محفوظ است</span>
             </div>
-          </Col>
-        </Row>
+          </div>
+        </div>
       </div>
     </footer>
   );

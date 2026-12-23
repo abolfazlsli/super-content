@@ -1,9 +1,8 @@
 "use client";
 
-import { ArrowLeftOutlined, ArrowRightOutlined } from "@ant-design/icons";
-import { Button, Carousel } from "antd";
-import type { CarouselRef } from "antd/es/carousel";
-import { useRef } from "react";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 const slides = [
@@ -46,7 +45,34 @@ const slides = [
 ];
 
 export default function Hero() {
-  const carouselRef = useRef<CarouselRef>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const pointerStartRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      if (document.hidden) return;
+      setActiveIndex((current) => (current + 1) % slides.length);
+    }, 5000);
+
+    return () => window.clearInterval(interval);
+  }, []);
+
+  const showPrevious = () =>
+    setActiveIndex((current) => (current - 1 + slides.length) % slides.length);
+  const showNext = () =>
+    setActiveIndex((current) => (current + 1) % slides.length);
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    pointerStartRef.current = event.clientX;
+  };
+  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (pointerStartRef.current === null) return;
+    const distance = event.clientX - pointerStartRef.current;
+    pointerStartRef.current = null;
+    if (Math.abs(distance) < 45) return;
+    if (distance > 0) showPrevious();
+    else showNext();
+  };
 
   return (
     <section
@@ -54,19 +80,26 @@ export default function Hero() {
       dir="rtl"
     >
       <div className="relative mx-auto w-full max-w-360 overflow-hidden rounded-[28px] shadow-cu max-md:rounded-[20px]">
-        <Carousel
-          ref={carouselRef}
-          autoplay
-          autoplaySpeed={5000}
-          arrows={false}
-          infinite
-          dots={{ className: "heroSliderDots" }}
-          draggable
-          swipeToSlide
-          rtl
+        <div
+          aria-live="polite"
+          onPointerDown={handlePointerDown}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={() => {
+            pointerStartRef.current = null;
+          }}
+          className="relative cursor-grab active:cursor-grabbing"
         >
-          {slides.map((slide) => (
-            <div key={slide.id} className="cursor-grab active:cursor-grabbing">
+          {slides.map((slide, index) => (
+            <div
+              key={slide.id}
+              aria-hidden={activeIndex !== index}
+              inert={activeIndex !== index ? true : undefined}
+              className={`relative transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                activeIndex === index
+                  ? "z-10 translate-x-0 opacity-100"
+                  : "pointer-events-none absolute inset-0 translate-x-4 opacity-0"
+              }`}
+            >
               <div
                 className="relative h-[60vh] overflow-hidden rounded-[28px] max-md:h-60 min-[768px]:max-[1199px]:h-[48vh] max-md:rounded-[20px]"
                 style={{ backgroundColor: slide.background }}
@@ -78,7 +111,7 @@ export default function Hero() {
                   width={768}
                   height={slide.id === 2 ? 849 : 1152}
                   sizes="(max-width: 767px) 55vw, (max-width: 1199px) 48vw, 48vw"
-                  priority={slide.id === 1}
+                  priority={index === 0}
                   fetchPriority={slide.id === 1 ? "high" : "auto"}
                   decoding="async"
                   className="absolute bottom-0 left-[4%] z-1 h-[92%] w-auto max-w-[48%] object-contain object-bottom max-md:left-[-3%] max-md:h-[96%] max-md:max-w-[55%] sm:left-[2%] sm:h-[94%] sm:max-w-[52%] md:left-[4%] md:h-[92%] md:max-w-[48%]"
@@ -96,54 +129,78 @@ export default function Hero() {
                       {slide.eyebrow}
                     </span>
 
-                    <h1 className="mb-4 max-w-[680px] whitespace-nowrap text-2xl font-bold leading-normal text-slate-900 sm:text-3xl md:text-4xl lg:text-[40px] max-md:mb-2 max-md:max-w-[230px] max-md:whitespace-normal max-md:text-[19px] max-md:leading-[1.45] min-[450px]:max-[767px]:max-w-full! min-[450px]:max-[767px]:text-[20px]! min-[640px]:max-[767px]:mb-2! min-[640px]:max-[767px]:text-[18px]! min-[640px]:max-[767px]:leading-[1.35]! min-[768px]:max-[1199px]:mb-3 min-[768px]:max-[1199px]:max-w-[500px] min-[768px]:max-[1199px]:whitespace-normal min-[768px]:max-[1199px]:text-[30px] min-[768px]:max-[1199px]:leading-[1.4]">
+                    <h1 className="heroSliderText mb-4 max-w-[680px] whitespace-nowrap text-2xl font-bold leading-normal text-slate-900 sm:text-3xl md:text-4xl lg:text-[40px] max-md:mb-2 max-md:max-w-[230px] max-md:whitespace-normal max-md:text-[19px] max-md:leading-[1.45] max-md:[text-align:right] max-md:[text-wrap:pretty] max-md:[text-rendering:optimizeLegibility] min-[450px]:max-[767px]:max-w-full! min-[450px]:max-[767px]:text-[20px]! min-[640px]:max-[767px]:mb-2! min-[640px]:max-[767px]:text-[18px]! min-[640px]:max-[767px]:leading-[1.35]! min-[768px]:max-[1199px]:mb-3 min-[768px]:max-[1199px]:max-w-[500px] min-[768px]:max-[1199px]:whitespace-normal min-[768px]:max-[1199px]:text-[30px] min-[768px]:max-[1199px]:leading-[1.4]">
                       {slide.title}
                     </h1>
 
-                    <p className="mb-7 max-w-[620px] text-sm leading-7 text-slate-700 sm:text-base max-md:mb-4 max-md:max-w-[240px] max-md:text-[8px] max-md:leading-6 min-[450px]:max-[767px]:max-w-full! min-[450px]:max-[767px]:text-[11px]! min-[640px]:max-[767px]:mb-3! min-[640px]:max-[767px]:max-w-[520px]! min-[640px]:max-[767px]:text-[9px]! min-[640px]:max-[767px]:leading-4! min-[768px]:max-[1199px]:mb-5 min-[768px]:max-[1199px]:max-w-[500px] min-[768px]:max-[1199px]:text-[13px] min-[768px]:max-[1199px]:leading-6">
+                    <p className="mb-7 max-w-[620px] text-sm leading-7 text-slate-700 sm:text-base max-md:mb-4 max-md:max-w-[240px] max-md:text-[8px] max-md:leading-6 max-md:[text-align:right] max-md:[text-wrap:pretty] max-md:[text-rendering:optimizeLegibility] min-[450px]:max-[767px]:max-w-full! min-[450px]:max-[767px]:text-[11px]! min-[640px]:max-[767px]:mb-3! min-[640px]:max-[767px]:max-w-[520px]! min-[640px]:max-[767px]:text-[9px]! min-[640px]:max-[767px]:leading-4! min-[768px]:max-[1199px]:mb-5 min-[768px]:max-[1199px]:max-w-[500px] min-[768px]:max-[1199px]:text-[13px] min-[768px]:max-[1199px]:leading-6">
                       {slide.description}
                     </p>
 
                     <div className="flex flex-nowrap justify-start gap-2 max-md:gap-1.5 min-[640px]:max-[767px]:gap-2.5! min-[768px]:max-[1199px]:gap-2">
-                      <Button
-                        type="primary"
-                        size="large"
+                      <Link
                         href="/contents"
-                        className="cursor-pointer rounded-xl max-md:h-6! max-md:rounded-md! max-md:px-2! max-md:text-[9px]! min-[640px]:max-[767px]:h-9! min-[640px]:max-[767px]:rounded-lg! min-[640px]:max-[767px]:px-4! min-[640px]:max-[767px]:text-[11px]! min-[768px]:max-[1199px]:h-9! min-[768px]:max-[1199px]:rounded-lg! min-[768px]:max-[1199px]:px-3! min-[768px]:max-[1199px]:text-[12px]!"
+                        className="flex cursor-pointer items-center justify-center rounded-xl bg-(--primary) text-white shadow-sm max-md:h-6 max-md:rounded-md max-md:px-2 max-md:text-[9px]! min-[640px]:max-[767px]:h-9 min-[640px]:max-[767px]:rounded-lg min-[640px]:max-[767px]:px-4 min-[640px]:max-[767px]:text-[11px]! min-[768px]:max-[1199px]:h-9 min-[768px]:max-[1199px]:rounded-lg min-[768px]:max-[1199px]:px-3 min-[768px]:max-[1199px]:text-[12px]!"
                       >
                         {slide.primaryAction}
-                      </Button>
+                      </Link>
 
-                      <Button
-                        size="large"
+                      <Link
                         href="/contents"
-                        className="cursor-pointer rounded-xl border-black/15 bg-black/5 text-slate-800 backdrop-blur-md hover:bg-black/10 hover:text-slate-900 max-md:h-6! max-md:rounded-md! max-md:px-2! max-md:text-[9px]! min-[640px]:max-[767px]:h-9! min-[640px]:max-[767px]:rounded-lg! min-[640px]:max-[767px]:px-4! min-[640px]:max-[767px]:text-[11px]! min-[768px]:max-[1199px]:h-9! min-[768px]:max-[1199px]:rounded-lg! min-[768px]:max-[1199px]:px-3! min-[768px]:max-[1199px]:text-[12px]!"
+                        className="flex cursor-pointer items-center justify-center rounded-xl border border-black/15 bg-black/5 text-slate-800 backdrop-blur-md hover:bg-black/10 hover:text-slate-900 max-md:h-6 max-md:rounded-md max-md:px-2 max-md:text-[9px]! min-[640px]:max-[767px]:h-9 min-[640px]:max-[767px]:rounded-lg min-[640px]:max-[767px]:px-4 min-[640px]:max-[767px]:text-[11px]! min-[768px]:max-[1199px]:h-9 min-[768px]:max-[1199px]:rounded-lg min-[768px]:max-[1199px]:px-3 min-[768px]:max-[1199px]:text-[12px]!"
                       >
                         {slide.secondaryAction}
-                      </Button>
+                      </Link>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
           ))}
-        </Carousel>
+        </div>
+
+        <div
+          className="absolute bottom-[clamp(0.75rem,2vw,1.25rem)] left-1/2 z-30 flex -translate-x-1/2 items-center gap-1.5 md:hidden"
+          aria-label="انتخاب اسلاید"
+          role="group"
+        >
+          {slides.map((slide, index) => (
+            <button
+              key={slide.id}
+              type="button"
+              aria-label={`اسلاید ${index + 1}`}
+              aria-current={activeIndex === index}
+              onClick={() => setActiveIndex(index)}
+              className="flex h-6 w-6 items-center justify-center"
+            >
+              <span
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                activeIndex === index
+                  ? "w-5 bg-slate-800"
+                  : "w-1.5 bg-slate-800/30"
+              }`}
+              />
+            </button>
+          ))}
+        </div>
 
         <div className="absolute bottom-6 left-6 z-20 hidden items-center gap-2 md:flex">
-          <Button
-            shape="circle"
-            icon={<ArrowRightOutlined />}
+          <button
+            type="button"
             aria-label="Next slide"
-            className="heroSliderControl cursor-pointer"
-            onClick={() => carouselRef.current?.prev()}
-          />
-          <Button
-            shape="circle"
-            icon={<ArrowLeftOutlined />}
+            className="heroSliderControl flex size-10 cursor-pointer items-center justify-center rounded-full bg-white text-slate-700 shadow-md"
+            onClick={showPrevious}
+          >
+            <ArrowRight size={18} />
+          </button>
+          <button
+            type="button"
             aria-label="Previous slide"
-            className="heroSliderControl cursor-pointer"
-            onClick={() => carouselRef.current?.next()}
-          />
+            className="heroSliderControl flex size-10 cursor-pointer items-center justify-center rounded-full bg-white text-slate-700 shadow-md"
+            onClick={showNext}
+          >
+            <ArrowLeft size={18} />
+          </button>
         </div>
       </div>
     </section>

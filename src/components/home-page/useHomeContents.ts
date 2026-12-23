@@ -8,11 +8,17 @@ import {
   type GetContentsParams,
 } from "../../services/contents";
 
-export function useHomeContents(sort: GetContentsParams["sort"], size = 12) {
+export function useHomeContents(
+  sort: GetContentsParams["sort"],
+  size = 12,
+  enabled = true,
+) {
   const [items, setItems] = useState<ContentItem[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!enabled) return;
+
     let ignore = false;
 
     getContents({ sort, size })
@@ -29,7 +35,7 @@ export function useHomeContents(sort: GetContentsParams["sort"], size = 12) {
     return () => {
       ignore = true;
     };
-  }, [sort, size]);
+  }, [enabled, sort, size]);
 
   return { items, loading };
 }

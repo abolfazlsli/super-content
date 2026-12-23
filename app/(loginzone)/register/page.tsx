@@ -18,6 +18,7 @@ import { createUsersRegister } from "../../../src/services/user-auth"
 
 export default function Page() {
     const [showPassword, setShowPassword] = useState(false)
+    const [isSubmitting, setIsSubmitting] = useState(false)
     const router = useRouter()
     const [form, setForm] = useState({
         name: "",
@@ -35,9 +36,16 @@ export default function Page() {
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault()
-        const res = await createUsersRegister({...form})
-        if (res.sucsess) {
-            router.push("/login")
+        if (isSubmitting) return
+
+        setIsSubmitting(true)
+        try {
+            const res = await createUsersRegister({...form})
+            if (res.sucsess) {
+                router.replace("/login")
+            }
+        } finally {
+            setIsSubmitting(false)
         }
     }
 
@@ -173,6 +181,8 @@ export default function Page() {
                             htmlType="submit"
                             type="primary"
                             size="large"
+                            disabled={isSubmitting}
+                            aria-busy={isSubmitting}
                             className="h-12! w-full! rounded-xl! bg-(--primary)! text-sm! font-semibold! text-white transition hover:bg-black! active:scale-[0.99]"
                         >
                             ایجاد حساب کاربری

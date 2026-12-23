@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 
 import {
   BookOpen,
@@ -39,11 +39,13 @@ const iconOf = (name: string) =>
 interface QuickLinksProps {
   compact?: boolean;
   variant?: "default" | "contents";
+  mobileAutoPlay?: boolean;
 }
 
 function QuickLinksContent({
   compact = false,
   variant = "default",
+  mobileAutoPlay = true,
 }: QuickLinksProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -77,6 +79,61 @@ function QuickLinksContent({
     { id: "", title: "همه محتواها", icon: LayoutGrid },
   ];
 
+  const [mobileOffset, setMobileOffset] = useState(0);
+  const mobileRailRef = useRef<HTMLDivElement>(null);
+  const mobileAnimationRef = useRef<Animation | null>(null);
+
+  useEffect(() => {
+    if (
+      !contentsVariant ||
+      !mobileAutoPlay ||
+      quickLinks.length <= 4 ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const intervalTimer = window.setInterval(() => {
+      if (document.hidden) return;
+
+      const rail = mobileRailRef.current;
+      if (!rail) return;
+
+      mobileAnimationRef.current?.cancel();
+      const animation = rail.animate(
+        [
+          { transform: "translate3d(0, 0, 0)" },
+          { transform: "translate3d(-20%, 0, 0)" },
+        ],
+        {
+          duration: 650,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          fill: "forwards",
+        },
+      );
+
+      mobileAnimationRef.current = animation;
+      animation.onfinish = () => {
+        animation.cancel();
+        mobileAnimationRef.current = null;
+        setMobileOffset((current) => (current + 1) % quickLinks.length);
+      };
+    }, 1800);
+
+    return () => {
+      window.clearInterval(intervalTimer);
+      mobileAnimationRef.current?.cancel();
+      mobileAnimationRef.current = null;
+    };
+  }, [contentsVariant, mobileAutoPlay, quickLinks.length]);
+
+  const mobileItems =
+    quickLinks.length > 4
+      ? Array.from({ length: 5 }, (_, index) =>
+          quickLinks[(mobileOffset + index) % quickLinks.length],
+        )
+      : quickLinks;
+
   const containerClassName = contentsVariant
     ? "w-full"
     : compact
@@ -91,7 +148,60 @@ function QuickLinksContent({
 
   return (
     <div dir="rtl" className={containerClassName}>
-      <div className={listClassName}>
+      {contentsVariant && (
+        <div className="w-full overflow-hidden md:hidden">
+          <div
+            ref={mobileRailRef}
+            dir="ltr"
+            className="flex w-[125%] items-start"
+            style={{
+              willChange: "transform",
+            }}
+          >
+            {mobileItems.map((item) => {
+              const Icon = item.icon;
+              const isSelected =
+                pathname === "/contents" &&
+                item.id === selectedContentType;
+              const href = buildContentsHref(item.id);
+
+              return (
+                <Link
+                  key={item.id || "all"}
+                  href={href}
+                  className={`group flex w-1/5 shrink-0 basis-1/5 select-none flex-col items-center justify-center gap-1 text-center px-0.5 ${
+                    isSelected ? "text-(--primary)" : ""
+                  }`}
+                >
+                  <span
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors duration-200 ${
+                      isSelected
+                        ? "bg-(--primary-light) text-(--primary)"
+                        : "bg-neutral-100 text-(--primary)"
+                    }`}
+                  >
+                    <Icon size={21} strokeWidth={1.8} />
+                  </span>
+
+                  <span
+                    className={`w-full truncate whitespace-nowrap text-[9px] font-semibold leading-4 ${
+                      isSelected
+                        ? "text-(--primary)"
+                        : "text-neutral-700"
+                    }`}
+                  >
+                    {item.title}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      <div
+        className={`${contentsVariant ? "hidden lg:flex " : ""}${listClassName}`}
+      >
         {quickLinks.map((item) => {
           const Icon = item.icon;
           const isSelected =

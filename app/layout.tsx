@@ -1,14 +1,18 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 // import { Vazirmatn } from "next/font/google";
 
 import "./globals.css";
 import { UserAuthProvider } from "../src/providers/userAuth";
 import { webName } from "./data/webname";
 import NextTopLoader from "nextjs-toploader";
-import { getConfiguredSiteUrl } from "../src/utils/url";
+import {
+  getConfiguredApiOrigin,
+  getConfiguredSiteUrl,
+} from "../src/utils/url";
 
 const siteDescription = `${webName} بهترین منبع برای دروس`;
 const siteUrl = getConfiguredSiteUrl();
+const apiOrigin = getConfiguredApiOrigin();
 const structuredData = siteUrl
   ? {
       "@context": "https://schema.org",
@@ -78,6 +82,13 @@ export const metadata: Metadata = {
   ...(siteUrl ? { alternates: { canonical: "/" } } : {}),
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#f7f8f8",
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -93,6 +104,12 @@ export default function RootLayout({
           type="font/woff2"
           crossOrigin="anonymous"
         />
+        {apiOrigin ? (
+          <>
+            <link rel="preconnect" href={apiOrigin} crossOrigin="anonymous" />
+            <link rel="dns-prefetch" href={apiOrigin} />
+          </>
+        ) : null}
       </head>
       <body>
         {structuredData ? (

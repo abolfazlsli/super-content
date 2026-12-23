@@ -29,10 +29,9 @@ export default function Page() {
             })
             if (res.sucsess) {
                 setCookie("acsess_token" , res.data.data.result.token)
-                const user = await checkUserInfo()
-                if (user) {
-                    router.push("/dashboard")
-                }
+
+                void checkUserInfo()
+                router.replace("/")
             }
         } finally {
             setIsSubmitting(false)
@@ -69,7 +68,6 @@ export default function Page() {
                             void handleLogin()
                         }}
                     >
-                        <fieldset disabled={isSubmitting} className="contents">
                         {/* Email */}
                         <div>
                             <label
@@ -156,14 +154,13 @@ export default function Page() {
                             size="large"
                             disabled={isSubmitting}
                             aria-busy={isSubmitting}
-                            className="group relative h-12 w-full overflow-hidden rounded-xl bg-(--primary)! text-sm font-semibold text-white shadow-[0_8px_24px_rgba(12,137,254,0.2)] transition duration-300 hover:bg-black active:scale-[0.99] disabled:cursor-wait disabled:opacity-100"
+                            className="group relative h-12 w-full overflow-hidden rounded-xl bg-(--primary)! text-sm font-semibold text-white shadow-[0_8px_24px_rgba(12,137,254,0.2)] transition duration-300 hover:bg-black active:scale-[0.99] disabled:cursor-wait disabled:opacity-100! disabled:text-white!"
                         >
-                            <span className="relative inline-flex items-center justify-center gap-2">
-                                {isSubmitting && <LoaderCircle size={18} className="animate-spin" aria-hidden="true" />}
+                            <span dir="ltr" className="relative inline-flex items-center justify-center gap-2">
+                                {isSubmitting && <LoaderCircle size={18} className="shrink-0 animate-spin text-white" aria-hidden="true" />}
                                 {isSubmitting ? "در حال ورود..." : "ورود به حساب"}
                             </span>
                         </Button>
-                        </fieldset>
                     </form>
 
                     {/* Register */}

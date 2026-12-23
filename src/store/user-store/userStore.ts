@@ -5,7 +5,9 @@ export const userStor = create<UserInfoState>(
     (set) => (
         {
             userInfo : null ,
-            setUser : (userInfo) => set({userInfo})
+            isLoggingOut : false ,
+            setUser : (userInfo) => set({userInfo}),
+            setIsLoggingOut : (isLoggingOut) => set({isLoggingOut})
         }
     )
 )

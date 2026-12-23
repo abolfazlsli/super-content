@@ -28,10 +28,10 @@ interface ContentsListProps {
 export default function ContentsList({ items }: ContentsListProps) {
   if (!items.length) {
     return (
-      <div className="flex min-h-0 w-full flex-1 flex-col pb-4">
+      <div className="flex h-full min-h-full w-full flex-1 flex-col pb-4">
         <div
           dir="rtl"
-          className="flex min-h-60 w-full flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-(--border) bg-white px-5 text-center shadow-cu sm:px-6"
+          className="flex min-h-full w-full flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-(--border) bg-white px-5 text-center shadow-cu sm:px-6"
         >
           <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-(--primary-light) text-2xl text-(--primary)">
             <SearchX size={28} strokeWidth={2.2} />

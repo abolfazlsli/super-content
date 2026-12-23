@@ -14,6 +14,7 @@ export const checkUserInfo = async () => {
 
 
 export const logOut = () => {
+    userStor.getState().setIsLoggingOut(true)
     removeCookie("acsess_token")
     setUser(null)
     if (typeof window !== "undefined") {

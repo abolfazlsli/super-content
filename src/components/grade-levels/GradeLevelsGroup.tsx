@@ -54,13 +54,13 @@ export default function GradeLevelsGroup({
           </div>
 
           <div className="mt-1.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-            <span className="text-[clamp(0.6875rem,1vw,0.75rem)] font-semibold text-slate-400">
+            <span className="text-[clamp(0.6875rem,1vw,0.75rem)] font-semibold text-slate-600">
               {group.subtitle}
             </span>
 
             <span className="size-1 shrink-0 rounded-full bg-slate-300" />
 
-            <span className="text-[clamp(0.6875rem,1vw,0.75rem)] text-slate-400">
+            <span className="text-[clamp(0.6875rem,1vw,0.75rem)] text-slate-600">
               {group.description}
             </span>
           </div>

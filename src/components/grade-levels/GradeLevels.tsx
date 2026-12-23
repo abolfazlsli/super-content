@@ -25,6 +25,7 @@ import {
   useTaxonomy,
   type CategoryCounts,
 } from "../../services/taxonomy";
+import { useDeferredInView } from "../../hooks/useDeferredInView";
 
 export interface GradeQuickLink {
   id: string;
@@ -101,14 +102,16 @@ const quickLinkStyles = [
   { icon: ClipboardList, iconColor: "text-violet-500", hoverBg: "hover:bg-violet-50" },
 ];
 
-const toPersianNumber = (value: number) =>
-  new Intl.NumberFormat("fa-IR").format(value);
+const persianNumberFormatter = new Intl.NumberFormat("fa-IR");
 
-const formatNumber = (num: number) => {
-  return new Intl.NumberFormat("fa-IR").format(num);
-};
+const toPersianNumber = (value: number) =>
+  persianNumberFormatter.format(value);
+
+const formatNumber = (num: number) =>
+  persianNumberFormatter.format(num);
 
 export default function GradeLevels() {
+  const { ref, inView } = useDeferredInView();
   const taxonomy = useTaxonomy();
   const [counts, setCounts] = useState<CategoryCounts>({});
 
@@ -148,6 +151,8 @@ export default function GradeLevels() {
   }, [taxonomy.grades]);
 
   useEffect(() => {
+    if (!inView) return;
+
     let ignore = false;
     const rows = educationGroups.flatMap((group) =>
       group.grades.map((grade) => grade.id),
@@ -165,7 +170,7 @@ export default function GradeLevels() {
     return () => {
       ignore = true;
     };
-  }, [educationGroups, gradeQuickLinks]);
+  }, [educationGroups, gradeQuickLinks, inView]);
 
   const getCount = (typeId: string, gradeId: string) =>
     counts[gradeId]?.[typeId] ?? 0;
@@ -174,6 +179,7 @@ export default function GradeLevels() {
 
   return (
     <section
+      ref={ref}
       dir="rtl"
       className="belowFoldSection mx-auto w-full max-w-[90rem] px-[clamp(0.75rem,2vw,1.5rem)] py-[clamp(1.5rem,3vw,2rem)]"
     >

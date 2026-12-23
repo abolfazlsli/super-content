@@ -37,3 +37,20 @@ export const getConfiguredSiteUrl = () => {
     return undefined;
   }
 };
+
+export const getConfiguredApiOrigin = () => {
+  const value =
+    process.env.NEXT_PUBLIC_API_URL?.trim() ||
+    process.env.NEXT_PUBLIC_API?.trim();
+
+  if (!value) return undefined;
+
+  try {
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:"
+      ? url.origin
+      : undefined;
+  } catch {
+    return undefined;
+  }
+};

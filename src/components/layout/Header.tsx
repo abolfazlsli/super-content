@@ -11,7 +11,6 @@ import {
   WindowsOutlined,
   FileTextOutlined,
 } from "@ant-design/icons";
-import { Badge, Button, Col, Dropdown, Row, Space } from "antd";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
@@ -31,7 +30,6 @@ import {
   UserRoundPlus,
 } from "lucide-react";
 import { userStor } from "../../store/user-store/userStore";
-import { CuButton } from "../widgets/buttons";
 import { Logout } from "../widgets/logout";
 import { Logo } from "../widgets/logo";
 import {
@@ -101,38 +99,28 @@ const useGradeMenuItems = (): GradeMenuItem[] => {
 
 export const MenuHolder = ({ children }: { children: React.ReactNode }) => {
   return (
-    <Col className="w-full! rounded-b-xl bg-white! p-2 shadow-md">
+    <div className="w-full rounded-b-xl bg-white p-2 shadow-md">
       {children}
-    </Col>
+    </div>
   );
 };
 
 export const RegisterMenu = () => {
   return (
     <MenuHolder>
-      <Row>
-        <Link href="/login" className="w-full cursor-pointer">
-          <CuButton
-            className="profileBtn mb-2! w-full!"
-            icon={<LogIn size={19} strokeWidth={1.9} />}
-            iconPosition="end"
-          >
-            <span className="text-[15px] font-medium">ورود</span>
-          </CuButton>
+      <div>
+        <Link href="/login" className="mb-2 flex h-11 w-full cursor-pointer items-center justify-end gap-2 rounded-xl px-3 text-[15px] font-medium text-slate-700 hover:bg-slate-50">
+          <span>ورود</span>
+          <LogIn size={19} strokeWidth={1.9} />
         </Link>
-      </Row>
+      </div>
 
-      <Row>
-        <Link href="/register" className="w-full cursor-pointer">
-          <CuButton
-            className="profileBtn"
-            icon={<UserRoundPlus size={19} strokeWidth={1.9} />}
-            iconPosition="end"
-          >
-            <span className="text-[15px] font-medium">ثبت نام</span>
-          </CuButton>
+      <div>
+        <Link href="/register" className="flex h-11 w-full cursor-pointer items-center justify-end gap-2 rounded-xl px-3 text-[15px] font-medium text-slate-700 hover:bg-slate-50">
+          <span>ثبت نام</span>
+          <UserRoundPlus size={19} strokeWidth={1.9} />
         </Link>
-      </Row>
+      </div>
     </MenuHolder>
   );
 };
@@ -140,25 +128,23 @@ export const RegisterMenu = () => {
 export const DashboardMenu = () => {
   return (
     <MenuHolder>
-      <Row>
-        <Link href="/dashboard" className="w-full! cursor-pointer">
-          <CuButton className="profileBtn w-full!" icon={<DashboardOutlined />} iconPosition="end">
-            داشبورد
-          </CuButton>
+      <div>
+        <Link href="/dashboard" className="flex h-11 w-full cursor-pointer items-center justify-end gap-2 rounded-xl px-3 text-[15px] font-medium text-slate-700 hover:bg-slate-50">
+          <span>داشبورد</span>
+          <DashboardOutlined />
         </Link>
-      </Row>
+      </div>
 
-      <Row>
-        <Link href="/dashboard/wallet" className="w-full cursor-pointer">
-          <CuButton className="profileBtn" icon={<WalletOutlined />} iconPosition="end">
-            کیف پول
-          </CuButton>
+      <div>
+        <Link href="/dashboard/wallet" className="flex h-11 w-full cursor-pointer items-center justify-end gap-2 rounded-xl px-3 text-[15px] font-medium text-slate-700 hover:bg-slate-50">
+          <span>کیف پول</span>
+          <WalletOutlined />
         </Link>
-      </Row>
+      </div>
 
-      <Row>
+      <div>
         <Logout />
-      </Row>
+      </div>
     </MenuHolder>
   );
 };
@@ -186,8 +172,10 @@ const mobileNavigation = [
   },
 ];
 
+const persianNumberFormatter = new Intl.NumberFormat("fa-IR");
+
 const formatCount = (value: number) =>
-  new Intl.NumberFormat("fa-IR").format(value);
+  persianNumberFormatter.format(value);
 
 const CategoriesMegaMenu = memo(function CategoriesMegaMenu() {
   const { grades, subjects, types, loading } = useTaxonomy();
@@ -432,31 +420,40 @@ export default function Header() {
   const [mobileCategoriesOpen, setMobileCategoriesOpen] = useState(false);
   const gradeMenuItems = useGradeMenuItems();
   const [mobileActiveGrade, setMobileActiveGrade] = useState("");
-  const desktopProfileButtonRef = useRef<HTMLButtonElement>(null);
-  const compactProfileButtonRef = useRef<HTMLButtonElement>(null);
-  const [profileMenuWidth, setProfileMenuWidth] = useState<number>();
+  const profileMenuRef = useRef<HTMLDivElement>(null);
+  const compactProfileMenuRef = useRef<HTMLDivElement>(null);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const buttons = [desktopProfileButtonRef.current, compactProfileButtonRef.current].filter(
-      (button): button is HTMLButtonElement => Boolean(button),
-    );
-    if (!buttons.length) return;
+    if (!profileMenuOpen) return;
 
-    const updateWidth = () => {
-      const visibleButton = buttons.find((button) => button.getBoundingClientRect().width > 0);
-      if (visibleButton) setProfileMenuWidth(visibleButton.getBoundingClientRect().width);
+    const closeOnOutsideClick = (event: PointerEvent) => {
+      if (
+        (!profileMenuRef.current ||
+          !profileMenuRef.current.contains(event.target as Node)) &&
+        (!compactProfileMenuRef.current ||
+          !compactProfileMenuRef.current.contains(event.target as Node))
+      ) {
+        setProfileMenuOpen(false);
+      }
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setProfileMenuOpen(false);
     };
 
-    updateWidth();
-    const observer = new ResizeObserver(updateWidth);
-    buttons.forEach((button) => observer.observe(button));
-    return () => observer.disconnect();
-  }, []);
+    document.addEventListener("pointerdown", closeOnOutsideClick);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsideClick);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [profileMenuOpen]);
 
   useEffect(() => {
     setCategoriesOpen(false);
     setMobileCategoriesOpen(false);
     setMobileMenuOpen(false);
+    setProfileMenuOpen(false);
   }, [pathname]);
 
   const activeMobileGrade =
@@ -477,17 +474,17 @@ export default function Header() {
         <div className="relative z-10 flex min-h-[3.75rem] w-full items-center justify-center px-3 pt-2 sm:px-4 md:px-10 md:pt-5">
           <header className="relative w-full max-w-[87rem] rounded-3xl bg-white/96 shadow-cu">
             <div className="flex min-h-[4.5rem] w-full min-w-0 items-center gap-3 px-4 sm:px-5 md:px-6 max-[1199px]:gap-3 max-md:min-h-[3.875rem] max-md:gap-2 max-md:px-3">
-              <Button
-                type="text"
-                shape="circle"
+              <button
+                type="button"
                 aria-label="باز کردن منو"
-                icon={<MenuOutlined />}
-                className="flex! h-9! w-9! shrink-0! items-center! justify-center! p-0! min-[1200px]:hidden!"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full p-0 text-slate-700 hover:bg-slate-50 min-[1200px]:hidden!"
                 onClick={() => {
                   setMobileMenuOpen((value) => !value);
                   setMobileCategoriesOpen(false);
                 }}
-              />
+              >
+                <MenuOutlined />
+              </button>
 
               <Link
                 href="/"
@@ -565,62 +562,92 @@ export default function Header() {
                 </Link>
               </nav>
 
-              <Space size={6} className="shrink-0 max-[1199px]:hidden!">
-                <Button
-                  type="text"
-                  shape="circle"
+              <div className="flex shrink-0 items-center gap-1.5 max-[1199px]:hidden!">
+                <button
+                  type="button"
                   aria-label="علاقه‌مندی‌ها"
-                  className="cursor-pointer"
-                  icon={<HeartOutlined style={{ fontSize: 19 }} />}
-                />
+                  className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-slate-700 hover:bg-slate-50"
+                  onClick={() =>
+                    router.push(userInfo?.name ? "/dashboard/favorites" : "/login")
+                  }
+                >
+                  <HeartOutlined style={{ fontSize: 19 }} />
+                </button>
 
-                <Badge dot>
-                  <Button
-                    type="text"
-                    shape="circle"
+                <button
+                    type="button"
                     aria-label="اعلان‌ها"
-                    className="cursor-pointer"
-                    icon={<BellOutlined style={{ fontSize: 19 }} />}
-                  />
-                </Badge>
-
-                <Dropdown
-                  trigger={["click"]}
-                  overlayStyle={{ width: profileMenuWidth, minWidth: 0 }}
-                  popupRender={() =>
-                    userInfo?.name ? <DashboardMenu /> : <RegisterMenu />
-                  }
+                    className="relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-slate-700 hover:bg-slate-50"
+                    onClick={() =>
+                      router.push(
+                        userInfo?.name
+                          ? "/dashboard/notifications"
+                          : "/login",
+                      )
+                    }
                 >
-                  <Button
-                    ref={desktopProfileButtonRef}
-                    className="mt-0! flex! max-w-[180px]! cursor-pointer items-center! overflow-hidden bg-[#f5f7fb]! px-3! text-[#53617b]!"
-                    icon={<CircleUserRound size={21} strokeWidth={1.8} />}
+                  <BellOutlined style={{ fontSize: 19 }} />
+                  <span className="absolute right-1 top-1 size-1.5 rounded-full bg-(--primary)" />
+                </button>
+
+                <div ref={profileMenuRef} className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setProfileMenuOpen((open) => !open)}
+                    aria-expanded={profileMenuOpen}
+                    aria-haspopup="menu"
+                    className="flex max-w-[180px] cursor-pointer items-center gap-2 overflow-hidden rounded-full bg-[#f5f7fb] px-3 py-2 text-[#53617b]"
                   >
-                    <span className="truncate">
+                    <CircleUserRound size={21} strokeWidth={1.8} />
+                    <span
+                      title={userInfo?.name ?? undefined}
+                      className="min-w-0 max-w-[130px] truncate"
+                    >
                       {userInfo?.name ?? "ورود | ثبت نام"}
                     </span>
-                  </Button>
-                </Dropdown>
-              </Space>
-
-              <div className="hidden shrink-0 items-center min-[768px]:flex! min-[1200px]:hidden!">
-                <Dropdown
-                  trigger={["click"]}
-                  overlayStyle={{ width: profileMenuWidth, minWidth: 0 }}
-                  popupRender={() =>
-                    userInfo?.name ? <DashboardMenu /> : <RegisterMenu />
-                  }
-                >
-                  <Button
-                    ref={compactProfileButtonRef}
-                    className="mt-0! h-10! max-w-[140px]! min-w-0! cursor-pointer! overflow-hidden bg-[#f5f7fb]! px-3! text-[#53617b]! max-[900px]:max-w-[110px]!"
-                    icon={<CircleUserRound size={20} strokeWidth={1.8} />}
+                  </button>
+                  <div
+                    role="menu"
+                    className={`absolute left-0 top-[calc(100%+0.75rem)] z-[140] w-[180px] origin-top-right rounded-b-xl bg-white p-1 shadow-lg transition-[opacity,transform,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      profileMenuOpen
+                        ? "visible translate-y-0 scale-100 opacity-100"
+                        : "invisible -translate-y-2 scale-95 opacity-0"
+                    }`}
                   >
-                    <span className="truncate text-sm">
-                      {userInfo?.name ?? "ورود | ثبت نام"}
-                    </span>
-                  </Button>
-                </Dropdown>
+                    {userInfo?.name ? <DashboardMenu /> : <RegisterMenu />}
+                  </div>
+                </div>
+              </div>
+
+              <div
+                ref={compactProfileMenuRef}
+                className="relative hidden shrink-0 items-center min-[768px]:block! min-[1200px]:hidden!"
+              >
+                <button
+                  type="button"
+                  onClick={() => setProfileMenuOpen((open) => !open)}
+                  aria-expanded={profileMenuOpen}
+                  aria-haspopup="menu"
+                  className="flex h-10 max-w-[140px] min-w-0 cursor-pointer items-center gap-2 overflow-hidden rounded-full bg-[#f5f7fb] px-3 text-[#53617b] max-[900px]:max-w-[110px]"
+                >
+                  <CircleUserRound size={20} strokeWidth={1.8} />
+                  <span
+                    title={userInfo?.name ?? undefined}
+                    className="min-w-0 max-w-[70px] truncate text-sm max-[900px]:max-w-[50px]"
+                  >
+                    {userInfo?.name ?? "ورود | ثبت نام"}
+                  </span>
+                </button>
+                <div
+                  role="menu"
+                  className={`absolute left-0 top-[calc(100%+0.75rem)] z-[140] w-[140px] origin-top-right rounded-b-xl bg-white p-1 shadow-lg transition-[opacity,transform,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    profileMenuOpen
+                      ? "visible translate-y-0 scale-100 opacity-100"
+                      : "invisible -translate-y-2 scale-95 opacity-0"
+                  }`}
+                >
+                  {userInfo?.name ? <DashboardMenu /> : <RegisterMenu />}
+                </div>
               </div>
             </div>
 

@@ -10,8 +10,10 @@ interface CourseCardProps {
   course: TrendingCourseItem;
 }
 
+const persianNumberFormatter = new Intl.NumberFormat("fa-IR");
+
 const formatNumber = (value: number) =>
-  new Intl.NumberFormat("fa-IR").format(value);
+  persianNumberFormatter.format(value);
 
 const ratingStars = Array.from({ length: 5 });
 

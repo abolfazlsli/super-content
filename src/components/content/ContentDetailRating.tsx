@@ -8,8 +8,10 @@ interface ContentDetailRatingProps {
   downloads: number;
 }
 
+const persianNumberFormatter = new Intl.NumberFormat("fa-IR");
+
 function formatNumber(value: number) {
-  return new Intl.NumberFormat("fa-IR").format(value);
+  return persianNumberFormatter.format(value);
 }
 
 export default function ContentDetailRating({

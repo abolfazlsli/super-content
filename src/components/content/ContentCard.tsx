@@ -72,7 +72,7 @@ export default function ContentCard({
           </span>
         </div>
 
-        <h3 className="h-12 shrink-0 overflow-hidden text-right text-sm font-bold leading-6 text-slate-900 transition-colors group-hover:text-(--primary)">
+        <h3 className="h-12 shrink-0 overflow-hidden text-right text-sm font-bold leading-6 text-slate-900 transition-colors group-hover:text-(--primary) max-md:line-clamp-2 max-md:[text-align:right] max-md:[text-wrap:pretty]">
           {content.title}
         </h3>
 

@@ -152,6 +152,25 @@
 }
 
 @media (max-width: 767px) {
+  body[data-font-zone="landing"] .heroSliderText {
+    text-align: right;
+    text-wrap: pretty;
+  }
+
+  html:has(body[data-font-zone="dashboard"]),
+  body[data-font-zone="dashboard"] {
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  body[data-font-zone="dashboard"] .dashboard-scope main {
+    max-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+
   .dashboard-page .dashboard-summary-grid {
     flex: 0 0 auto;
     min-height: calc(100dvh - 5rem - var(--bottom-nav-height) - 0.25rem);

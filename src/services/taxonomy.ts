@@ -120,16 +120,33 @@ export const contentsHref = (query: ContentsQuery) => {
 
 export type CategoryCounts = Record<string, Record<string, number>>;
 
+const inFlightCategoryCounts = new Map<
+  string,
+  Promise<CategoryCounts>
+>();
+
 export const getCategoryCounts = async (rows: string[], cols?: string[]) => {
   if (!rows.length) return {} as CategoryCounts;
   const params = new URLSearchParams();
   rows.forEach((row) => params.append("rows", row));
   cols?.forEach((col) => params.append("cols", col));
 
-  const res = await network<{ result: CategoryCounts }>(
-    `/categorys/categorys/counts?${params.toString()}`,
-  );
-  return res.sucsess ? res.data.data.result : ({} as CategoryCounts);
+  const key = params.toString();
+  let request = inFlightCategoryCounts.get(key);
+
+  if (!request) {
+    request = network<{ result: CategoryCounts }>(
+      `/categorys/categorys/counts?${key}`,
+    ).then((res) =>
+      res.sucsess ? res.data.data.result : ({} as CategoryCounts),
+    );
+    inFlightCategoryCounts.set(key, request);
+    void request.finally(() => {
+      inFlightCategoryCounts.delete(key);
+    });
+  }
+
+  return request;
 };
 
 export type SiteStats = {
@@ -139,7 +156,17 @@ export type SiteStats = {
   categories: number;
 };
 
+let inFlightSiteStats: Promise<SiteStats | null> | null = null;
+
 export const getSiteStats = async (): Promise<SiteStats | null> => {
-  const res = await network<{ result: SiteStats }>(`/categorys/stats`);
-  return res.sucsess ? res.data.data.result : null;
+  if (!inFlightSiteStats) {
+    inFlightSiteStats = network<{ result: SiteStats }>(
+      `/categorys/stats`,
+    ).then((res) => (res.sucsess ? res.data.data.result : null));
+    void inFlightSiteStats.finally(() => {
+      inFlightSiteStats = null;
+    });
+  }
+
+  return inFlightSiteStats;
 };

@@ -5,14 +5,17 @@ import { Button } from "antd";
 import ResponsiveCarousel from "../common/ResponsiveCarousel";
 import ContentCard from "../content/ContentCard";
 import { toCardProps, useHomeContents } from "./useHomeContents";
+import { useDeferredInView } from "../../hooks/useDeferredInView";
 
 export default function PopularContents() {
-  const { items, loading } = useHomeContents("best");
+  const { ref, inView } = useDeferredInView();
+  const { items, loading } = useHomeContents("best", 12, inView);
 
   if (!loading && !items.length) return null;
 
   return (
     <section
+      ref={ref}
       dir="rtl"
       className="belowFoldSection mx-auto w-full max-w-[1440px] px-4 py-6 md:px-6"
     >

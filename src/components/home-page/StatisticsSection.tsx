@@ -9,6 +9,7 @@ import {
   Users,
 } from "lucide-react";
 import { getSiteStats, type SiteStats } from "../../services/taxonomy";
+import { useDeferredInView } from "../../hooks/useDeferredInView";
 
 const numberFormatter = new Intl.NumberFormat("fa-IR");
 
@@ -149,9 +150,12 @@ const featureItems = [
 ];
 
 export default function StatisticsSection() {
+  const { ref, inView } = useDeferredInView();
   const [stats, setStats] = useState<SiteStats | null>(null);
 
   useEffect(() => {
+    if (!inView) return;
+
     let ignore = false;
 
     getSiteStats()
@@ -165,10 +169,11 @@ export default function StatisticsSection() {
     return () => {
       ignore = true;
     };
-  }, []);
+  }, [inView]);
 
   return (
     <section
+      ref={ref}
       className="belowFoldSection mx-auto w-full max-w-[1440px] px-4 py-14 md:px-6 md:py-24"
       dir="rtl"
     >

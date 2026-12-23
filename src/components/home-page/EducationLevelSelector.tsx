@@ -65,6 +65,7 @@ export default function EducationLevelSelector() {
               value={grade}
               onChange={setGrade}
               placeholder="پایه تحصیلی را انتخاب کنید"
+              aria-label="پایه تحصیلی"
               options={grades}
               loading={taxonomy.loading}
               size="large"

@@ -2,7 +2,7 @@
 
 const shimmer = "animate-pulse rounded-xl bg-slate-200/70";
 
-export function DashboardLoadingState() {
+export function DashboardLoadingState({ isLoggingOut = false }: { isLoggingOut?: boolean }) {
   return (
     <section
       dir="rtl"
@@ -63,8 +63,16 @@ export function DashboardLoadingState() {
         </div>
 
         <div className="pointer-events-none fixed left-1/2 top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full border border-white/90 bg-white/90 px-4 py-2.5 text-xs font-bold text-slate-500 shadow-[0_12px_28px_rgba(15,23,42,0.1)] backdrop-blur-xl">
-          <span className="size-2 animate-ping rounded-full bg-(--primary)" />
-          <span>{"\u062f\u0631 \u062d\u0627\u0644 \u0622\u0645\u0627\u062f\u0647\u200c\u0633\u0627\u0632\u06cc \u062f\u0627\u0634\u0628\u0648\u0631\u062f"}</span>
+          <span
+            className={`size-2 animate-ping rounded-full ${
+              isLoggingOut ? "bg-rose-500" : "bg-(--primary)"
+            }`}
+          />
+          <span>
+            {isLoggingOut
+              ? "\u062f\u0631 \u062d\u0627\u0644 \u062e\u0631\u0648\u062c"
+              : "\u062f\u0631 \u062d\u0627\u0644 \u0622\u0645\u0627\u062f\u0647\u200c\u0633\u0627\u0632\u06cc \u062f\u0627\u0634\u0628\u0648\u0631\u062f"}
+          </span>
         </div>
       </div>
     </section>

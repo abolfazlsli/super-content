@@ -13,7 +13,8 @@ export const Logo = ({ light = false, priority = false, compact = false }: LogoP
     <div className={`logo flex min-w-0 cursor-pointer items-center gap-2 sm:gap-2.5 md:gap-3 ${compact ? "shrink-0 max-md:gap-[clamp(0.375rem,1.8vw,0.625rem)]" : ""}`}>
       <Image
         src={LogoPic}
-        alt="بعثت محتوا"
+        alt=""
+        aria-hidden="true"
         priority={priority}
         className={`h-auto w-9 shrink-0 object-contain sm:w-10 md:w-11 lg:w-16 ${compact ? "max-md:w-[clamp(2rem,8vw,2.5rem)]" : ""}`}
       />

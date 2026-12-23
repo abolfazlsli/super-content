@@ -7,5 +7,7 @@ export type UserInfo = {
 
 export type UserInfoState = {
     userInfo :  UserInfo | null
+    isLoggingOut : boolean
     setUser : (userInfo : UserInfo | null) => void
+    setIsLoggingOut : (isLoggingOut : boolean) => void
 }

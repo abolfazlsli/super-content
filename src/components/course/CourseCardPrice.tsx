@@ -6,8 +6,10 @@ interface CourseCardPriceProps {
   originalPrice: number;
 }
 
+const persianNumberFormatter = new Intl.NumberFormat("fa-IR");
+
 const formatPrice = (price: number) =>
-  new Intl.NumberFormat("fa-IR").format(price);
+  persianNumberFormatter.format(price);
 
 export default function CourseCardPrice({
   price,

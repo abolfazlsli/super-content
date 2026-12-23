@@ -87,8 +87,9 @@ export const DashboardSideBar = ({
         onClick={closeMobileMenu}
         className={`
                     min-[1200px]:hidden fixed inset-0 z-[60]
-                    bg-black/35 backdrop-blur-[2px]
-                    transition-opacity duration-300
+                    bg-slate-950/25 backdrop-blur-[3px]
+                    transition-[opacity,backdrop-filter,visibility] duration-500
+                    ease-[cubic-bezier(0.22,1,0.36,1)]
                     ${
                       mobileOpen
                         ? "opacity-100 visible"
@@ -251,8 +252,9 @@ export const DashboardSideBar = ({
                     bg-white shadow-2xl
                     flex flex-col p-4
                     rounded-l-3xl
-                    border-l border-slate-100
-                    transition-transform duration-300 ease-in-out
+                    will-change-transform
+                    transition-[transform,box-shadow,border-radius] duration-500
+                    ease-[cubic-bezier(0.22,1,0.36,1)]
                     ${mobileOpen ? "translate-x-0" : "translate-x-full"}
                 `}
       >
