@@ -66,7 +66,7 @@ export default function Page() {
             <section aria-labelledby="admin-actions-title" className="w-full pb-5 pt-4">
                 <h2 id="admin-actions-title" className="mb-3 px-1 text-base font-bold text-slate-800">مدیریت سریع</h2>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-                    {ActionsCarts.map((item) => (
+                    {ActionsCarts.filter((item) => item.link !== null).map((item) => (
                         <ActionCart actionText={item.label} icon={<item.icon />} link={item.link} key={item.label} />
                     ))}
                 </div>
