@@ -601,12 +601,12 @@ export default function Header() {
                     onClick={() => setProfileMenuOpen((open) => !open)}
                     aria-expanded={profileMenuOpen}
                     aria-haspopup="menu"
-                    className="flex h-10 w-[180px] cursor-pointer items-center gap-2 overflow-hidden rounded-full bg-[#f5f7fb] px-3 py-2 text-[#53617b]"
+                    className="flex h-10 w-[180px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-[#f5f7fb] px-3 py-2 text-center text-[#53617b]"
                   >
                     <CircleUserRound size={21} strokeWidth={1.8} />
                     <span
                       title={userInfo?.name ?? undefined}
-                      className="min-w-0 max-w-[130px] truncate"
+                      className="min-w-0 max-w-[130px] truncate text-center"
                     >
                       {userInfo?.name ?? "ورود | ثبت نام"}
                     </span>
@@ -633,12 +633,12 @@ export default function Header() {
                   onClick={() => setProfileMenuOpen((open) => !open)}
                   aria-expanded={profileMenuOpen}
                   aria-haspopup="menu"
-                  className="flex h-10 w-[140px] min-w-0 cursor-pointer items-center gap-2 overflow-hidden rounded-full bg-[#f5f7fb] px-3 text-[#53617b] max-[900px]:w-[110px]"
+                  className="flex h-10 w-[140px] min-w-0 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-[#f5f7fb] px-3 text-center text-[#53617b] max-[900px]:w-[110px]"
                 >
                   <CircleUserRound size={20} strokeWidth={1.8} />
                   <span
                     title={userInfo?.name ?? undefined}
-                    className="min-w-0 max-w-[70px] truncate text-sm max-[900px]:max-w-[50px]"
+                    className="min-w-0 max-w-[70px] truncate text-center text-sm max-[900px]:max-w-[50px]"
                   >
                     {userInfo?.name ?? "ورود | ثبت نام"}
                   </span>

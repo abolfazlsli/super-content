@@ -55,8 +55,8 @@ export default function Page() {
     }, []);
 
     return (
-        <>
-            <div className="dashboard-summary-grid grid w-full grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="dashboard-page flex min-h-full w-full flex-col md:h-full md:min-h-0 md:overflow-hidden">
+            <div className="dashboard-summary-grid grid w-full grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4 md:flex-none max-md:flex-1 max-md:min-h-0">
                 <DashboardSummaryCard
                     href="/dashboard/my-content"
                     title={"\u0645\u062d\u062a\u0648\u0627\u0647\u0627\u06cc \u0645\u0646"}
@@ -107,6 +107,6 @@ export default function Page() {
                     />
                 </div>
             </div>
-        </>
+        </div>
     );
 }

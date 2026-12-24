@@ -123,6 +123,80 @@
   }
 }
 
+@keyframes hero-slide-enter-from-right {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-slide-enter-from-left {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-slide-exit-to-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+@keyframes hero-slide-exit-to-right {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.heroSlideEnterFromRight,
+.heroSlideEnterFromLeft,
+.heroSlideExitToLeft,
+.heroSlideExitToRight {
+  animation-duration: 700ms;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.heroSlideEnterFromRight {
+  animation-name: hero-slide-enter-from-right;
+}
+
+.heroSlideEnterFromLeft {
+  animation-name: hero-slide-enter-from-left;
+}
+
+.heroSlideExitToLeft {
+  animation-name: hero-slide-exit-to-left;
+}
+
+.heroSlideExitToRight {
+  animation-name: hero-slide-exit-to-right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroSlideEnterFromRight,
+  .heroSlideEnterFromLeft,
+  .heroSlideExitToLeft,
+  .heroSlideExitToRight {
+    animation-duration: 1ms;
+  }
+}
+
 .landings-scope,
 .landings-scope * {
   font-family: var(--font-landing) !important;
@@ -715,7 +789,6 @@ select {
   justify-content: center;
 }
 
-.mobileSearch,
 .bottomNav {
   display: none;
 }
@@ -817,17 +890,6 @@ select {
     left: 57%;
     bottom: 7px;
     width: 60px;
-  }
-
-  .mobileSearch {
-    display: block;
-    width: calc(100% - 20px);
-    margin: 0 auto 12px;
-  }
-
-  .mobileSearch .ant-input-affix-wrapper {
-    border-radius: 12px;
-    height: 47px;
   }
 
   .content {

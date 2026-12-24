@@ -154,11 +154,11 @@ export default function Page() {
                             size="large"
                             disabled={isSubmitting}
                             aria-busy={isSubmitting}
-                            className="group relative h-12 w-full overflow-hidden rounded-xl bg-(--primary)! text-sm font-semibold text-white shadow-[0_8px_24px_rgba(12,137,254,0.2)] transition duration-300 hover:bg-black active:scale-[0.99] disabled:cursor-wait disabled:opacity-100! disabled:text-white!"
+                            className="group relative h-12 w-full overflow-hidden rounded-xl bg-(--primary)! text-sm font-semibold text-white! shadow-[0_8px_24px_rgba(12,137,254,0.2)] transition duration-300 hover:bg-black hover:text-white! active:scale-[0.99] disabled:cursor-wait disabled:opacity-100! disabled:text-white!"
                         >
-                            <span dir="ltr" className="relative inline-flex items-center justify-center gap-2">
-                                {isSubmitting && <LoaderCircle size={18} className="shrink-0 animate-spin text-white" aria-hidden="true" />}
-                                {isSubmitting ? "در حال ورود..." : "ورود به حساب"}
+                            <span dir="ltr" className="relative inline-flex items-center justify-center gap-2 text-white!">
+                                {isSubmitting && <LoaderCircle size={18} className="shrink-0 animate-spin text-white!" aria-hidden="true" />}
+                                {isSubmitting ? "...در حال ورود" : "ورود به حساب"}
                             </span>
                         </Button>
                     </form>

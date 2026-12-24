@@ -1,5 +1,6 @@
 
 import {
+    HomeOutlined,
     DashboardOutlined,
     FileTextOutlined,
     UserOutlined,
@@ -24,6 +25,12 @@ export const MenuItems: {
     count?: number;
     roles: Role[];
 }[] = [
+    {
+        icon: HomeOutlined,
+        label: "خانه",
+        link: "/",
+        roles: ALL,
+    },
     {
         icon: DashboardOutlined,
         label: "داشبورد",

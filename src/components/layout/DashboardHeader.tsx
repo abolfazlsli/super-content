@@ -61,7 +61,7 @@ export function DashboardHeader({
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="size-9 animate-pulse rounded-full bg-slate-100" />
-                  <span className="h-9 w-24 animate-pulse rounded-full bg-slate-100 sm:w-32" />
+                  <span className="h-9 w-24 animate-pulse rounded-full bg-slate-100 sm:w-32 min-[1200px]:hidden" />
                 </div>
               </div>
             </header>
@@ -127,7 +127,7 @@ export function DashboardHeader({
                 </Link>
                 <div
                   ref={avatarMenuRef}
-                  className="relative inline-flex"
+                  className="relative inline-flex min-[1200px]:hidden"
                 >
                   <button
                     type="button"

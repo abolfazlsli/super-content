@@ -42,7 +42,7 @@ export default function DashboardZoneShell({
           className="flex min-h-0 w-full flex-1 flex-col pt-1 pb-[var(--bottom-nav-height)] overscroll-none md:pb-0 min-[1200px]:pt-3"
         >
           <main
-            className="mx-auto h-full min-h-0 w-full min-w-0 overflow-y-auto overflow-x-hidden overscroll-y-contain rounded-3xl bg-white p-2 shadow-cu ring-1 ring-gray-200 cu-scroll [contain:layout_paint] [touch-action:pan-y] [scrollbar-gutter:stable] max-md:flex-1 max-md:!h-full md:max-[1199px]:rounded-none md:max-[1199px]:p-0 md:max-[1199px]:shadow-none md:max-[1199px]:ring-0 min-[1200px]:w-[calc(100vw-clamp(420px,34vw,480px)-1rem)] min-[1200px]:max-w-none"
+            className="mx-auto flex min-h-0 min-w-0 flex-1 w-full overflow-y-auto overflow-x-hidden overscroll-y-contain rounded-3xl bg-white p-2 shadow-cu ring-1 ring-gray-200 cu-scroll [contain:layout_paint] [touch-action:pan-y] [scrollbar-gutter:stable] md:max-[1199px]:rounded-none md:max-[1199px]:p-0 md:max-[1199px]:shadow-none md:max-[1199px]:ring-0 min-[1200px]:w-[calc(100vw-clamp(420px,34vw,480px)-1rem)] min-[1200px]:max-w-none"
           >
             {userInfo?.role === "managers" ? (
               managers

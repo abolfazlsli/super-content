@@ -46,32 +46,109 @@ const slides = [
 
 export default function Hero() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const pointerStartRef = useRef<number | null>(null);
+  const [outgoingIndex, setOutgoingIndex] = useState<number | null>(null);
+  const [slideDirection, setSlideDirection] = useState<1 | -1>(1);
+  const [isPaused, setIsPaused] = useState(false);
+  const transitionTimeoutRef = useRef<number | null>(null);
+  const pointerStartRef = useRef<{
+    pointerId: number;
+    x: number;
+    y: number;
+  } | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (transitionTimeoutRef.current !== null) {
+        window.clearTimeout(transitionTimeoutRef.current);
+      }
+    };
+  }, []);
+
+  const changeSlide = (nextIndex: number, direction: 1 | -1) => {
+    if (nextIndex === activeIndex || outgoingIndex !== null) return;
+
+    if (transitionTimeoutRef.current !== null) {
+      window.clearTimeout(transitionTimeoutRef.current);
+    }
+
+    setOutgoingIndex(activeIndex);
+    setSlideDirection(direction);
+    setActiveIndex(nextIndex);
+
+    transitionTimeoutRef.current = window.setTimeout(() => {
+      setOutgoingIndex(null);
+      transitionTimeoutRef.current = null;
+    }, 750);
+  };
+
+  const showPrevious = () => {
+    changeSlide((activeIndex - 1 + slides.length) % slides.length, -1);
+  };
+
+  const showNext = () => {
+    changeSlide((activeIndex + 1) % slides.length, 1);
+  };
+
+  const showSlide = (nextIndex: number) => {
+    if (nextIndex === activeIndex) return;
+
+    const forwardDistance =
+      (nextIndex - activeIndex + slides.length) % slides.length;
+    changeSlide(
+      nextIndex,
+      forwardDistance <= slides.length / 2 ? 1 : -1,
+    );
+  };
 
   useEffect(() => {
     const interval = window.setInterval(() => {
-      if (document.hidden) return;
-      setActiveIndex((current) => (current + 1) % slides.length);
+      if (document.hidden || isPaused) return;
+      changeSlide((activeIndex + 1) % slides.length, 1);
     }, 5000);
 
     return () => window.clearInterval(interval);
-  }, []);
-
-  const showPrevious = () =>
-    setActiveIndex((current) => (current - 1 + slides.length) % slides.length);
-  const showNext = () =>
-    setActiveIndex((current) => (current + 1) % slides.length);
+  }, [activeIndex, isPaused]);
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    pointerStartRef.current = event.clientX;
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+
+    pointerStartRef.current = {
+      pointerId: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+    };
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setIsPaused(true);
   };
   const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (pointerStartRef.current === null) return;
-    const distance = event.clientX - pointerStartRef.current;
+    const start = pointerStartRef.current;
+    if (!start || start.pointerId !== event.pointerId) return;
+
+    const horizontalDistance = event.clientX - start.x;
+    const verticalDistance = event.clientY - start.y;
     pointerStartRef.current = null;
-    if (Math.abs(distance) < 45) return;
-    if (distance > 0) showPrevious();
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+
+    setIsPaused(false);
+
+    if (
+      Math.abs(horizontalDistance) < 45 ||
+      Math.abs(horizontalDistance) <= Math.abs(verticalDistance)
+    ) {
+      return;
+    }
+
+    if (horizontalDistance > 0) showPrevious();
     else showNext();
+  };
+
+  const resetPointer = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (pointerStartRef.current?.pointerId === event.pointerId) {
+      pointerStartRef.current = null;
+      setIsPaused(false);
+    }
   };
 
   return (
@@ -84,24 +161,39 @@ export default function Hero() {
           aria-live="polite"
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
-          onPointerCancel={() => {
-            pointerStartRef.current = null;
-          }}
-          className="relative cursor-grab active:cursor-grabbing"
+          onPointerCancel={resetPointer}
+          onLostPointerCapture={resetPointer}
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onFocusCapture={() => setIsPaused(true)}
+          onBlurCapture={() => setIsPaused(false)}
+          className="relative h-[60vh] cursor-grab touch-pan-y active:cursor-grabbing max-md:h-60 min-[768px]:max-[1199px]:h-[48vh]"
         >
           {slides.map((slide, index) => (
             <div
               key={slide.id}
               aria-hidden={activeIndex !== index}
               inert={activeIndex !== index ? true : undefined}
-              className={`relative transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`absolute inset-0 select-none will-change-transform ${
                 activeIndex === index
-                  ? "z-10 translate-x-0 opacity-100"
-                  : "pointer-events-none absolute inset-0 translate-x-4 opacity-0"
+                  ? `z-10 opacity-100 ${
+                      outgoingIndex === null
+                        ? ""
+                        : slideDirection === 1
+                          ? "heroSlideEnterFromRight"
+                          : "heroSlideEnterFromLeft"
+                    }`
+                  : outgoingIndex === index
+                    ? `z-0 opacity-100 ${
+                        slideDirection === 1
+                          ? "heroSlideExitToLeft"
+                          : "heroSlideExitToRight"
+                      }`
+                    : "pointer-events-none opacity-0"
               }`}
             >
               <div
-                className="relative h-[60vh] overflow-hidden rounded-[28px] max-md:h-60 min-[768px]:max-[1199px]:h-[48vh] max-md:rounded-[20px]"
+                className="relative h-full select-none overflow-hidden rounded-[28px] max-md:rounded-[20px]"
                 style={{ backgroundColor: slide.background }}
               >
                 <Image
@@ -140,14 +232,14 @@ export default function Hero() {
                     <div className="flex flex-nowrap justify-start gap-2 max-md:gap-1.5 min-[640px]:max-[767px]:gap-2.5! min-[768px]:max-[1199px]:gap-2">
                       <Link
                         href="/contents"
-                        className="flex cursor-pointer items-center justify-center rounded-xl bg-(--primary) text-white shadow-sm max-md:h-6 max-md:rounded-md max-md:px-2 max-md:text-[9px]! min-[640px]:max-[767px]:h-9 min-[640px]:max-[767px]:rounded-lg min-[640px]:max-[767px]:px-4 min-[640px]:max-[767px]:text-[11px]! min-[768px]:max-[1199px]:h-9 min-[768px]:max-[1199px]:rounded-lg min-[768px]:max-[1199px]:px-3 min-[768px]:max-[1199px]:text-[12px]!"
+                        className="flex cursor-pointer items-center justify-center rounded-xl bg-(--primary) px-5 py-3 text-white shadow-sm max-md:h-6 max-md:rounded-md max-md:px-2! max-md:py-0! max-md:text-[9px]! min-[640px]:max-[767px]:h-9 min-[640px]:max-[767px]:rounded-lg min-[640px]:max-[767px]:px-4! min-[640px]:max-[767px]:py-0! min-[640px]:max-[767px]:text-[11px]! min-[768px]:max-[1199px]:h-9 min-[768px]:max-[1199px]:rounded-lg min-[768px]:max-[1199px]:px-3! min-[768px]:max-[1199px]:py-0! min-[768px]:max-[1199px]:text-[12px]! min-[1200px]:h-11! min-[1200px]:px-6! min-[1200px]:py-3! min-[1200px]:text-sm!"
                       >
                         {slide.primaryAction}
                       </Link>
 
                       <Link
                         href="/contents"
-                        className="flex cursor-pointer items-center justify-center rounded-xl border border-black/15 bg-black/5 text-slate-800 backdrop-blur-md hover:bg-black/10 hover:text-slate-900 max-md:h-6 max-md:rounded-md max-md:px-2 max-md:text-[9px]! min-[640px]:max-[767px]:h-9 min-[640px]:max-[767px]:rounded-lg min-[640px]:max-[767px]:px-4 min-[640px]:max-[767px]:text-[11px]! min-[768px]:max-[1199px]:h-9 min-[768px]:max-[1199px]:rounded-lg min-[768px]:max-[1199px]:px-3 min-[768px]:max-[1199px]:text-[12px]!"
+                        className="flex cursor-pointer items-center justify-center rounded-xl border border-black/15 bg-black/5 px-5 py-3 text-slate-800 backdrop-blur-md hover:bg-black/10 hover:text-slate-900 max-md:h-6 max-md:rounded-md max-md:px-2! max-md:py-0! max-md:text-[9px]! min-[640px]:max-[767px]:h-9 min-[640px]:max-[767px]:rounded-lg min-[640px]:max-[767px]:px-4! min-[640px]:max-[767px]:py-0! min-[640px]:max-[767px]:text-[11px]! min-[768px]:max-[1199px]:h-9 min-[768px]:max-[1199px]:rounded-lg min-[768px]:max-[1199px]:px-3! min-[768px]:max-[1199px]:py-0! min-[768px]:max-[1199px]:text-[12px]! min-[1200px]:h-11! min-[1200px]:px-6! min-[1200px]:py-3! min-[1200px]:text-sm!"
                       >
                         {slide.secondaryAction}
                       </Link>
@@ -160,7 +252,7 @@ export default function Hero() {
         </div>
 
         <div
-          className="absolute bottom-[clamp(0.75rem,2vw,1.25rem)] left-1/2 z-30 flex -translate-x-1/2 items-center gap-1.5 md:hidden"
+          className="absolute bottom-[clamp(0.75rem,2vw,1.25rem)] left-1/2 z-30 flex -translate-x-1/2 items-center gap-0.5 md:hidden"
           aria-label="انتخاب اسلاید"
           role="group"
         >
@@ -170,11 +262,11 @@ export default function Hero() {
               type="button"
               aria-label={`اسلاید ${index + 1}`}
               aria-current={activeIndex === index}
-              onClick={() => setActiveIndex(index)}
-              className="flex h-6 w-6 items-center justify-center"
+              onClick={() => showSlide(index)}
+              className="flex h-5 w-5 items-center justify-center"
             >
               <span
-                className={`h-1.5 rounded-full transition-all duration-300 ${
+                className={`h-1.5 rounded-full transition-[width,background-color] duration-300 ${
                 activeIndex === index
                   ? "w-5 bg-slate-800"
                   : "w-1.5 bg-slate-800/30"
@@ -187,7 +279,7 @@ export default function Hero() {
         <div className="absolute bottom-6 left-6 z-20 hidden items-center gap-2 md:flex">
           <button
             type="button"
-            aria-label="Next slide"
+            aria-label="Previous slide"
             className="heroSliderControl flex size-10 cursor-pointer items-center justify-center rounded-full bg-white text-slate-700 shadow-md"
             onClick={showPrevious}
           >
@@ -195,7 +287,7 @@ export default function Hero() {
           </button>
           <button
             type="button"
-            aria-label="Previous slide"
+            aria-label="Next slide"
             className="heroSliderControl flex size-10 cursor-pointer items-center justify-center rounded-full bg-white text-slate-700 shadow-md"
             onClick={showNext}
           >

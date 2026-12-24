@@ -29,8 +29,8 @@ export default function Page() {
         value === null ? "-" : new Intl.NumberFormat("fa-IR").format(value)
 
     return (
-        <>
-            <section aria-label="خلاصه داشبورد" className="dashboard-summary-grid grid w-full grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="dashboard-page flex min-h-full w-full flex-col md:h-full md:min-h-0 md:overflow-hidden">
+            <section aria-label="خلاصه داشبورد" className="dashboard-summary-grid grid w-full grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 md:flex-none max-md:flex-1 max-md:min-h-0">
                 {[
                     {
                         href: "/dashboard/instance-list",
@@ -71,6 +71,6 @@ export default function Page() {
                     ))}
                 </div>
             </section>
-        </>
+        </div>
     )
 }

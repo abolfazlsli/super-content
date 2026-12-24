@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import CarouselNavigation from "./CarouselNavigation";
 
@@ -16,24 +16,29 @@ export default function ResponsiveCarousel<T>({
   getItemKey,
 }: ResponsiveCarouselProps<T>) {
   const mobileTrackRef = useRef<HTMLDivElement>(null);
+  const scrollFrameRef = useRef<number | null>(null);
   const [mobileIndex, setMobileIndex] = useState(0);
   const [desktopPage, setDesktopPage] = useState(0);
 
-  const itemGroups: T[][] = [];
+  const itemGroups = useMemo(() => {
+    const groups: T[][] = [];
 
-  for (let start = 0; start < items.length; start += 4) {
-    const remaining = items.length - start;
+    for (let start = 0; start < items.length; start += 4) {
+      const remaining = items.length - start;
 
-    if (remaining >= 4) {
-      itemGroups.push(items.slice(start, start + 4));
-      continue;
+      if (remaining >= 4) {
+        groups.push(items.slice(start, start + 4));
+        continue;
+      }
+
+      groups.push(items.slice(Math.max(0, items.length - 4)));
+      break;
     }
 
-    itemGroups.push(items.slice(items.length - 4));
-    break;
-  }
+    return groups;
+  }, [items]);
 
-  const moveMobile = (direction: -1 | 1) => {
+  const moveMobile = useCallback((direction: -1 | 1) => {
     const track = mobileTrackRef.current;
     if (!track) return;
     const nextIndex = Math.max(
@@ -46,29 +51,45 @@ export default function ResponsiveCarousel<T>({
       behavior: "smooth",
     });
     setMobileIndex(nextIndex);
-  };
+  }, [items.length, mobileIndex]);
 
-  const updateMobileIndex = () => {
-    const track = mobileTrackRef.current;
-    if (!track) return;
-    const cards = Array.from(track.children);
-    const trackCenter = track.scrollLeft + track.clientWidth / 2;
-    let closestIndex = 0;
-    let closestDistance = Number.POSITIVE_INFINITY;
+  const updateMobileIndex = useCallback(() => {
+    if (scrollFrameRef.current !== null) return;
 
-    cards.forEach((card, index) => {
-      const element = card as HTMLElement;
-      const cardCenter = element.offsetLeft + element.offsetWidth / 2;
-      const distance = Math.abs(cardCenter - trackCenter);
-      if (distance < closestDistance) {
-        closestDistance = distance;
-        closestIndex = index;
-      }
+    scrollFrameRef.current = window.requestAnimationFrame(() => {
+      scrollFrameRef.current = null;
+
+      const track = mobileTrackRef.current;
+      if (!track) return;
+
+      const cards = Array.from(track.children);
+      const trackCenter = track.scrollLeft + track.clientWidth / 2;
+      let closestIndex = 0;
+      let closestDistance = Number.POSITIVE_INFINITY;
+
+      cards.forEach((card, index) => {
+        const element = card as HTMLElement;
+        const cardCenter = element.offsetLeft + element.offsetWidth / 2;
+        const distance = Math.abs(cardCenter - trackCenter);
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          closestIndex = index;
+        }
+      });
+
+      setMobileIndex(closestIndex);
     });
-    setMobileIndex(closestIndex);
-  };
+  }, []);
 
   const maxDesktopPage = Math.max(0, itemGroups.length - 1);
+
+  useEffect(() => {
+    return () => {
+      if (scrollFrameRef.current !== null) {
+        window.cancelAnimationFrame(scrollFrameRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (
