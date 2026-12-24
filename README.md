@@ -1,4 +1,4 @@
-# Ba'sat Content
+# Besat Content
 
 <p align="center">
   <img src="./public/images/logo/logo.webp" alt="Ba'sat Content" width="180" />
