@@ -158,7 +158,7 @@ export default function Page() {
                         >
                             <span dir="ltr" className="relative inline-flex items-center justify-center gap-2 text-white!">
                                 {isSubmitting && <LoaderCircle size={18} className="shrink-0 animate-spin text-white!" aria-hidden="true" />}
-                                {isSubmitting ? "...در حال ورود" : "ورود به حساب"}
+                                {isSubmitting ? "... در حال ورود" : "ورود به حساب"}
                             </span>
                         </Button>
                     </form>
