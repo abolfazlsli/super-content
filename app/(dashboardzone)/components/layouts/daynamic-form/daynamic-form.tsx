@@ -61,9 +61,16 @@ type EntryType = "free" | "free_users" | "paid";
 
 const BODY_PLACEMENT = "body";
 const UNIQUE_PLACEMENTS = ["title", "caption", "badge", "banner"];
+const HIDDEN_FIELD_INDEX_LABELS = ["نام کتاب", "تعداد صفحات", "توضیحات"];
 
 const inputClassName =
     "h-11 rounded-xl! border-slate-200! bg-slate-50! px-3! text-sm! shadow-none! transition-all hover:border-(--primary)! focus:border-(--primary)! focus:bg-white! md:h-13 md:rounded-2xl! md:px-4!";
+
+const dashboardSelectClassNames = {
+    popup: {
+        root: "dashboard-form-select-dropdown",
+    },
+};
 
 const guessPlacements = (fields: Field[]) => {
     const used = new Set<string>();
@@ -221,6 +228,7 @@ export default function DynamicForm({
                         allowClear
                         placeholder={`انتخاب ${fild.name}`}
                         className="dashboard-form-select h-11 w-full md:h-13"
+                        classNames={dashboardSelectClassNames}
                         options={activeOptions}
                     />
                 );
@@ -233,6 +241,7 @@ export default function DynamicForm({
                         allowClear
                         placeholder={`انتخاب ${fild.name}`}
                         className="dashboard-form-select min-h-11 w-full md:min-h-13"
+                        classNames={dashboardSelectClassNames}
                         options={activeOptions}
                     />
                 );
@@ -438,16 +447,17 @@ export default function DynamicForm({
                             onFinish={handleSubmit}
                             requiredMark={false}
                         >
-                            <div className="mb-5 grid grid-cols-1 gap-x-8 gap-y-1.5 rounded-2xl bg-slate-50 p-3 md:mb-8 md:grid-cols-3 md:gap-y-2 md:rounded-3xl md:p-5">
+                            <div className="mb-5 grid grid-cols-1 gap-x-8 gap-y-1.5 rounded-2xl bg-slate-50 p-3 md:mb-8 md:rounded-3xl md:p-5 lg:grid-cols-2 lg:gap-x-6 lg:gap-y-4">
                                 <Form.Item
                                     name="entry_type"
                                     label={<span className="text-sm font-bold text-slate-700">نوع دسترسی</span>}
-                                    className="mb-3!"
+                                    className="mb-3! lg:col-start-1 lg:row-start-1"
                                 >
                                     <Select
                                         size="large"
                                         disabled={!!createdEntryId}
                                         className="dashboard-form-select"
+                                        classNames={dashboardSelectClassNames}
                                         options={[
                                             { value: "free", label: "رایگان" },
                                             { value: "free_users", label: "رایگان برای کاربران" },
@@ -460,7 +470,7 @@ export default function DynamicForm({
                                     <Form.Item
                                         name="price"
                                         label={<span className="text-sm font-bold text-slate-700">قیمت (تومان)</span>}
-                                        className="mb-3!"
+                                        className="mb-3! lg:col-span-2 lg:row-start-3"
                                         rules={[{ required: true, message: "قیمت الزامی است" }]}
                                     >
                                         <InputNumber
@@ -475,7 +485,7 @@ export default function DynamicForm({
                                 <Form.Item
                                     name="type_id"
                                     label={<span className="text-sm font-bold text-slate-700">نوع محتوا</span>}
-                                    className="mb-3!"
+                                    className="mb-3! lg:col-start-2 lg:row-start-1"
                                     rules={[{ required: true, message: "نوع محتوا را انتخاب کنید" }]}
                                 >
                                     <Select
@@ -485,6 +495,7 @@ export default function DynamicForm({
                                         loading={taxonomy.loading}
                                         placeholder="انتخاب نوع محتوا"
                                         className="dashboard-form-select"
+                                        classNames={dashboardSelectClassNames}
                                         options={taxonomy.types.map((category) => ({
                                             value: category.id,
                                             label: category.name,
@@ -495,7 +506,7 @@ export default function DynamicForm({
                                 <Form.Item
                                     name="grade_ids"
                                     label={<span className="text-sm font-bold text-slate-700">پایه تحصیلی</span>}
-                                    className="mb-3!"
+                                    className="mb-3! lg:col-start-1 lg:row-start-2"
                                     rules={[{ required: true, message: "حداقل یک پایه را انتخاب کنید" }]}
                                 >
                                     <Select
@@ -508,6 +519,7 @@ export default function DynamicForm({
                                         showSearch
                                         filterOption={filterByLabel}
                                         className="dashboard-form-select"
+                                        classNames={dashboardSelectClassNames}
                                         options={groupedOptions(taxonomy.grades)}
                                     />
                                 </Form.Item>
@@ -515,7 +527,7 @@ export default function DynamicForm({
                                 <Form.Item
                                     name="subject_ids"
                                     label={<span className="text-sm font-bold text-slate-700">درس</span>}
-                                    className={`mb-3! ${entryType === "paid" ? "md:col-span-3" : "md:col-span-2"}`}
+                                    className="mb-3! lg:col-start-2 lg:row-start-2"
                                     rules={[{ required: true, message: "حداقل یک درس را انتخاب کنید" }]}
                                 >
                                     <Select
@@ -528,6 +540,7 @@ export default function DynamicForm({
                                         showSearch
                                         filterOption={filterByLabel}
                                         className="dashboard-form-select"
+                                        classNames={dashboardSelectClassNames}
                                         options={groupedOptions(taxonomy.subjects)}
                                     />
                                 </Form.Item>
@@ -539,27 +552,31 @@ export default function DynamicForm({
                                         <div key={field.fild.id} className="mb-3 md:mb-5">
                                             <div className="mb-1.5 flex items-center justify-between gap-2 md:mb-2">
                                                 <div className="flex items-center gap-2">
-                                                    <span
-                                                        className="
-                                                            flex
-                                                            h-6
-                                                            w-6
-                                                            items-center
-                                                            justify-center
-                                                            rounded-lg
-                                                            bg-slate-100
-                                                            text-[10px]
-                                                            font-bold
-                                                            text-slate-400
-                                                        "
-                                                    >
-                                                        {String(
-                                                            index + 1
-                                                        ).padStart(
-                                                            2,
-                                                            "0"
-                                                        )}
-                                                    </span>
+                                                    {!HIDDEN_FIELD_INDEX_LABELS.some((label) =>
+                                                        field.fild.name.includes(label),
+                                                    ) && (
+                                                        <span
+                                                            className="
+                                                                flex
+                                                                h-6
+                                                                w-6
+                                                                items-center
+                                                                justify-center
+                                                                rounded-lg
+                                                                bg-slate-100
+                                                                text-[10px]
+                                                                font-bold
+                                                                text-slate-400
+                                                            "
+                                                        >
+                                                            {String(
+                                                                index + 1
+                                                            ).padStart(
+                                                                2,
+                                                                "0"
+                                                            )}
+                                                        </span>
+                                                    )}
 
                                                     <span className="text-sm font-bold text-slate-700">
                                                         {
@@ -584,6 +601,7 @@ export default function DynamicForm({
                                                         size="small"
                                                         variant="borderless"
                                                         className="dashboard-form-select min-w-28 text-xs"
+                                                        classNames={dashboardSelectClassNames}
                                                         options={placementOptionsFor(field.fild.type_of)}
                                                     />
                                                 </Form.Item>
@@ -650,13 +668,6 @@ export default function DynamicForm({
 
                             {/* Footer */}
                             <div className="mt-5 flex flex-col-reverse items-center justify-between gap-2 border-t border-slate-100 pt-4 sm:flex-row md:mt-8 md:gap-4 md:pt-7">
-                                <div className="text-[11px] text-slate-400 md:text-xs">
-                                    <span className="text-red-400">
-                                        *
-                                    </span>{" "}
-                                    تکمیل فیلدهای ستاره‌دار الزامی است
-                                </div>
-
                                 <Button
                                     type="primary"
                                     htmlType="submit"

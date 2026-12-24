@@ -55,8 +55,11 @@ export default function Page() {
     }, []);
 
     return (
-        <div className="dashboard-page flex min-h-full w-full flex-col md:h-full md:min-h-0 md:overflow-hidden">
-            <div className="dashboard-summary-grid grid w-full grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4 md:flex-none max-md:flex-1 max-md:min-h-0">
+        <div className={`dashboard-page flex w-full flex-col ${seeAll
+            ? "h-full min-h-0 overflow-hidden"
+            : "min-h-full md:h-full md:min-h-0 md:overflow-hidden"
+            }`}>
+            {!seeAll && <div className="dashboard-summary-grid grid w-full grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4 md:flex-none max-md:flex-1 max-md:min-h-0">
                 <DashboardSummaryCard
                     href="/dashboard/my-content"
                     title={"\u0645\u062d\u062a\u0648\u0627\u0647\u0627\u06cc \u0645\u0646"}
@@ -90,10 +93,10 @@ export default function Page() {
                     background="#efe9ff"
                     accent="#8b5cf6"
                 />
-            </div>
+            </div>}
 
-            <div className={`${seeAll ? "fixed inset-3 z-[90] bg-white p-2 shadow-2xl" : "mt-4 w-full"} flex min-w-0 items-stretch rounded-3xl`}>
-                <div className={`${seeAll ? "h-full" : "h-[60vh]"} w-full min-w-0 overflow-y-auto rounded-3xl bg-white cu-scroll`}>
+            <div className={`${seeAll ? "min-h-0 flex-1" : "mt-4 w-full"} flex min-w-0 items-stretch rounded-3xl`}>
+                <div className={`${seeAll ? "h-full min-h-0" : "h-[60vh]"} w-full min-w-0 overflow-hidden rounded-3xl bg-white cu-scroll`}>
                     <PurchasedContents
                         setAllSee={setSeeAll}
                         expanded={seeAll}

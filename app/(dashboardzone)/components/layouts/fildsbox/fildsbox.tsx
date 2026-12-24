@@ -150,7 +150,7 @@ const handleSubmit = async (values: ContentFormValues) => {
   }, [fields, search]);
 
   return (
-    <div dir="rtl" className="flex flex-col gap-4">
+    <div dir="rtl" className="flex min-h-0 flex-1 flex-col gap-4 overflow-hidden">
                 <Modal
                     title="ثبت محتوا"
                     open={isModalOpen}
@@ -164,14 +164,15 @@ const handleSubmit = async (values: ContentFormValues) => {
                     >
                     <div className="mb-4 flex flex-wrap items-center gap-1">
                         <Text type="secondary">فیلدهای انتخاب‌شده:</Text>
-                        <Tag color="processing">{selectedItems.length}</Tag>
+                        <Tag color="processing">
+                          {new Intl.NumberFormat("fa-IR").format(selectedItems.length)}
+                        </Tag>
                     </div>
 
                     <Form<ContentFormValues>
                         form={form}
                         layout="vertical"
                         onFinish={handleSubmit}
-                        requiredMark="optional"
                     >
                         <Form.Item
                         name="name"
@@ -198,38 +199,18 @@ const handleSubmit = async (values: ContentFormValues) => {
                         </Form.Item>
                     </Form>
                     </Modal>
-      <div className="sticky top-0 z-10 rounded-xl border border-gray-200 bg-white/90 p-3 shadow-sm backdrop-blur">
-        <div className="mb-2 flex items-center justify-between">
-          <Space>
+      <div className="dashboard-fields-selection-panel shrink-0 rounded-xl border border-gray-200 bg-white/90 p-3 shadow-sm backdrop-blur">
+        <div className="dashboard-fields-selection-heading mb-3 flex w-full items-center justify-between">
+          <Space className="w-full justify-between">
             <Text strong>فیلدهای انتخاب‌شده</Text>
             <Tag color={selectedItems.length ? "processing" : "default"}>
-              {selectedItems.length}
+              {new Intl.NumberFormat("fa-IR").format(selectedItems.length)}
             </Tag>
           </Space>
-          <div className="">
-            <Button
-                size="small"
-                type="text"
-                danger
-                icon={<ClearOutlined />}
-                disabled={!selectedItems.length}
-                onClick={handleClearAll}
-            >
-                پاک کردن همه
-            </Button>
-            <Button
-                type="primary"
-                onClick={handleOpenModal}
-                className="mr-2!"
-                disabled={!selectedItems.length}
-                >
-                تایید
-            </Button>
-          </div>
         </div>
 
         {selectedItems.length ? (
-          <div className="flex max-h-24 flex-wrap gap-2 overflow-y-auto">
+          <div className="dashboard-fields-selection-tags flex max-h-24 flex-wrap gap-2 overflow-y-auto">
             {selectedItems.map((f) => (
               <Tag
                 key={f.id}
@@ -249,71 +230,96 @@ const handleSubmit = async (values: ContentFormValues) => {
         ) : (
           <Text type="secondary">هنوز هیچ فیلدی انتخاب نکرده‌اید</Text>
         )}
+
+        <div className="dashboard-fields-selection-actions mt-3 flex items-center justify-end gap-2 max-md:grid max-md:grid-cols-2">
+          <Button
+              size="small"
+              type="text"
+              danger
+              icon={<ClearOutlined />}
+              disabled={!selectedItems.length}
+              onClick={handleClearAll}
+              className="whitespace-nowrap max-md:h-9! max-md:w-full! max-md:rounded-xl! max-md:px-2! max-md:text-xs!"
+          >
+              پاک کردن همه
+          </Button>
+          <Button
+              type="primary"
+              onClick={handleOpenModal}
+              className="whitespace-nowrap max-md:h-9! max-md:w-full! max-md:rounded-xl! max-md:px-2! max-md:text-xs!"
+              disabled={!selectedItems.length}
+              >
+              تأیید
+          </Button>
+        </div>
       </div>
 
       <Input
         allowClear
         size="large"
         prefix={<SearchOutlined />}
+        className="dashboard-fields-search"
         placeholder="جستجو در فیلدهای این صفحه..."
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
 
-      <Spin spinning={loading}>
-        {filteredFields.length ? (
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            {filteredFields.map((field) => {
-              const checked = !!selectedMap[field.id];
-              const meta = TYPE_META[field.type_of];
+      <div className="dashboard-fields-samples-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain pe-1">
+        <Spin spinning={loading}>
+          {filteredFields.length ? (
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              {filteredFields.map((field) => {
+                const checked = !!selectedMap[field.id];
+                const meta = TYPE_META[field.type_of];
 
-              return (
-                <Card
-                  key={field.id}
-                  size="small"
-                  hoverable
-                  onClick={() => handleToggleField(field)}
-                  className="cursor-pointer transition-all"
-                  style={{
-                    borderColor: checked ? "#1677ff" : undefined,
-                    background: checked ? "#e6f4ff" : undefined,
-                  }}
-                >
-                  <div className="flex items-center gap-3">
-                    <Checkbox
-                      checked={checked}
-                      onClick={(e) => e.stopPropagation()}
-                      onChange={() => handleToggleField(field)}
-                    />
+                return (
+                  <Card
+                    key={field.id}
+                    size="small"
+                    hoverable
+                    onClick={() => handleToggleField(field)}
+                    className="cursor-pointer transition-all"
+                    style={{
+                      borderColor: checked ? "#1677ff" : undefined,
+                      background: checked ? "#e6f4ff" : undefined,
+                    }}
+                  >
+                    <div className="flex items-center gap-3">
+                      <Checkbox
+                        checked={checked}
+                        onClick={(e) => e.stopPropagation()}
+                        onChange={() => handleToggleField(field)}
+                      />
 
-                    <div className="flex flex-1 flex-col gap-1">
-                      <Text strong>{field.name}</Text>
-                      <Space size={4}>
-                        <Tag color={meta.color} className="m-0!">
-                          {meta.label}
-                        </Tag>
-                        {field.options?.length > 0 && (
-                          <Text type="secondary" className="text-xs">
-                            {field.options.length} گزینه
-                          </Text>
-                        )}
-                      </Space>
+                      <div className="flex flex-1 flex-col gap-1">
+                        <Text strong>{field.name}</Text>
+                        <Space size={4}>
+                          <Tag color={meta.color} className="m-0!">
+                            {meta.label}
+                          </Tag>
+                          {field.options?.length > 0 && (
+                            <Text type="secondary" className="text-xs">
+                              {field.options.length} گزینه
+                            </Text>
+                          )}
+                        </Space>
+                      </div>
+
+                      {checked && (
+                        <CheckCircleFilled style={{ color: "#1677ff", fontSize: 18 }} />
+                      )}
                     </div>
+                  </Card>
+                );
+              })}
+            </div>
+          ) : (
+            !loading && <Empty description="فیلدی پیدا نشد" className="dashboard-empty-state" />
+          )}
+        </Spin>
+      </div>
 
-                    {checked && (
-                      <CheckCircleFilled style={{ color: "#1677ff", fontSize: 18 }} />
-                    )}
-                  </div>
-                </Card>
-              );
-            })}
-          </div>
-        ) : (
-          !loading && <Empty description="فیلدی پیدا نشد" className="dashboard-empty-state" />
-        )}
-      </Spin>
-
-      <div className="pt-1">
+      <div className="shrink-0 pt-1">
         <ContentsPagination
           current={page}
           pageSize={pageSize}

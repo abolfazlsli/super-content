@@ -1,5 +1,5 @@
 'use client'
-import { ChevronLeft, ShoppingBag, X } from "lucide-react";
+import { ChevronRight, ShoppingBag, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import type { Dispatch, SetStateAction } from "react";
 import { Title } from "../../../../src/components/widgets/title";
@@ -50,6 +50,7 @@ export default function PurchasedContents({
             isHoverOwner={isOwnerHover}
             key={content.id}
             {...content}
+            compactMobile={expanded}
             onClick={() => {
                 if (content.href && content.href !== "#") router.push(content.href);
             }}
@@ -59,18 +60,16 @@ export default function PurchasedContents({
     return (
         <div
             dir="rtl"
-            className="
-                w-full
-                rounded-3xl
-                bg-white
-                p-5
-            "
+            className={`flex w-full flex-col rounded-3xl bg-white ${expanded
+                ? "h-full min-h-0 flex-col p-3 md:p-5"
+                : "p-5"
+                }`}
         >
 
             {/* Header */}
-            <div className="mb-5 flex flex-row items-center justify-between gap-3">
+            <div className="mb-5 flex shrink-0 flex-row items-center justify-between gap-3 max-md:gap-1.5">
 
-                <div className="flex min-w-0 items-center gap-3">
+                <div className="flex min-w-0 flex-1 items-center gap-3 max-md:gap-2">
 
                     <div className="
                         flex h-10 w-10
@@ -78,35 +77,38 @@ export default function PurchasedContents({
                         rounded-xl
                         bg-sky-50
                         text-sky-500
+                        max-md:h-8
+                        max-md:w-8
+                        max-md:rounded-lg
                     ">
-                        <ShoppingBag size={19} />
+                        <ShoppingBag size={19} className="max-md:h-4 max-md:w-4" />
                     </div>
 
-                    <div className="min-w-0">
+                    <div className="contents-list-title min-w-0 flex-1">
                         <Title text={title} />
                     </div>
 
                 </div>
 
                 {contents.length > 0 && (
-                <div className="flex shrink-0 justify-end" dir="ltr">
+                <div className="contents-list-action flex shrink-0 justify-end" dir="ltr">
                     <Button
-                        className="
-                            flex!
-                            items-center!
-                            gap-1!
-                            rounded-xl!
-                            px-3 py-2!
-                            text-[10px]!
-                            font-bold!
-                            text-sky-600!
-                            transition-colors!
-                            hover:bg-sky-50!
-                        "
+                        aria-label={expanded ? "بستن" : "مشاهده همه"}
+                        title={expanded ? "بستن" : "مشاهده همه"}
+                        className={`flex! items-center! justify-center! whitespace-nowrap! rounded-xl! text-sky-600! transition-colors! hover:bg-sky-50! ${expanded
+                            ? "size-9! p-0!"
+                            : "gap-1! px-3! py-2! text-[10px]! font-bold! max-md:h-8! max-md:gap-0.5! max-md:px-2! max-md:py-1.5! max-md:text-[9px]!"
+                            }`}
                         onClick={() => setAllSee((pre : boolean) => !pre)}
                     >
-                        <span dir="rtl">{expanded ? "بستن" : "مشاهده همه"}</span>
-                        {expanded ? <X size={13} /> : <ChevronLeft size={13} />}
+                        {expanded ? (
+                            <X size={17} strokeWidth={2} />
+                        ) : (
+                            <>
+                                <span dir="rtl">همه</span>
+                                <ChevronRight size={13} />
+                            </>
+                        )}
                     </Button>
                 </div>
                 )}
@@ -125,8 +127,10 @@ export default function PurchasedContents({
                         renderItem={renderContentCard}
                     />
                 ) : (
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                        {contents.map(renderContentCard)}
+                    <div className={`${expanded ? "min-h-0 flex-1 overflow-y-auto pb-2" : ""}`}>
+                        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4">
+                            {contents.map(renderContentCard)}
+                        </div>
                     </div>
                 )
             )}
