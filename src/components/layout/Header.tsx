@@ -99,7 +99,10 @@ const useGradeMenuItems = (): GradeMenuItem[] => {
 
 export const MenuHolder = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="w-full rounded-b-xl bg-white p-2 shadow-md">
+    <div
+      dir="rtl"
+      className="w-full rounded-xl border border-slate-100 bg-white p-1.5"
+    >
       {children}
     </div>
   );
@@ -108,19 +111,21 @@ export const MenuHolder = ({ children }: { children: React.ReactNode }) => {
 export const RegisterMenu = () => {
   return (
     <MenuHolder>
-      <div>
-        <Link href="/login" className="mb-2 flex h-11 w-full cursor-pointer items-center justify-end gap-2 rounded-xl px-3 text-[15px] font-medium text-slate-700 hover:bg-slate-50">
-          <span>ورود</span>
-          <LogIn size={19} strokeWidth={1.9} />
-        </Link>
-      </div>
+      <Link
+        href="/login"
+        className="mb-1 grid h-11 w-full grid-cols-[1fr_auto] items-center gap-3 rounded-xl px-3 text-right text-[15px] font-medium text-slate-700 transition-colors hover:bg-slate-50"
+      >
+        <span>ورود</span>
+        <LogIn className="text-slate-500" size={19} strokeWidth={1.9} />
+      </Link>
 
-      <div>
-        <Link href="/register" className="flex h-11 w-full cursor-pointer items-center justify-end gap-2 rounded-xl px-3 text-[15px] font-medium text-slate-700 hover:bg-slate-50">
-          <span>ثبت نام</span>
-          <UserRoundPlus size={19} strokeWidth={1.9} />
-        </Link>
-      </div>
+      <Link
+        href="/register"
+        className="grid h-11 w-full grid-cols-[1fr_auto] items-center gap-3 rounded-xl px-3 text-right text-[15px] font-medium text-slate-700 transition-colors hover:bg-slate-50"
+      >
+        <span>ثبت نام</span>
+        <UserRoundPlus className="text-slate-500" size={19} strokeWidth={1.9} />
+      </Link>
     </MenuHolder>
   );
 };
@@ -128,23 +133,23 @@ export const RegisterMenu = () => {
 export const DashboardMenu = () => {
   return (
     <MenuHolder>
-      <div>
-        <Link href="/dashboard" className="flex h-11 w-full cursor-pointer items-center justify-end gap-2 rounded-xl px-3 text-[15px] font-medium text-slate-700 hover:bg-slate-50">
-          <span>داشبورد</span>
-          <DashboardOutlined />
-        </Link>
-      </div>
+      <Link
+        href="/dashboard"
+        className="grid h-11 w-full grid-cols-[1fr_auto] items-center gap-3 rounded-xl px-3 text-right text-[15px] font-medium text-slate-700 transition-colors hover:bg-slate-50"
+      >
+        <span>داشبورد</span>
+        <DashboardOutlined className="text-slate-500" />
+      </Link>
 
-      <div>
-        <Link href="/dashboard/wallet" className="flex h-11 w-full cursor-pointer items-center justify-end gap-2 rounded-xl px-3 text-[15px] font-medium text-slate-700 hover:bg-slate-50">
-          <span>کیف پول</span>
-          <WalletOutlined />
-        </Link>
-      </div>
+      <Link
+        href="/dashboard/wallet"
+        className="grid h-11 w-full grid-cols-[1fr_auto] items-center gap-3 rounded-xl px-3 text-right text-[15px] font-medium text-slate-700 transition-colors hover:bg-slate-50"
+      >
+        <span>کیف پول</span>
+        <WalletOutlined className="text-slate-500" />
+      </Link>
 
-      <div>
-        <Logout />
-      </div>
+      <Logout menuItem />
     </MenuHolder>
   );
 };
@@ -590,13 +595,13 @@ export default function Header() {
                   <span className="absolute right-1 top-1 size-1.5 rounded-full bg-(--primary)" />
                 </button>
 
-                <div ref={profileMenuRef} className="relative">
+                <div ref={profileMenuRef} className="relative inline-flex">
                   <button
                     type="button"
                     onClick={() => setProfileMenuOpen((open) => !open)}
                     aria-expanded={profileMenuOpen}
                     aria-haspopup="menu"
-                    className="flex max-w-[180px] cursor-pointer items-center gap-2 overflow-hidden rounded-full bg-[#f5f7fb] px-3 py-2 text-[#53617b]"
+                    className="flex h-10 w-[180px] cursor-pointer items-center gap-2 overflow-hidden rounded-full bg-[#f5f7fb] px-3 py-2 text-[#53617b]"
                   >
                     <CircleUserRound size={21} strokeWidth={1.8} />
                     <span
@@ -608,7 +613,7 @@ export default function Header() {
                   </button>
                   <div
                     role="menu"
-                    className={`absolute left-0 top-[calc(100%+0.75rem)] z-[140] w-[180px] origin-top-right rounded-b-xl bg-white p-1 shadow-lg transition-[opacity,transform,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    className={`absolute right-0 top-[calc(100%+0.75rem)] z-[140] w-full origin-top-right rounded-xl bg-white p-1 shadow-[0_16px_40px_rgba(15,23,42,0.14)] transition-[opacity,transform,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       profileMenuOpen
                         ? "visible translate-y-0 scale-100 opacity-100"
                         : "invisible -translate-y-2 scale-95 opacity-0"
@@ -621,14 +626,14 @@ export default function Header() {
 
               <div
                 ref={compactProfileMenuRef}
-                className="relative hidden shrink-0 items-center min-[768px]:block! min-[1200px]:hidden!"
+                className="relative hidden shrink-0 items-center min-[768px]:inline-flex! min-[1200px]:hidden!"
               >
                 <button
                   type="button"
                   onClick={() => setProfileMenuOpen((open) => !open)}
                   aria-expanded={profileMenuOpen}
                   aria-haspopup="menu"
-                  className="flex h-10 max-w-[140px] min-w-0 cursor-pointer items-center gap-2 overflow-hidden rounded-full bg-[#f5f7fb] px-3 text-[#53617b] max-[900px]:max-w-[110px]"
+                  className="flex h-10 w-[140px] min-w-0 cursor-pointer items-center gap-2 overflow-hidden rounded-full bg-[#f5f7fb] px-3 text-[#53617b] max-[900px]:w-[110px]"
                 >
                   <CircleUserRound size={20} strokeWidth={1.8} />
                   <span
@@ -640,7 +645,7 @@ export default function Header() {
                 </button>
                 <div
                   role="menu"
-                  className={`absolute left-0 top-[calc(100%+0.75rem)] z-[140] w-[140px] origin-top-right rounded-b-xl bg-white p-1 shadow-lg transition-[opacity,transform,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`absolute right-0 top-[calc(100%+0.75rem)] z-[140] w-full origin-top-right rounded-xl bg-white p-1 shadow-[0_16px_40px_rgba(15,23,42,0.14)] transition-[opacity,transform,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     profileMenuOpen
                       ? "visible translate-y-0 scale-100 opacity-100"
                       : "invisible -translate-y-2 scale-95 opacity-0"

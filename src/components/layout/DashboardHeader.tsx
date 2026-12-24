@@ -127,7 +127,7 @@ export function DashboardHeader({
                 </Link>
                 <div
                   ref={avatarMenuRef}
-                  className="relative block"
+                  className="relative inline-flex"
                 >
                   <button
                     type="button"
@@ -135,7 +135,7 @@ export function DashboardHeader({
                     aria-expanded={avatarMenuOpen}
                     aria-haspopup="menu"
                     aria-label={`منوی کاربری ${userInfo.name}`}
-                    className={`flex h-10 max-w-[180px] shrink-0 cursor-pointer items-center gap-2 rounded-full border border-slate-200 bg-white pl-3 pr-1.5 text-slate-700 shadow-sm transition-[transform,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-slate-300 hover:bg-slate-50 active:scale-[0.98] max-md:h-[clamp(1.75rem,8vw,2.5rem)] max-md:max-w-[min(42vw,9.5rem)] max-md:gap-[clamp(0.25rem,1.5vw,0.5rem)] max-md:px-[clamp(0.25rem,2.4vw,0.75rem)] ${
+                    className={`flex h-10 max-w-[180px] shrink-0 cursor-pointer items-center gap-2 rounded-full border border-slate-200 bg-white pl-3 pr-1.5 text-slate-700 shadow-sm transition-[transform,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-slate-300 hover:bg-slate-50 active:scale-[0.98] max-md:h-[clamp(1.75rem,8vw,2.5rem)] max-md:w-[clamp(6.5rem,32vw,9.5rem)] max-md:max-w-[min(42vw,9.5rem)] max-md:gap-[clamp(0.25rem,1.5vw,0.5rem)] max-md:px-[clamp(0.25rem,2.4vw,0.75rem)] ${
                       avatarMenuOpen
                         ? "border-(--primary)/30 bg-(--primary)/5 shadow-[0_8px_24px_rgba(12,137,254,0.12)]"
                         : ""
@@ -153,7 +153,7 @@ export function DashboardHeader({
                   <div
                     role="menu"
                     aria-hidden={!avatarMenuOpen}
-                    className={`absolute left-0 top-[calc(100%+0.75rem)] z-[140] grid w-[min(78vw,220px)] origin-top-left overflow-visible rounded-2xl border border-slate-200/80 bg-white p-1.5 shadow-[0_18px_50px_rgba(15,23,42,0.16)] transition-[grid-template-rows,opacity,transform,visibility] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    className={`absolute left-0 top-[calc(100%+0.75rem)] z-[140] grid w-full origin-top-left overflow-visible rounded-2xl border border-slate-200/80 bg-white p-1.5 shadow-[0_18px_50px_rgba(15,23,42,0.16)] transition-[grid-template-rows,opacity,transform,visibility] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       avatarMenuOpen
                         ? "visible grid-rows-[1fr] scale-100 opacity-100 translate-y-0"
                         : "invisible grid-rows-[0fr] scale-[0.94] opacity-0 -translate-y-3"

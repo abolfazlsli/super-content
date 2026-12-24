@@ -4,7 +4,7 @@ import { LogoutOutlined } from "@ant-design/icons"
 import { logOut } from "../../utils/regs"
 import { Modal } from "antd"
 
-export const Logout = ({ sidebar = false }: { sidebar?: boolean }) =>
+export const Logout = ({ sidebar = false, menuItem = false }: { sidebar?: boolean; menuItem?: boolean }) =>
 {
     const [logout , setLogout] = useState<boolean>(false)
     return (
@@ -24,6 +24,15 @@ export const Logout = ({ sidebar = false }: { sidebar?: boolean }) =>
                     <LogoutOutlined />
                 </span>
                 <span>خروج</span>
+            </button>
+        ) : menuItem ? (
+            <button
+                type="button"
+                onClick={() => setLogout(true)}
+                className="grid h-11 w-full grid-cols-[1fr_auto] items-center gap-3 rounded-xl px-3 text-right text-[15px] font-medium text-red-500 transition-colors hover:bg-red-50"
+            >
+                <span>خروج</span>
+                <LogoutOutlined className="text-red-500" />
             </button>
         ) : (
         <div className="w-full flex justify-center items-center">
