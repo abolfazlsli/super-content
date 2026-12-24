@@ -153,7 +153,7 @@ export function DashboardHeader({
                   <div
                     role="menu"
                     aria-hidden={!avatarMenuOpen}
-                    className={`absolute left-0 top-[calc(100%+0.75rem)] z-[140] grid w-full origin-top-left overflow-visible rounded-2xl border border-slate-200/80 bg-white p-1.5 shadow-[0_18px_50px_rgba(15,23,42,0.16)] transition-[grid-template-rows,opacity,transform,visibility] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    className={`absolute left-0 top-[calc(100%+0.75rem)] z-[140] grid w-full origin-top-left overflow-visible rounded-2xl border border-slate-200/80 bg-white px-1 py-1.5 shadow-[0_18px_50px_rgba(15,23,42,0.16)] transition-[grid-template-rows,opacity,transform,visibility] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       avatarMenuOpen
                         ? "visible grid-rows-[1fr] scale-100 opacity-100 translate-y-0"
                         : "invisible grid-rows-[0fr] scale-[0.94] opacity-0 -translate-y-3"
@@ -165,7 +165,7 @@ export function DashboardHeader({
                           href="/dashboard"
                           role="menuitem"
                           onClick={() => setAvatarMenuOpen(false)}
-                          className="flex h-11 w-full items-center gap-3 rounded-xl px-3 text-sm font-medium text-slate-700 transition-[background-color,color,transform] duration-300 hover:bg-(--primary)/8 hover:text-(--primary) active:scale-[0.98]"
+                          className="flex h-11 w-full items-center gap-3 rounded-xl px-2 text-sm font-medium text-slate-700 transition-[background-color,color,transform] duration-300 hover:bg-(--primary)/8 hover:text-(--primary) active:scale-[0.98]"
                         >
                           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-(--primary)/10 text-(--primary)">
                             <DashboardOutlined />
@@ -177,7 +177,7 @@ export function DashboardHeader({
                           href="/dashboard/profile"
                           role="menuitem"
                           onClick={() => setAvatarMenuOpen(false)}
-                          className="flex h-11 w-full items-center gap-3 rounded-xl px-3 text-sm font-medium text-slate-700 transition-[background-color,color,transform] duration-300 hover:bg-slate-100 hover:text-slate-900 active:scale-[0.98]"
+                          className="flex h-11 w-full items-center gap-3 rounded-xl px-2 text-sm font-medium text-slate-700 transition-[background-color,color,transform] duration-300 hover:bg-slate-100 hover:text-slate-900 active:scale-[0.98]"
                         >
                           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
                             <UserRound size={17} />

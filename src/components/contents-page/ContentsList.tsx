@@ -52,26 +52,31 @@ export default function ContentsList({ items }: ContentsListProps) {
 
   return (
     <div dir="rtl" className="flex min-h-full w-full flex-1 flex-col gap-3">
-      {items.map((item) => (
-        <ContentsCard
+      {items.map((item, index) => (
+        <div
           key={item.id}
-          title={item.title}
-          description={item.description}
-          type={item.type}
-          subject={item.subject}
-          base={item.base}
-          author={item.author}
-          updatedAt={item.updatedAt}
-          views={item.views}
-          rating={item.rating}
-          reviews={item.reviews}
-          price={item.price}
-          originalPrice={item.originalPrice}
-          discount={item.discount}
-          pages={item.pages}
-          format={item.format}
-          href={item.href}
-        />
+          className="contents-card-enter shrink-0"
+          style={{ animationDelay: `${Math.min(index, 5) * 55}ms` }}
+        >
+          <ContentsCard
+            title={item.title}
+            description={item.description}
+            type={item.type}
+            subject={item.subject}
+            base={item.base}
+            author={item.author}
+            updatedAt={item.updatedAt}
+            views={item.views}
+            rating={item.rating}
+            reviews={item.reviews}
+            price={item.price}
+            originalPrice={item.originalPrice}
+            discount={item.discount}
+            pages={item.pages}
+            format={item.format}
+            href={item.href}
+          />
+        </div>
       ))}
     </div>
   );

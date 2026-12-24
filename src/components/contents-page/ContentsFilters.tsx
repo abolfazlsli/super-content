@@ -305,10 +305,10 @@ export default function ContentsFilters({
           {/* Animated fields */}
           <div
             id="mobile-contents-filter-fields"
-            className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            className={`grid will-change-[grid-template-rows,opacity,transform] transition-[grid-template-rows,opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               isMobileOpen
-                ? "grid-rows-[1fr] opacity-100"
-                : "pointer-events-none grid-rows-[0fr] opacity-0"
+                ? "grid-rows-[1fr] translate-y-0 opacity-100"
+                : "pointer-events-none grid-rows-[0fr] -translate-y-3 opacity-0"
             }`}
             aria-hidden={!isMobileOpen}
           >

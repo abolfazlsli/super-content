@@ -18,7 +18,7 @@ export const Logout = ({ sidebar = false, menuItem = false }: { sidebar?: boolea
             <button
                 type="button"
                 onClick={() => setLogout(true)}
-                className="flex h-12 w-full cursor-pointer items-center gap-3 rounded-xl px-3 text-sm font-medium text-red-600 transition-colors hover:bg-red-50"
+                className="flex h-12 w-full cursor-pointer items-center gap-3 rounded-xl px-2 text-sm font-medium text-red-600 transition-colors hover:bg-red-50"
             >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-50 text-lg">
                     <LogoutOutlined />

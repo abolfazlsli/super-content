@@ -4,7 +4,7 @@
 import {
   HomeOutlined,
   AppstoreOutlined,
-  ShoppingCartOutlined,
+  FileTextOutlined,
   UserOutlined,
 } from "@ant-design/icons";
 import Link from "next/link";
@@ -14,27 +14,27 @@ import { userStor } from "../../store/user-store/userStore";
 const DASHBOARD_LABEL = String.fromCharCode(1583, 1575, 1588, 1576, 1608, 1585, 1583);
 const LOGIN_LABEL = String.fromCharCode(1608, 1585, 1608, 1583, 32, 124, 32, 1579, 1576, 1578, 32, 1606, 1575, 1605);
 
-const navigationItems = [
-  {
-    label: "خانه",
-    href: "/",
-    icon: <HomeOutlined />,
-  },
-  {
-    label: "دسته‌بندی‌ها",
-    href: "/contents",
-    icon: <AppstoreOutlined />,
-  },
-  {
-    label: "سبد خرید",
-    href: "#",
-    icon: <ShoppingCartOutlined />,
-  },
-];
-
 export default function BottomNav() {
   const { userInfo } = userStor();
   const pathname = usePathname();
+
+  const navigationItems = [
+    {
+      label: "خانه",
+      href: "/",
+      icon: <HomeOutlined />,
+    },
+    {
+      label: "دسته‌بندی‌ها",
+      href: "/contents",
+      icon: <AppstoreOutlined />,
+    },
+    {
+      label: "محتواهای من",
+      href: userInfo?.name ? "/dashboard/my-content" : "/login",
+      icon: <FileTextOutlined />,
+    },
+  ];
 
   const isActivePath = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);

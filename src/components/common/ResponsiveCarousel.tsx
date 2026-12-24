@@ -183,7 +183,8 @@ export default function ResponsiveCarousel<T>({
                     }
                     setMobileIndex(index);
                   }}
-                  className="flex h-6 w-6 items-center justify-center"
+                  className="
+                   w-6 items-center justify-center"
                 >
                   <span
                     className={`h-1.5 rounded-full transition-all duration-300 ${

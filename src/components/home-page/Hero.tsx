@@ -11,7 +11,7 @@ const slides = [
     eyebrow: "محتوای آموزشی",
     title: "دانش مورد نیازت را همین‌جا پیدا کن",
     description:
-      "به مجموعه‌ای از دوره‌ها، فایل‌ها و منابع آموزشی کاربردی دسترسی داشته باش.",
+      "به دوره‌ها و منابع آموزشی کاربردی موردنیازت دسترسی داشته باش.",
     primaryAction: "مشاهده محتوا",
     secondaryAction: "دسته‌بندی‌ها",
     badge: "پیشنهاد ویژه",
@@ -23,7 +23,7 @@ const slides = [
     eyebrow: "دوره‌های تخصصی",
     title: "مهارت‌های جدید را حرفه‌ای یاد بگیر",
     description:
-      "از برنامه‌نویسی و طراحی تا مهارت‌های کاربردی، محتوای مناسب مسیرت را پیدا کن.",
+      "از برنامه‌نویسی و طراحی تا مهارت‌های کاربردی، مسیر مناسب خودت را پیدا کن.",
     primaryAction: "مشاهده دوره‌ها",
     secondaryAction: "شروع یادگیری",
     badge: "محبوب‌ترین‌ها",
@@ -35,7 +35,7 @@ const slides = [
     eyebrow: "محتوای دیجیتال",
     title: "ابزارهای بهتر برای کار حرفه‌ای",
     description:
-      "به منابع و محصولات دیجیتال مورد نیازت سریع‌تر و ساده‌تر دسترسی داشته باش.",
+      "به منابع و محصولات دیجیتال موردنیازت سریع و ساده دسترسی داشته باش.",
     primaryAction: "مشاهده محصولات",
     secondaryAction: "کاوش محتوا",
     badge: "جدید",
@@ -87,17 +87,6 @@ export default function Hero() {
 
   const showNext = () => {
     changeSlide((activeIndex + 1) % slides.length, 1);
-  };
-
-  const showSlide = (nextIndex: number) => {
-    if (nextIndex === activeIndex) return;
-
-    const forwardDistance =
-      (nextIndex - activeIndex + slides.length) % slides.length;
-    changeSlide(
-      nextIndex,
-      forwardDistance <= slides.length / 2 ? 1 : -1,
-    );
   };
 
   useEffect(() => {
@@ -221,25 +210,25 @@ export default function Hero() {
                       {slide.eyebrow}
                     </span>
 
-                    <h1 className="heroSliderText mb-4 max-w-[680px] whitespace-nowrap text-2xl font-bold leading-normal text-slate-900 sm:text-3xl md:text-4xl lg:text-[40px] max-md:mb-2 max-md:max-w-[230px] max-md:whitespace-normal max-md:text-[19px] max-md:leading-[1.45] max-md:[text-align:right] max-md:[text-wrap:pretty] max-md:[text-rendering:optimizeLegibility] min-[450px]:max-[767px]:max-w-full! min-[450px]:max-[767px]:text-[20px]! min-[640px]:max-[767px]:mb-2! min-[640px]:max-[767px]:text-[18px]! min-[640px]:max-[767px]:leading-[1.35]! min-[768px]:max-[1199px]:mb-3 min-[768px]:max-[1199px]:max-w-[500px] min-[768px]:max-[1199px]:whitespace-normal min-[768px]:max-[1199px]:text-[30px] min-[768px]:max-[1199px]:leading-[1.4]">
+                    <h1 className="heroSliderText mb-4 max-w-[680px] whitespace-nowrap text-2xl font-bold leading-normal text-slate-900 sm:text-3xl md:text-4xl lg:text-[40px] max-md:mb-2 max-md:max-w-[230px] max-md:whitespace-normal max-md:text-[17px] max-md:leading-[1.5] max-md:[text-wrap:pretty] max-md:[text-rendering:optimizeLegibility] min-[450px]:max-[767px]:max-w-full! min-[450px]:max-[767px]:text-[17px]! min-[640px]:max-[767px]:mb-2! min-[640px]:max-[767px]:text-[17px]! min-[640px]:max-[767px]:leading-[1.45]! min-[768px]:max-[1199px]:mb-3 min-[768px]:max-[1199px]:max-w-[500px] min-[768px]:max-[1199px]:whitespace-normal min-[768px]:max-[1199px]:text-[30px] min-[768px]:max-[1199px]:leading-[1.4]">
                       {slide.title}
                     </h1>
 
-                    <p className="mb-7 max-w-[620px] text-sm leading-7 text-slate-700 sm:text-base max-md:mb-4 max-md:max-w-[240px] max-md:text-[8px] max-md:leading-6 max-md:[text-align:right] max-md:[text-wrap:pretty] max-md:[text-rendering:optimizeLegibility] min-[450px]:max-[767px]:max-w-full! min-[450px]:max-[767px]:text-[11px]! min-[640px]:max-[767px]:mb-3! min-[640px]:max-[767px]:max-w-[520px]! min-[640px]:max-[767px]:text-[9px]! min-[640px]:max-[767px]:leading-4! min-[768px]:max-[1199px]:mb-5 min-[768px]:max-[1199px]:max-w-[500px] min-[768px]:max-[1199px]:text-[13px] min-[768px]:max-[1199px]:leading-6">
+                    <p className="heroSliderDescription mb-7 max-w-[620px] text-sm leading-7 text-slate-700 sm:text-base max-md:mb-4 max-md:max-w-[240px] max-md:text-[8px] max-md:leading-6 max-md:[text-wrap:pretty] max-md:[text-rendering:optimizeLegibility] min-[450px]:max-[767px]:max-w-full! min-[450px]:max-[767px]:text-[11px]! min-[640px]:max-[767px]:mb-3! min-[640px]:max-[767px]:max-w-[520px]! min-[640px]:max-[767px]:text-[9px]! min-[640px]:max-[767px]:leading-4! min-[768px]:max-[1199px]:mb-5 min-[768px]:max-[1199px]:max-w-[500px] min-[768px]:max-[1199px]:text-[13px] min-[768px]:max-[1199px]:leading-6">
                       {slide.description}
                     </p>
 
                     <div className="flex flex-nowrap justify-start gap-2 max-md:gap-1.5 min-[640px]:max-[767px]:gap-2.5! min-[768px]:max-[1199px]:gap-2">
                       <Link
                         href="/contents"
-                        className="flex cursor-pointer items-center justify-center rounded-xl bg-(--primary) px-5 py-3 text-white shadow-sm max-md:h-6 max-md:rounded-md max-md:px-2! max-md:py-0! max-md:text-[9px]! min-[640px]:max-[767px]:h-9 min-[640px]:max-[767px]:rounded-lg min-[640px]:max-[767px]:px-4! min-[640px]:max-[767px]:py-0! min-[640px]:max-[767px]:text-[11px]! min-[768px]:max-[1199px]:h-9 min-[768px]:max-[1199px]:rounded-lg min-[768px]:max-[1199px]:px-3! min-[768px]:max-[1199px]:py-0! min-[768px]:max-[1199px]:text-[12px]! min-[1200px]:h-11! min-[1200px]:px-6! min-[1200px]:py-3! min-[1200px]:text-sm!"
+                        className="flex cursor-pointer items-center justify-center rounded-xl border border-(--primary) bg-(--primary) px-5 py-3 text-white shadow-sm transition-colors duration-200 hover:border-(--primary-dark) hover:bg-(--primary-dark) hover:text-white max-md:h-6 max-md:rounded-md max-md:px-2! max-md:py-0! max-md:text-[9px]! min-[640px]:max-[767px]:h-9 min-[640px]:max-[767px]:rounded-lg min-[640px]:max-[767px]:px-4! min-[640px]:max-[767px]:py-0! min-[640px]:max-[767px]:text-[11px]! min-[768px]:max-[1199px]:h-9 min-[768px]:max-[1199px]:rounded-lg min-[768px]:max-[1199px]:px-3! min-[768px]:max-[1199px]:py-0! min-[768px]:max-[1199px]:text-[12px]! min-[1200px]:h-11! min-[1200px]:px-6! min-[1200px]:py-3! min-[1200px]:text-sm!"
                       >
                         {slide.primaryAction}
                       </Link>
 
                       <Link
                         href="/contents"
-                        className="flex cursor-pointer items-center justify-center rounded-xl border border-black/15 bg-black/5 px-5 py-3 text-slate-800 backdrop-blur-md hover:bg-black/10 hover:text-slate-900 max-md:h-6 max-md:rounded-md max-md:px-2! max-md:py-0! max-md:text-[9px]! min-[640px]:max-[767px]:h-9 min-[640px]:max-[767px]:rounded-lg min-[640px]:max-[767px]:px-4! min-[640px]:max-[767px]:py-0! min-[640px]:max-[767px]:text-[11px]! min-[768px]:max-[1199px]:h-9 min-[768px]:max-[1199px]:rounded-lg min-[768px]:max-[1199px]:px-3! min-[768px]:max-[1199px]:py-0! min-[768px]:max-[1199px]:text-[12px]! min-[1200px]:h-11! min-[1200px]:px-6! min-[1200px]:py-3! min-[1200px]:text-sm!"
+                        className="flex cursor-pointer items-center justify-center rounded-xl border border-(--border) bg-(--surface) px-5 py-3 text-(--text) shadow-sm transition-colors duration-200 hover:border-(--border-hover) hover:bg-(--surface-hover) hover:text-(--text) max-md:h-6 max-md:rounded-md max-md:px-2! max-md:py-0! max-md:text-[9px]! min-[640px]:max-[767px]:h-9 min-[640px]:max-[767px]:rounded-lg min-[640px]:max-[767px]:px-4! min-[640px]:max-[767px]:py-0! min-[640px]:max-[767px]:text-[11px]! min-[768px]:max-[1199px]:h-9 min-[768px]:max-[1199px]:rounded-lg min-[768px]:max-[1199px]:px-3! min-[768px]:max-[1199px]:py-0! min-[768px]:max-[1199px]:text-[12px]! min-[1200px]:h-11! min-[1200px]:px-6! min-[1200px]:py-3! min-[1200px]:text-sm!"
                       >
                         {slide.secondaryAction}
                       </Link>
@@ -248,31 +237,6 @@ export default function Hero() {
                 </div>
               </div>
             </div>
-          ))}
-        </div>
-
-        <div
-          className="absolute bottom-[clamp(0.75rem,2vw,1.25rem)] left-1/2 z-30 flex -translate-x-1/2 items-center gap-0.5 md:hidden"
-          aria-label="انتخاب اسلاید"
-          role="group"
-        >
-          {slides.map((slide, index) => (
-            <button
-              key={slide.id}
-              type="button"
-              aria-label={`اسلاید ${index + 1}`}
-              aria-current={activeIndex === index}
-              onClick={() => showSlide(index)}
-              className="flex h-5 w-5 items-center justify-center"
-            >
-              <span
-                className={`h-1.5 rounded-full transition-[width,background-color] duration-300 ${
-                activeIndex === index
-                  ? "w-5 bg-slate-800"
-                  : "w-1.5 bg-slate-800/30"
-              }`}
-              />
-            </button>
           ))}
         </div>
 
