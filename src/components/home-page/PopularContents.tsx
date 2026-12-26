@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "antd";
+import Link from "next/link";
 
 import ResponsiveCarousel from "../common/ResponsiveCarousel";
 import ContentCard from "../content/ContentCard";
@@ -54,7 +55,11 @@ export default function PopularContents() {
       <ResponsiveCarousel
         items={items}
         getItemKey={(content) => content.id}
-        renderItem={(content) => <ContentCard content={toCardProps(content) as any} />}
+        renderItem={(content) => (
+          <Link href={content.href} className="block h-full">
+            <ContentCard content={toCardProps(content) as any} />
+          </Link>
+        )}
       />
     </section>
   );

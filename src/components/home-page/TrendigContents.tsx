@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import ResponsiveCarousel from "../common/ResponsiveCarousel";
 import ContentCard from "../content/ContentCard";
 import { toCardProps, useHomeContents } from "./useHomeContents";
@@ -32,7 +34,11 @@ export default function TrendingContents() {
       <ResponsiveCarousel
         items={items}
         getItemKey={(content) => content.id}
-        renderItem={(content) => <ContentCard content={toCardProps(content) as any} />}
+        renderItem={(content) => (
+          <Link href={content.href} className="block h-full">
+            <ContentCard content={toCardProps(content) as any} />
+          </Link>
+        )}
       />
     </section>
   );
