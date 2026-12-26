@@ -41,7 +41,7 @@ export default function Page() {
                             instructor: STATUS_META[entry.status]?.label ?? entry.status,
                             duration: item.updatedAt,
                             owner_id: 0,
-                            href: entry.status === "active" ? item.href : "/dashboard/my-content",
+                            href: item.href,
                         };
                     }),
                 );

@@ -125,7 +125,7 @@ export default function ContentsPagination({
         {/* Page navigation */}
         {totalPages > 1 && (
           <div
-            className={`flex w-full min-w-0 shrink items-center justify-center sm:w-auto ${
+            className={`flex w-auto min-w-0 shrink-0 items-center justify-center sm:shrink sm:w-auto ${
               compact ? "gap-0" : "gap-0.5 sm:gap-1 md:gap-1.5"
             }`}
           >
@@ -236,7 +236,7 @@ export default function ContentsPagination({
 
         {/* Page size selector */}
         <div
-          className={`flex h-9 w-full shrink-0 items-center justify-center rounded-xl bg-slate-50 sm:w-auto md:h-11 ${
+          className={`flex h-9 w-auto shrink-0 items-center justify-center rounded-xl bg-slate-50 md:h-11 ${
             compact
               ? "gap-1 px-1 md:gap-2 md:px-2"
               : "gap-1.5 px-2 md:gap-2.5 md:px-3"

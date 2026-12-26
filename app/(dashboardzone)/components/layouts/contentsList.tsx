@@ -104,10 +104,10 @@ export default function PurchasedContents({
                         {expanded ? (
                             <X size={17} strokeWidth={2} />
                         ) : (
-                            <>
+                            <span dir="ltr" className="inline-flex shrink-0 flex-row items-center gap-1 whitespace-nowrap [direction:ltr]">
                                 <span dir="rtl">همه</span>
                                 <ChevronRight size={13} />
-                            </>
+                            </span>
                         )}
                     </Button>
                 </div>
