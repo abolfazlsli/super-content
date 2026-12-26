@@ -1,5 +1,5 @@
 'use client'
-import { ChevronRight, ShoppingBag, X } from "lucide-react";
+import { ChevronLeft, ShoppingBag, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import type { Dispatch, SetStateAction } from "react";
 import { Title } from "../../../../src/components/widgets/title";
@@ -105,8 +105,8 @@ export default function PurchasedContents({
                             <X size={17} strokeWidth={2} />
                         ) : (
                             <span dir="ltr" className="inline-flex shrink-0 flex-row items-center gap-1 whitespace-nowrap [direction:ltr]">
+                                <ChevronLeft size={13} />
                                 <span dir="rtl">همه</span>
-                                <ChevronRight size={13} />
                             </span>
                         )}
                     </Button>
