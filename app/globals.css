@@ -301,11 +301,10 @@
   }
 
   .dashboard-page .dashboard-summary-grid {
-    --dashboard-summary-edge-gap: 0.25rem;
     box-sizing: border-box;
     flex: 0 0 auto;
-    min-height: calc(100dvh - 5rem - var(--bottom-nav-height) - 0.75rem);
-    padding-block: var(--dashboard-summary-edge-gap);
+    min-height: calc(100dvh - 5rem - var(--bottom-nav-height));
+    padding-block: 0;
     grid-auto-rows: minmax(0, 1fr);
     align-content: stretch;
   }

@@ -1,7 +1,5 @@
 "use client";
 
-import { DownOutlined } from "@ant-design/icons";
-import { useState } from "react";
 import QuickLinks from "../quick-links/QuickLinks";
 
 const persianNumberFormatter = new Intl.NumberFormat("fa-IR");
@@ -14,7 +12,6 @@ export default function ContentsHeader({
   total,
 }: ContentsHeaderProps) {
   const formattedTotal = persianNumberFormatter.format(total);
-  const [mobileQuickLinksOpen, setMobileQuickLinksOpen] = useState(false);
 
   return (
     <>
@@ -24,13 +21,7 @@ export default function ContentsHeader({
       >
         <div className="mx-auto w-[calc(100%-2.5rem)] max-w-6xl md:w-[calc(100%-5rem)]">
           <div className="overflow-hidden rounded-2xl bg-white shadow-cu">
-            <button
-              type="button"
-              onClick={() => setMobileQuickLinksOpen((open) => !open)}
-              aria-expanded={mobileQuickLinksOpen}
-              aria-controls="mobile-contents-quick-links"
-              className="flex w-full items-center justify-between gap-3 px-4 py-3 text-right md:pointer-events-none"
-            >
+            <div className="flex w-full items-center justify-between gap-3 px-4 py-3 text-right">
               <h1 className="min-w-0 truncate whitespace-nowrap text-base font-black tracking-[-0.02em] text-(--text) md:text-lg">
                 محتواهای آموزشی
               </h1>
@@ -39,31 +30,7 @@ export default function ContentsHeader({
                 <span className="whitespace-nowrap text-[10px] font-medium text-(--muted) md:text-[11px]">
                   {formattedTotal} محتوا
                 </span>
-                <DownOutlined
-                  className={`text-[10px] text-(--muted) transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
-                    mobileQuickLinksOpen ? "rotate-180" : "rotate-0"
-                  }`}
-                />
               </span>
-            </button>
-
-            <div
-              id="mobile-contents-quick-links"
-              className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
-                mobileQuickLinksOpen
-                  ? "grid-rows-[1fr] opacity-100"
-                  : "pointer-events-none grid-rows-[0fr] opacity-0"
-              }`}
-              aria-hidden={!mobileQuickLinksOpen}
-            >
-              <div className="min-h-0 overflow-hidden">
-                <div className="border-t border-(--border) px-3 py-3 md:px-4">
-                  <QuickLinks
-                    variant="contents"
-                    mobileAutoPlay={mobileQuickLinksOpen}
-                  />
-                </div>
-              </div>
             </div>
           </div>
         </div>
